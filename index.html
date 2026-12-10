@@ -53,7 +53,7 @@
     <button id="soundBtn" aria-label="Geluid aan/uit">🔊</button>
   </div>
   <div id="stage">
-<svg id="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<svg id="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <filter id="fur" x="-25%" y="-25%" width="150%" height="150%">
       <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="4" result="n"/>
@@ -80,61 +80,75 @@
       <rect width="28" height="28" fill="#efe3cf"/>
       <circle cx="14" cy="14" r="2" fill="#e3d2b8"/>
     </pattern>
-    <clipPath id="winClip"><rect x="226" y="116" width="148" height="178"/></clipPath>
-    <clipPath id="doorClip"><rect x="30" y="256" width="88" height="244"/></clipPath>
+    
+    <clipPath id="doorClip"><rect x="204" y="184" width="172" height="316"/></clipPath>
   </defs>
 
   <!-- wall & floor -->
-  <rect width="400" height="500" fill="url(#paper)"/>
-  <rect y="500" width="400" height="260" fill="url(#planks)"/>
-  <rect y="490" width="400" height="14" fill="#fbf6ee"/>
-  <rect y="503" width="400" height="3" fill="#d8c8ae"/>
+  <!-- (oversized so the room fills any screen shape; see fitScene) -->
+  <rect x="-800" y="-1500" width="2000" height="2000" fill="url(#paper)"/>
+  <rect x="-800" y="500" width="2000" height="1000" fill="url(#planks)"/>
+  <rect x="-800" y="490" width="2000" height="14" fill="#fbf6ee"/>
+  <rect x="-800" y="503" width="2000" height="3" fill="#d8c8ae"/>
+
+  <!-- plant -->
+  <g transform="translate(56 500)">
+    <path d="M0 -60 C-30 -110 -50 -120 -46 -150 M0 -60 C10 -120 30 -140 22 -175 M0 -60 C20 -100 50 -110 52 -135" stroke="#4f7d43" stroke-width="5" fill="none"/>
+    <ellipse cx="-46" cy="-150" rx="16" ry="9" fill="#6e9e5a" transform="rotate(-40 -46 -150)"/>
+    <ellipse cx="22" cy="-175" rx="16" ry="9" fill="#7fae67" transform="rotate(-70 22 -175)"/>
+    <ellipse cx="52" cy="-135" rx="16" ry="9" fill="#6e9e5a" transform="rotate(-20 52 -135)"/>
+    <ellipse cx="-20" cy="-110" rx="14" ry="8" fill="#7fae67" transform="rotate(30 -20 -110)"/>
+    <path d="M-24 -60 H24 L18 0 H-18 Z" fill="#c8735a"/>
+    <rect x="-27" y="-66" width="54" height="10" rx="3" fill="#b5634c"/>
+  </g>
 
   <!-- picture frame -->
-  <g transform="translate(150 150)">
+  <g transform="translate(100 230)">
     <rect x="-28" y="-22" width="56" height="44" rx="3" fill="#7b5a3e"/>
     <rect x="-22" y="-16" width="44" height="32" fill="#f6efe1"/>
     <text x="0" y="8" text-anchor="middle" font-size="20">🐟</text>
   </g>
 
-  <!-- WINDOW -->
-  <g id="window" class="tap">
-    <rect x="218" y="108" width="164" height="194" rx="4" fill="#fbf6ee"/>
-    <g clip-path="url(#winClip)">
-      <rect x="226" y="116" width="148" height="178" fill="url(#sky)"/>
-      <rect x="226" y="180" width="148" height="70" fill="#b8a690"/>
-      <rect x="236" y="196" width="40" height="30" fill="#e6eef0" stroke="#fff" stroke-width="3"/>
-      <circle cx="356" cy="170" r="30" fill="#6e9e5a"/><circle cx="336" cy="190" r="22" fill="#7fae67"/>
-      <rect x="226" y="262" width="148" height="40" fill="url(#bricks)"/>
-      <g id="windowCatSlot"></g>
-      <g id="sash"><rect x="226" y="116" width="148" height="178" fill="#dff1fb" opacity=".25"/>
-        <path d="M240 130 L270 120 M240 150 L300 125" stroke="#fff" stroke-width="3" opacity=".6"/></g>
-    </g>
-    <path d="M300 116V294M226 205H374" stroke="#fbf6ee" stroke-width="6" id="muntins"/>
-    <rect x="210" y="298" width="180" height="10" rx="3" fill="#e8dcc8"/>
-    <text class="label" x="300" y="326">raam</text>
-  </g>
-
-  <!-- DOOR -->
+  <!-- DOUBLE GLASS DOOR -->
   <g id="door" class="tap">
-    <rect x="22" y="248" width="104" height="256" fill="#f3ece0"/>
+    <rect x="194" y="174" width="192" height="332" rx="3" fill="#fbf6ee"/>
+    <rect x="198" y="178" width="184" height="326" fill="#e4d6bf"/>
     <g clip-path="url(#doorClip)">
-      <rect x="30" y="256" width="88" height="244" fill="url(#sky)"/>
-      <rect x="30" y="360" width="88" height="140" fill="#7fae67"/>
-      <rect x="30" y="430" width="88" height="70" fill="url(#bricks)"/>
+      <!-- outside: garden with a low brick wall -->
+      <rect x="204" y="184" width="172" height="320" fill="url(#sky)"/>
+      <rect x="214" y="250" width="62" height="120" fill="#b8a690"/>
+      <rect x="222" y="262" width="20" height="24" fill="#e6eef0" stroke="#fff" stroke-width="2"/>
+      <rect x="250" y="262" width="20" height="24" fill="#e6eef0" stroke="#fff" stroke-width="2"/>
+      <path d="M296 250 L330 226 L376 250 V370 H296 Z" fill="#c7674b"/>
+      <circle cx="350" cy="300" r="34" fill="#6e9e5a"/><circle cx="318" cy="322" r="26" fill="#7fae67"/>
+      <rect x="204" y="360" width="172" height="80" fill="#8fbf73"/>
+      <rect x="204" y="398" width="172" height="62" fill="url(#bricks)"/>
+      <rect x="204" y="396" width="172" height="5" fill="#9b8d78"/>
+      <rect x="204" y="460" width="172" height="44" fill="#b9b1a4"/>
+      <g id="outsideCatSlot"></g>
     </g>
-    <g id="doorPanel">
-      <rect x="30" y="256" width="88" height="244" fill="#8b5a3c"/>
-      <rect x="40" y="270" width="68" height="90" rx="3" fill="none" stroke="#6f4630" stroke-width="3"/>
-      <rect x="40" y="380" width="68" height="104" rx="3" fill="none" stroke="#6f4630" stroke-width="3"/>
-      <circle cx="104" cy="378" r="5" fill="#e3c26b"/>
+    <!-- left leaf (hinge on the left) -->
+    <g id="leafL">
+      <rect x="204" y="184" width="86" height="316" fill="#cfe9f7" opacity=".28"/>
+      <path d="M212 200 L240 190 M212 230 L262 196" stroke="#fff" stroke-width="3" opacity=".55"/>
+      <rect x="204" y="184" width="86" height="316" fill="none" stroke="#f4efe6" stroke-width="10"/>
+      <path d="M204 290 H290 M204 396 H290" stroke="#f4efe6" stroke-width="6"/>
+      <rect x="280" y="330" width="5" height="26" rx="2" fill="#c9a24e"/>
     </g>
-    <text class="label" x="74" y="242">deur</text>
+    <!-- right leaf (hinge on the right) -->
+    <g id="leafR">
+      <rect x="290" y="184" width="86" height="316" fill="#cfe9f7" opacity=".28"/>
+      <path d="M298 214 L326 204 M298 244 L348 210" stroke="#fff" stroke-width="3" opacity=".55"/>
+      <rect x="290" y="184" width="86" height="316" fill="none" stroke="#f4efe6" stroke-width="10"/>
+      <path d="M290 290 H376 M290 396 H376" stroke="#f4efe6" stroke-width="6"/>
+      <rect x="295" y="330" width="5" height="26" rx="2" fill="#c9a24e"/>
+    </g>
+    <text class="label" x="290" y="166">deur</text>
   </g>
 
   <!-- ROOM LAYER (sorted by y) -->
   <g id="room">
-    <g id="toy" class="tap" data-y="585">
+    <g id="toy" class="tap" data-y="585" transform="translate(-120 0)">
       <ellipse cx="290" cy="588" rx="22" ry="5" fill="#000" opacity=".12"/>
       <circle cx="290" cy="570" r="17" fill="#d96b8a"/>
       <path d="M276 562 Q290 556 304 568 M275 573 Q290 564 305 578 M280 583 Q292 572 302 584" stroke="#b44f6e" stroke-width="2" fill="none"/>
@@ -219,8 +233,8 @@
           <li>🐟 Tik op het <b>etensbakje</b> om het te vullen</li>
           <li>💧 Tik op het <b>waterbakje</b> om water te geven</li>
           <li>🧶 Wil ze spelen? Tik op het <b>bolletje wol</b></li>
-          <li>🚪 Miauwt ze bij de deur? <b>Doe de deur open</b></li>
-          <li>🏠 Zit ze buiten voor het raam? <b>Tik op het raam</b></li>
+          <li>🚪 Miauwt ze binnen bij de deur? <b>Doe de deur open</b></li>
+          <li>🏠 Zit ze buiten achter het glas? <b>Doe de deur open</b></li>
           <li>🧹 Tik op de <b>kattenbak</b> om hem schoon te maken</li>
         </ul>
         <p>Goede zorg geeft punten. Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
@@ -258,10 +272,11 @@ const SPOT = {
   food:   { x: 78,  y: 690 },
   water:  { x: 170, y: 690 },
   litter: { x: 320, y: 690 },
-  toy:    { x: 240, y: 598 },
-  door:   { x: 74,  y: 506 },
-  window: { x: 300, y: 296 },  // in window clip, outside
+  toy:    { x: 122, y: 598 },
+  door:   { x: 290, y: 528 },   // inside, in front of the glass door
+  outside:{ x: 290, y: 492 },   // outside, behind the glass
 };
+const OUT_SCALE = 0.5;
 const FLOOR = { x0: 60, x1: 340, y0: 560, y1: 650 };
 
 // ---------- sound ----------
@@ -318,7 +333,7 @@ $('soundBtn').addEventListener('pointerdown', e => {
 let G, cat, lastT = 0, running = false, paused = false;
 function newGame() {
   G = { score: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
-        doorOpen: 0, sashOpen: 0, minusTick: 0, petCd: 0 };
+        doorOpen: 0, minusTick: 0, petCd: 0 };
   cat = {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, playT: 0, jump: 0, opacity: 1,
@@ -328,6 +343,7 @@ function newGame() {
   putCatIn('room');
   renderStatic();
   updateHud();
+  if (location.hash === "#debug") window.__milou = { G, cat };
 }
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -336,7 +352,7 @@ const grace = () => Math.max(5, 10 - G.t / 60);       // seconds before penaltie
 
 // ---------- rendering helpers ----------
 function putCatIn(where) {
-  if (where === 'window') { $('windowCatSlot').appendChild(catEl); }
+  if (where === 'porch') { $('outsideCatSlot').appendChild(catEl); }
   else { room.appendChild(catEl); }
 }
 function floatText(x, y, txt, color) {
@@ -352,9 +368,15 @@ function floatText(x, y, txt, color) {
     requestAnimationFrame(step);
   })(t0);
 }
+const floorScale = y => 0.62 + clamp((y - 500) / 200, 0, 1) * 0.36;
+function catScale() {
+  if (cat.loc === "porch") return OUT_SCALE;
+  if (cat.act === "jumpIn") return cat.s;
+  return floorScale(cat.y);
+}
 function catScreenPos() {
-  if (cat.loc === 'window') return { x: SPOT.window.x, y: SPOT.window.y - 80 };
-  return { x: cat.x, y: cat.y - 130 * cat.s };
+  if (cat.loc === 'porch') return { x: SPOT.outside.x, y: SPOT.outside.y - 150 * OUT_SCALE };
+  return { x: cat.x, y: cat.y - 130 * catScale() };
 }
 function addScore(n, x, y, why) {
   G.score += n;
@@ -417,7 +439,7 @@ function clearRequest() {
   return Math.max(0, Math.round(6 - t / 2));        // speed bonus
 }
 function meow(urgent) {
-  cat.mouthT = 0.5; meowSound(cat.loc === 'window' ? 1.15 : 1, urgent);
+  cat.mouthT = 0.5; meowSound(cat.loc === "porch" ? 1.15 : 1, urgent);
   const p = catScreenPos();
   floatText(p.x - 40, p.y + 10, 'Miauw!', '#6b4f7a');
 }
@@ -462,15 +484,15 @@ function finishAct() {
 }
 
 function goOutside() {
-  cat.act = 'leave'; cat.path = { x: 74, y: 500 }; cat.opacity = 1;
+  cat.act = "leave"; cat.path = { x: SPOT.outside.x, y: SPOT.outside.y + 4 }; cat.opacity = 1;
 }
 function comeInside() {
-  // jump from window down into the room
-  G.sashOpen = 1.4;
-  cat.act = 'jumpIn'; cat.jump = 0;
-  cat.loc = 'in'; putCatIn('room');
-  cat.x = 300; cat.y = 300 + 0; cat.s = 0.6;
-  cat.from = { x: 300, y: 300 }; cat.to = { x: 270, y: 600 };
+  // walk from behind the glass into the room
+  G.doorOpen = 2.2;
+  cat.act = "jumpIn"; cat.jump = 0;
+  cat.loc = "in"; putCatIn("room");
+  cat.from = { x: SPOT.outside.x, y: SPOT.outside.y }; cat.to = { x: 280, y: 610 };
+  cat.x = cat.from.x; cat.y = cat.from.y;
 }
 
 // ---------- taps ----------
@@ -497,39 +519,35 @@ function tapAt(evt, el) {
     G.puddle = false; renderStatic(); sFill(); floatText(236, 650, 'opgeruimd', '#6d5a4a');
   } else if (id === 'toy') {
     if (cat.req === 'play') {
-      const b = clearRequest(); addScore(10 + b, 290, 545, '🧶');
+      const b = clearRequest(); addScore(10 + b, 170, 545, '🧶');
       cat.act = 'play'; cat.timer = 3; catEl.classList.add('wagging');
     } else if (cat.loc === 'in' && (cat.act === 'idle' || cat.act === 'walk') && cat.need.play > 35) {
       // she plays along if she's a bit in the mood
       cat.need.play = 0; walkTo(SPOT.toy, () => { cat.act = 'play'; cat.timer = 2.5; catEl.classList.add('wagging'); });
-      addScore(3, 290, 545, '🧶');
+      addScore(3, 170, 545, '🧶');
     } else {
-      floatText(290, 545, 'geen zin 😼', '#6d5a4a');
+      floatText(170, 545, 'geen zin 😼', '#6d5a4a');
     }
-  } else if (id === 'door') {
+  } else if (id === "door" || (id === "cat" && cat.loc === "porch")) {
     G.doorOpen = 1.6; sDoor();
-    if (cat.req === 'out') {
-      const b = clearRequest(); addScore(10 + b, 74, 300, '🚪');
-      cat.need.out = 0; addMood(5); goOutside(); G.doorOpen = 3;
-    } else if (cat.loc === 'out') {
-      floatText(74, 300, 'ze zit bij het raam!', '#6d5a4a');
+    if (cat.req === "out") {
+      const b = clearRequest(); addScore(10 + b, 290, 170, "🚪");
+      cat.need.out = 0; addMood(5); goOutside(); G.doorOpen = 2.5;
+    } else if (cat.req === "in") {
+      const b = clearRequest(); addScore(10 + b, 290, 170, "🏠"); addMood(5); comeInside();
+    } else if (cat.loc === "out") {
+      floatText(290, 170, "ze is buiten 🌳", "#6d5a4a");
     } else {
-      addScore(-2, 74, 300, 'tocht!');
+      addScore(-2, 290, 170, "tocht!");
     }
-  } else if (id === 'window') {
-    if (cat.req === 'in') {
-      const b = clearRequest(); addScore(10 + b, 300, 140, '🏠'); addMood(5); comeInside();
-    } else {
-      G.sashOpen = 1; floatText(300, 140, 'niemand 🙂', '#6d5a4a');
-    }
-  } else if (id === 'cat') {
-    if (cat.loc === 'in' && cat.act !== 'leave' && cat.act !== 'jumpIn' && G.petCd <= 0) {
+  } else if (id === "cat") {
+    if (cat.loc === "in" && cat.act !== 'leave' && cat.act !== 'jumpIn' && G.petCd <= 0) {
       G.petCd = 4; addMood(2); blip([330, 300, 330], 'sine', 0.12, 0.08);
       const p = catScreenPos(); floatText(p.x, p.y + 20, '💕', '#e9806e');
     }
   }
 }
-for (const id of ['food', 'water', 'litter', 'puddle', 'toy', 'door', 'window', 'cat']) {
+for (const id of ["food", "water", "litter", "puddle", "toy", "door", "cat"]) {
   $(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); tapAt(e, $(id)); });
 }
 
@@ -539,7 +557,6 @@ function update(dt) {
   const D = diff();
   G.petCd -= dt;
   G.doorOpen = Math.max(0, G.doorOpen - dt);
-  G.sashOpen = Math.max(0, G.sashOpen - dt);
 
   // needs
   const n = cat.need;
@@ -600,17 +617,17 @@ function update(dt) {
     case 'away':
       cat.outT -= dt;
       if (cat.outT <= 0) {
-        cat.loc = 'window'; putCatIn('window'); cat.opacity = 1;
-        cat.x = SPOT.window.x; cat.y = SPOT.window.y; cat.s = 0.5;
+        cat.loc = "porch"; putCatIn("porch"); cat.opacity = 1;
+        cat.x = SPOT.outside.x; cat.y = SPOT.outside.y;
         request('in');
       }
       break;
     case 'jumpIn': {
-      cat.jump += dt / 0.8;
+      cat.jump += dt / 1.1;
       const k = Math.min(1, cat.jump);
       cat.x = cat.from.x + (cat.to.x - cat.from.x) * k;
-      cat.y = cat.from.y + (cat.to.y - cat.from.y) * k - Math.sin(k * Math.PI) * 60;
-      cat.s = 0.6 + 0.4 * k;
+      cat.y = cat.from.y + (cat.to.y - cat.from.y) * k - Math.abs(Math.sin(k * Math.PI * 3)) * 6;
+      cat.s = OUT_SCALE + (floorScale(cat.to.y) - OUT_SCALE) * k;
       if (k >= 1) { cat.act = 'idle'; cat.timer = 1; }
       break;
     }
@@ -622,18 +639,15 @@ function update(dt) {
 function render(now) {
   const t = now / 1000;
   // cat transform
-  let s, x = cat.x, y = cat.y, bob = 0, sy = 1;
-  if (cat.loc === 'window') { s = 0.5; }
-  else if (cat.act === 'jumpIn') { s = cat.s; }
-  else { s = 0.62 + clamp((cat.y - 500) / 200, 0, 1) * 0.36; }
-  if (cat.act === 'walk' || cat.act === 'leave') bob = -Math.abs(Math.sin(t * 11)) * 5;
+  let s = catScale(), x = cat.x, y = cat.y, bob = 0, sy = 1;
+  if (cat.act === "walk" || cat.act === "leave" || cat.act === "jumpIn") bob = -Math.abs(Math.sin(t * 11)) * 5;
   if (cat.act === 'play') bob = -Math.abs(Math.sin(t * 7)) * 26;
   if (cat.act === 'litter') sy = 0.9;
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) scale(${s.toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.loc === 'out' ? 0 : cat.opacity.toFixed(2));
   catEl.dataset.y = y;
   const shadow = $('catShadow');
-  shadow.setAttribute('display', cat.loc === 'window' ? 'none' : 'inline');
+  shadow.setAttribute('display', cat.loc === "porch" ? "none" : "inline");
   shadow.setAttribute('rx', 40 + bob * 0.6);
 
   // head pose
@@ -672,11 +686,9 @@ function render(now) {
   } else bub.setAttribute('display', 'none');
 
   // door
-  const dp = $('doorPanel');
   const open = G.doorOpen > 0;
-  dp.setAttribute('transform', open ? 'translate(30 0) skewY(-12) scale(0.22 1) translate(-30 0)' : '');
-  // window sash
-  $('sash').setAttribute('transform', G.sashOpen > 0 ? 'translate(0 -150)' : '');
+  $("leafL").setAttribute("transform", open ? "translate(204 0) skewY(10) scale(0.2 1) translate(-204 0)" : "");
+  $("leafR").setAttribute("transform", open ? "translate(376 0) skewY(-10) scale(0.2 1) translate(-376 0)" : "");
 
   // depth sort room layer
   const kids = [...room.children].filter(e => e.dataset && e.dataset.y != null);
@@ -726,6 +738,22 @@ document.addEventListener('visibilitychange', () => {
 // block iOS double-tap zoom / scroll
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
+
+// ---------- fit the room to any screen ----------
+// The playfield (400x760) is always fully visible; extra space shows more wall/floor.
+function fitScene() {
+  const r = $("stage").getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const W = 400, H = 760, a = r.width / r.height;
+  let vx = 0, vy = 0, vw = W, vh = H;
+  if (a > W / H) { vw = H * a; vx = (W - vw) / 2; }
+  else { vh = W / a; const extra = vh - H; vy = -extra * 0.7; }
+  svg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+}
+window.addEventListener("resize", fitScene);
+window.addEventListener("orientationchange", () => setTimeout(fitScene, 300));
+if (window.ResizeObserver) new ResizeObserver(fitScene).observe($("stage"));
+fitScene();
 
 newGame(); showBest();
 requestAnimationFrame(frame);

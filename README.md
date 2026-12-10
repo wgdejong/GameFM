@@ -13,8 +13,8 @@ Open `index.html` in een browser. Op de iPhone kun je hem via *Deel → Zet op b
 | 🐟 eten (ze miauwt bij het etensbakje) | Tik op het **etensbakje** |
 | 💧 drinken (ze miauwt bij het waterbakje) | Tik op het **waterbakje** |
 | 🧶 spelen (ze zit bij het bolletje wol) | Tik op het **bolletje wol** |
-| 🚪 naar buiten (ze miauwt voor de deur) | Tik op de **deur** |
-| 🏠 naar binnen (ze zit buiten voor het raam) | Tik op het **raam** |
+| 🚪 naar buiten (ze miauwt binnen voor de glazen deur) | Tik op de **deur** |
+| 🏠 naar binnen (ze zit buiten achter de glazen deur) | Tik op de **deur** |
 | 🧹 een schone kattenbak | Tik op de **kattenbak** |
 
 - Goede zorg geeft **punten**. Hoe sneller je reageert, hoe meer bonus.
