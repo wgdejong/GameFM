@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **2.1.0** (staat ook op het startscherm van het spel).
+Huidige versie: **2.1.1** (staat ook op het startscherm van het spel).
 
 ## Binnen
 
@@ -52,6 +52,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **2.1.1** — Fix: een gordijn bleef soms eindeloos heen en weer bewegen nadat de zoomies voorbij waren.
 - **2.1.0** — Milou klimt nu echt in de gordijnen (je ziet haar van achteren met haar nageltjes in de stof). Nieuw dekentje waarop ze soms slaapt, vooral 's avonds en 's nachts.
 - **2.0.2** — Fix: het spel bevroor soms als Milou vanuit de tuin naar binnen ging terwijl er een vogel in beeld was. Een fout in één frame kan het spel ook niet meer laten bevriezen.
 - **2.0.1** — Fix: tikken op Milou (of haar tekstballon) voor de deur opent nu de deur. Voorheen liep het spel vast als je haar vanuit de tuin naar binnen wilde laten.

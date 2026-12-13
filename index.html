@@ -465,7 +465,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "2.1.0";
+const VERSION = "2.1.1";
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('scene'), room = $('room'), gardenLayer = $('gardenLayer'), birdsFly = $('birdsFly'), fx = $('fx');
@@ -800,12 +800,10 @@ function goCurtain() {
   cat.req = null;
   cat.curtain = Math.random() < 0.6 ? 0 : 1;
   cat.warn = true;
-  $(CURTAIN[cat.curtain].el).classList.add('shaking');
   walkTo(CURTAIN[cat.curtain].base, () => { cat.act = 'curtainWarn'; cat.timer = 2.2; }, 240);
 }
 function stopCurtain(success) {
   cat.warn = false;
-  $(CURTAIN[cat.curtain].el).classList.remove('shaking');
   if (success) { addScore(6, null, null, 'nee Milou!'); }
 }
 // ---- evil cat ----
@@ -1388,6 +1386,9 @@ function render(now) {
     const k = 1 + (alarm ? Math.sin(t * 10) * 0.08 : 0);
     bub.setAttribute('transform', `translate(48 -175) scale(${(k / Math.max(s, 0.55) * 0.8 / sx).toFixed(3)} ${(k / Math.max(s, 0.55) * 0.8 / sy).toFixed(3)})`);
   } else bub.setAttribute('display', 'none');
+
+  // curtains only shake while Milou is actually heading for / about to climb them
+  CURTAIN.forEach((c, i) => $(c.el).classList.toggle("shaking", running && cat.warn && cat.curtain === i));
 
   // doors
   const openD = G.doorOpen > 0;
