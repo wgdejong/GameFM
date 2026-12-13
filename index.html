@@ -420,7 +420,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('scene'), room = $('room'), gardenLayer = $('gardenLayer'), birdsFly = $('birdsFly'), fx = $('fx');
@@ -1014,6 +1014,10 @@ function tapAt(id) {
       }
     } else { G.gdOpen = 1; sDoor(); floatText(200, 320, 'Milou speelt nog buiten 🌳', '#fff8ee'); }
   } else if (id === 'cat') {
+    // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
+    if (cat.req === 'in' && cat.loc === 'garden') { tapAt('gardenDoor'); return; }
+    if (cat.req === 'out' && cat.loc === 'in') { tapAt('door'); return; }
+    if (G.evil && G.evil.state !== 'out' && (cat.act === 'angry' || cat.act === 'walk')) { chaseEvil(); return; }
     if (cat.warn) {                           // stop her before she climbs
       stopCurtain(true);
       cat.zoomT = 0; idle(1.5);

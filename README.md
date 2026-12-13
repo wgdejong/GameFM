@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **2.0.0** (staat ook op het startscherm van het spel).
+Huidige versie: **2.0.1** (staat ook op het startscherm van het spel).
 
 ## Binnen
 
@@ -51,6 +51,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **2.0.1** — Fix: tikken op Milou (of haar tekstballon) voor de deur opent nu de deur. Voorheen liep het spel vast als je haar vanuit de tuin naar binnen wilde laten.
 - **2.0.0** — Tuinscène met vogels en muizen, evil cat achter het glas, dag en nacht, zoomies en gordijnen, versienummer op het startscherm.
 - **1.1.0** — Het speelveld past op elk scherm; dubbele glazen tuindeur in plaats van deur en raam.
 - **1.0.0** — Eerste versie: eten, water, spelen, kattenbak, naar buiten en naar binnen.
