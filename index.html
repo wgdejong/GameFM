@@ -17,18 +17,34 @@
     -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
   #app { position:fixed; inset:0; display:flex; flex-direction:column;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  #hud { display:flex; align-items:center; gap:9px; padding:8px 10px; background:var(--ink); color:var(--cream); font-weight:600; font-size:15px; }
+  #hud { display:flex; flex-direction:column; gap:5px; padding:6px 10px 7px; background:var(--ink); color:var(--cream); font-weight:600; font-size:15px; }
+  .hudRow { display:flex; align-items:center; gap:9px; min-width:0; }
   #hud .stat { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #goalWrap { flex:1; display:flex; align-items:center; gap:6px; min-width:0; }
+  #goalBar, #moodBar { flex:1; height:10px; border-radius:5px; background:#4a4150; overflow:hidden; min-width:30px; }
+  #goalFill { height:100%; width:0; background:#f2c94c; border-radius:5px; transition:width .3s; }
   #moodWrap { flex:1; display:flex; align-items:center; gap:5px; min-width:0; }
-  #moodBar { flex:1; height:12px; border-radius:6px; background:#4a4150; overflow:hidden; min-width:30px; }
-  #moodFill { height:100%; width:100%; background:var(--good); border-radius:6px; transition:width .3s, background-color .3s; }
-  #hud button { background:none; border:0; color:var(--cream); font-size:20px; padding:2px 2px; cursor:pointer; }
+  #moodFill { height:100%; width:100%; background:var(--good); border-radius:5px; transition:width .3s, background-color .3s; }
+  #hud button { background:none; border:0; color:var(--cream); font-size:21px; padding:0 2px; cursor:pointer; line-height:1; }
+  #shopBtn { background:#e9806e !important; border-radius:10px !important; padding:3px 8px !important; font-size:18px !important; }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.18); box-shadow:0 0 0 4px rgba(242,201,76,.6); } }
+  #shopBtn.pulse { animation:pulse .9s ease-in-out infinite; }
+  .stat.empty { color:#ff8f7a; }
+  .shopList { display:flex; flex-direction:column; gap:8px; margin:10px 0 4px; text-align:left; }
+  .shopItem { display:flex; align-items:center; gap:10px; background:#fff; border-radius:14px; padding:8px 10px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .shopItem .ico { font-size:30px; width:40px; text-align:center; }
+  .shopItem .txt { flex:1; font-size:14px; line-height:1.3; }
+  .shopItem .txt b { font-size:15.5px; }
+  .shopItem button { font:inherit; font-weight:700; font-size:15px; border:0; border-radius:10px; padding:8px 10px; background:var(--accent); color:#fff; min-width:72px; cursor:pointer; }
+  .shopItem button:disabled { background:#cfc6bd; color:#fff; cursor:default; }
+  .shopItem button.owned { background:#5aa469; }
+  @keyframes twinkle { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+  .bulb { animation:twinkle 1.6s ease-in-out infinite; }
   #stage { flex:1; position:relative; min-height:0; background:#efe3cf; overflow:hidden; }
   svg#scene { position:absolute; inset:0; width:100%; height:100%; display:block; }
   #fade { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .3s; z-index:3; }
   .tap { cursor:pointer; }
   .float { font-weight:800; font-size:22px; pointer-events:none; paint-order:stroke; stroke:#fff; stroke-width:4px; }
-  .label { font-size:13px; font-weight:700; fill:#6d5a4a; pointer-events:none; text-anchor:middle; opacity:.85; }
   .nopt { pointer-events:none; }
   .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(43,37,48,.72); padding:16px; z-index:5; }
   .overlay[hidden] { display:none; }
@@ -55,10 +71,19 @@
 <body>
 <div id="app">
   <div id="hud">
-    <span class="stat" id="score">⭐ 0</span>
-    <span class="stat" id="clock">☀️ 07:00</span>
-    <div id="moodWrap"><span>😺</span><div id="moodBar"><div id="moodFill"></div></div></div>
-    <button id="soundBtn" aria-label="Geluid aan/uit">🔊</button>
+    <div class="hudRow">
+      <div id="goalWrap"><span class="stat" id="goal">⭐ nog 1000</span><div id="goalBar"><div id="goalFill"></div></div></div>
+      <span class="stat" id="coins">🪙 0</span>
+      <button id="shopBtn" aria-label="Winkel">🛒</button>
+      <button id="soundBtn" aria-label="Geluid aan/uit">🔊</button>
+    </div>
+    <div class="hudRow">
+      <span class="stat" id="foodStock" title="voer">🥫 3</span>
+      <span class="stat" id="gritStock" title="kattenbakgrit">🪨 2</span>
+      <span class="stat" id="timer">⏱ 0:00</span>
+      <span class="stat" id="clock">☀️ 07:00</span>
+      <div id="moodWrap"><span>😺</span><div id="moodBar"><div id="moodFill"></div></div></div>
+    </div>
   </div>
   <div id="stage">
 <svg id="scene" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +151,7 @@
     <rect x="-800" y="503" width="2000" height="3" fill="#d8c8ae"/>
 
     <!-- plant -->
-    <g transform="translate(52 500)">
+    <g id="plant" transform="translate(52 500)">
       <path d="M0 -60 C-30 -110 -50 -120 -46 -150 M0 -60 C10 -120 30 -140 22 -175 M0 -60 C20 -100 50 -110 52 -135" stroke="#4f7d43" stroke-width="5" fill="none"/>
       <ellipse cx="-46" cy="-150" rx="16" ry="9" fill="#6e9e5a" transform="rotate(-40 -46 -150)"/>
       <ellipse cx="22" cy="-175" rx="16" ry="9" fill="#7fae67" transform="rotate(-70 22 -175)"/>
@@ -136,6 +161,19 @@
       <rect x="-27" y="-66" width="54" height="10" rx="3" fill="#b5634c"/>
     </g>
 
+    <!-- 🎄 christmas tree (only shown around Christmas, see XMAS) -->
+    <g id="xmasTree" transform="translate(54 500) scale(.8)" display="none">
+      <rect x="56" y="-26" width="28" height="22" rx="2" fill="#c0392b"/><path d="M70 -26 V-4 M56 -15 H84" stroke="#f2c94c" stroke-width="3"/>
+      <rect x="26" y="-20" width="24" height="18" rx="2" fill="#2e7d5b"/><path d="M38 -20 V-2 M26 -11 H50" stroke="#e9806e" stroke-width="3"/>
+      <rect x="-7" y="-58" width="14" height="14" fill="#7a4b33"/>
+      <path d="M0 -172 L-56 -52 H56 Z" fill="#2f7a46"/>
+      <path d="M0 -214 L-42 -128 H42 Z" fill="#378a50"/>
+      <path d="M0 -250 L-28 -186 H28 Z" fill="#3f9a5a"/>
+      <path d="M-46 -60 Q0 -76 48 -66 M-34 -138 Q0 -150 36 -142" stroke="#f2c94c" stroke-width="2" fill="none" opacity=".8"/>
+      <path d="M-20 -44 H20 L15 0 H-15 Z" fill="#c8735a"/><rect x="-23" y="-48" width="46" height="8" rx="3" fill="#b5634c"/>
+      <path d="M0 -268 L5 -257 L17 -257 L7 -250 L11 -238 L0 -245 L-11 -238 L-7 -250 L-17 -257 L-5 -257 Z" fill="#f2c94c" stroke="#e0a83a" stroke-width="1"/>
+      <g id="treeLights"></g>
+    </g>
     <!-- picture -->
     <g transform="translate(80 250)">
       <rect x="-28" y="-22" width="56" height="44" rx="3" fill="#7b5a3e"/>
@@ -210,7 +248,6 @@
         <path d="M276 290 H362 M276 396 H362" stroke="#f4efe6" stroke-width="6"/>
         <rect x="281" y="330" width="5" height="26" rx="2" fill="#c9a24e"/>
       </g>
-      <text class="label" x="276" y="148">deur</text>
     </g>
 
     <!-- CURTAINS -->
@@ -228,19 +265,53 @@
     </g>
 
     <!-- ROOM LAYER (sorted by y) -->
+    <!-- 🎄 christmas lights along the curtain rod -->
+    <g id="xmasRod" class="nopt" display="none">
+      <path d="M122 162 Q159 186 196 162 Q233 186 270 162 Q307 186 344 162 Q381 186 418 162" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
+      <g id="rodLights"></g>
+    </g>
     <g id="room">
-      <g id="blanket" class="tap" data-y="590">
-        <ellipse cx="78" cy="614" rx="62" ry="10" fill="#000" opacity=".1"/>
-        <path d="M22 600 Q20 584 40 582 L118 580 Q138 582 136 598 Q138 616 116 620 L40 622 Q20 620 22 600 Z" fill="url(#plaid)" stroke="#a8743a" stroke-width="2"/>
-        <path d="M30 612 Q60 606 90 614 Q110 618 128 610" stroke="#a8743a" stroke-width="1.5" fill="none" opacity=".6"/>
-        <text class="label" x="78" y="644">dekentje</text>
+      <!-- basket (bought in the shop): back part + front rim, so Milou lies *in* it -->
+      <g id="basket" class="tap" data-y="596" display="none">
+        <ellipse cx="80" cy="622" rx="66" ry="11" fill="#000" opacity=".12"/>
+        <path d="M18 596 Q16 566 80 562 Q144 566 142 596 Z" fill="#a8743a"/>
+        <path d="M24 594 Q22 572 80 569 Q138 572 136 594" stroke="#8a5a2a" stroke-width="2" fill="none"/>
+        <ellipse cx="80" cy="598" rx="56" ry="13" fill="#c0563f"/>
+        <ellipse cx="80" cy="596" rx="50" ry="9" fill="#d9735b"/>
       </g>
-      <g id="toy" class="tap" data-y="585" transform="translate(-120 0)">
+      <g id="basketFront" class="tap" data-y="618" display="none">
+        <path d="M16 598 Q18 628 80 630 Q142 628 144 598 Q140 612 80 614 Q20 612 16 598 Z" fill="#b98146"/>
+        <path d="M24 608 Q80 624 136 608 M30 617 Q80 630 130 617" stroke="#8a5a2a" stroke-width="2" fill="none" opacity=".7"/>
+        <path d="M40 606 v14 M60 610 v15 M80 612 v16 M100 610 v15 M120 606 v14" stroke="#8a5a2a" stroke-width="1.5" opacity=".5"/>
+      </g>
+      <!-- toy 1: ball of yarn -->
+      <g id="toyYarn" class="tap" data-y="585" transform="translate(-120 0)" display="none">
+        <circle cx="290" cy="570" r="26" fill="#000" opacity="0"/>
         <ellipse cx="290" cy="588" rx="22" ry="5" fill="#000" opacity=".12"/>
         <circle cx="290" cy="570" r="17" fill="#d96b8a"/>
         <path d="M276 562 Q290 556 304 568 M275 573 Q290 564 305 578 M280 583 Q292 572 302 584" stroke="#b44f6e" stroke-width="2" fill="none"/>
         <path d="M305 576 Q322 590 312 600 Q300 610 318 616" stroke="#d96b8a" stroke-width="2" fill="none"/>
-        <text class="label" x="290" y="545">spelen</text>
+      </g>
+      <!-- toy 2: felt toy mouse -->
+      <g id="toyMouse" class="tap" data-y="652" display="none">
+        <circle cx="250" cy="640" r="26" fill="#000" opacity="0"/>
+        <ellipse cx="250" cy="652" rx="22" ry="5" fill="#000" opacity=".12"/>
+        <path d="M232 646 Q214 650 210 638 Q208 630 200 632" stroke="#7a5a8a" stroke-width="2" fill="none"/>
+        <ellipse cx="250" cy="642" rx="19" ry="10" fill="#9b7bb0"/>
+        <circle cx="266" cy="634" r="6" fill="#b49ac6"/><circle cx="266" cy="634" r="3" fill="#f0b8c8"/>
+        <circle cx="270" cy="641" r="1.6" fill="#222"/><circle cx="268" cy="646" r="1.3" fill="#e2b13c"/>
+      </g>
+      <!-- toy 3: feather wand -->
+      <g id="toyWand" class="tap" data-y="606" display="none">
+        <path d="M296 600 L372 570" stroke="#000" stroke-width="26" opacity="0"/>
+        <ellipse cx="336" cy="606" rx="40" ry="5" fill="#000" opacity=".1"/>
+        <path d="M372 600 L300 590" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M300 590 Q286 580 270 584" stroke="#ccc" stroke-width="1.2" fill="none"/>
+        <g id="feathers">
+          <path d="M270 584 Q250 570 246 586 Q256 590 270 584 Z" fill="#4fb3a9"/>
+          <path d="M270 584 Q256 598 244 596 Q254 586 270 584 Z" fill="#f2c94c"/>
+          <path d="M270 584 Q262 566 252 570 Q258 580 270 584 Z" fill="#e9806e"/>
+        </g>
       </g>
       <g id="food" class="tap" data-y="712">
         <ellipse cx="78" cy="716" rx="36" ry="8" fill="#000" opacity=".12"/>
@@ -248,7 +319,6 @@
         <ellipse cx="78" cy="700" rx="34" ry="9" fill="#f29a89"/>
         <ellipse cx="78" cy="701" rx="28" ry="6" fill="#7a4b33"/>
         <g id="foodBits"></g>
-        <text class="label" x="78" y="742">eten</text>
       </g>
       <g id="water" class="tap" data-y="712">
         <ellipse cx="170" cy="716" rx="36" ry="8" fill="#000" opacity=".12"/>
@@ -256,7 +326,6 @@
         <ellipse cx="170" cy="700" rx="34" ry="9" fill="#7aa8dd"/>
         <ellipse cx="170" cy="701" rx="28" ry="6" fill="#d6e4ef"/>
         <ellipse id="waterLevel" cx="170" cy="701" rx="27" ry="5.5" fill="#62b3ea"/>
-        <text class="label" x="170" y="742">water</text>
       </g>
       <g id="litter" class="tap" data-y="700">
         <ellipse cx="320" cy="708" rx="62" ry="9" fill="#000" opacity=".12"/>
@@ -264,7 +333,6 @@
         <ellipse cx="320" cy="662" rx="54" ry="8" fill="#e9dcc1"/>
         <g id="clumps"></g>
         <path d="M262 672 L378 672 L370 706 L270 706 Z" fill="#8fc6b2"/>
-        <text class="label" x="320" y="742">kattenbak</text>
       </g>
       <g id="puddle" class="tap" data-y="640" display="none">
         <ellipse cx="236" cy="672" rx="26" ry="8" fill="#e8d36a" opacity=".75"/>
@@ -309,7 +377,13 @@
       <rect x="200" y="347" width="43" height="132" class="gdGlass" fill="#a9c3cf"/>
       <path d="M157 391 H243 M157 435 H243 M200 347 V479" stroke="#f6f2ea" stroke-width="4"/>
       <path d="M164 360 L182 352 M208 366 L230 354" stroke="#fff" stroke-width="2" opacity=".6"/>
-      <text class="label" x="200" y="332" style="fill:#fff8ee">deur</text>
+    </g>
+    <!-- 🎄 christmas lights along the gutter -->
+    <g id="xmasHouse" class="nopt" display="none">
+      <path d="M26 176 Q69 194 113 176 Q156 194 200 176 Q244 194 287 176 Q331 194 374 176" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
+      <g id="houseLights"></g>
+      <circle cx="200" cy="330" r="15" fill="none" stroke="#2f7a46" stroke-width="7"/>
+      <path d="M194 344 L200 338 L206 344" stroke="#c0392b" stroke-width="3" fill="none"/>
     </g>
     <!-- low garden walls (like the photo) -->
     <rect x="-800" y="436" width="830" height="48" fill="url(#bricks)"/>
@@ -423,37 +497,52 @@
       <div class="card">
         <h1>Milou 🐈‍⬛</h1>
         <p class="version" id="versionText">versie</p>
-        <p>Milou is een Siberische kat. Zorg goed voor haar!</p>
+        <p>Milou is een Siberische kat. Zorg goed voor haar en haal zo snel mogelijk <b>1000 punten</b>! Je tijd is je score.</p>
+        <h3>🎯 Doel en winkel</h3>
+        <ul>
+          <li>⭐ Bovenin zie je hoeveel punten je <b>nog</b> nodig hebt</li>
+          <li>🪙 Met elke punt verdien je ook een <b>munt</b>. Uitgeven kost geen punten</li>
+          <li>🛒 In de <b>winkel</b> koop je voer, kattenbakgrit, speeltjes en een mandje</li>
+          <li>🥫 <b>Voer</b> en 🪨 <b>grit</b> raken op: let op je voorraad bovenin</li>
+        </ul>
         <h3>🏠 Binnen</h3>
         <ul>
-          <li>🐟 Tik op het <b>etensbakje</b>, 💧 op het <b>waterbakje</b></li>
-          <li>🧶 Wil ze spelen? Tik op het <b>bolletje wol</b></li>
-          <li>🧹 Tik op de <b>kattenbak</b> om hem schoon te maken</li>
+          <li>🐟 Tik op het <b>etensbakje</b> (kost 1 🥫), 💧 op het <b>waterbakje</b></li>
+          <li>🧹 Tik op de <b>kattenbak</b> om hem schoon te maken (kost 1 🪨)</li>
+          <li>🧶 Heb je speeltjes gekocht? Wil ze spelen, tik dan op het <b>speeltje</b> in haar ballon</li>
           <li>🚪 Miauwt ze bij de glazen deur? <b>Doe de deur open</b></li>
-          <li>😈 Zit er een <b>evil cat</b> achter het glas? Milou wordt boos! <b>Tik op de deur</b> om hem weg te jagen</li>
-          <li>🌙 's Avonds krijgt Milou soms de <b>zoomies</b>. Rent ze naar de <b>gordijnen</b> (⚠️)? <b>Tik snel op Milou</b>, anders klimt ze erin</li>
-          <li>💤 Slaapt ze op haar <b>dekentje</b>? Laat haar met rust, wakker maken kost punten</li>
+          <li>😈 Zit er een <b>evil cat</b> achter het glas? <b>Tik op de deur</b> om hem weg te jagen</li>
+          <li>🌙 's Avonds krijgt ze soms de <b>zoomies</b>. Rent ze naar de <b>gordijnen</b> (⚠️)? <b>Tik snel op Milou</b></li>
+          <li>💤 Slaapt ze? Laat haar met rust. In een <b>mandje</b> slaapt ze extra goed</li>
         </ul>
         <h3>🌳 In de tuin</h3>
         <ul>
-          <li>🐦 Landt er een <b>vogeltje</b>? Tik er binnen <b>5 seconden</b> op om het weg te jagen, anders pakt Milou het</li>
-          <li>🐭 Rent er een <b>muis</b>? Tik erop, dan rent hij harder. Heeft Milou hem toch? <b>Laat haar dan niet binnen</b> tot ze hem loslaat!</li>
+          <li>🐦 Landt er een <b>vogeltje</b>? Tik er binnen <b>5 seconden</b> op</li>
+          <li>🐭 Heeft Milou een <b>muis</b>? <b>Laat haar niet binnen</b> tot ze hem loslaat!</li>
           <li>🏠 Zit ze voor de tuindeur te miauwen? Tik op de <b>deur</b></li>
         </ul>
-        <p style="font-size:14.5px">Goede zorg geeft punten. Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
+        <p style="font-size:14.5px">Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
         <button class="btn" id="startBtn">Start</button>
         <p id="bestStart" style="opacity:.7;font-size:14px"></p>
       </div>
     </div>
     <div class="overlay" id="overScreen" hidden>
       <div class="card">
-        <h2>Game over</h2>
-        <p>Milou is niet meer tevreden en gaat mopperend in de hoek liggen. 😾</p>
+        <h2 id="overTitle">Game over</h2>
+        <p id="overText">Milou is niet meer tevreden en gaat mopperend in de hoek liggen. 😾</p>
         <p class="big" id="finalScore">⭐ 0</p>
         <p id="finalTime"></p>
         <p id="finalBest"></p>
         <button class="btn" id="againBtn">Opnieuw</button>
         <p class="version" id="versionText2"></p>
+      </div>
+    </div>
+    <div class="overlay" id="shopScreen" hidden>
+      <div class="card">
+        <h2>🛒 Winkel</h2>
+        <p class="big" id="shopCoins" style="font-size:22px">🪙 0</p>
+        <div class="shopList" id="shopList"></div>
+        <button class="btn" id="shopClose">Terug naar Milou</button>
       </div>
     </div>
     <div class="overlay" id="pauseScreen" hidden>
@@ -465,7 +554,32 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "2.1.1";
+const VERSION = "3.0.0";
+const GOAL = 1000;              // points needed to finish; your time is your score
+// Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
+const XMAS = (() => {
+  const p = new URLSearchParams(location.search).get('xmas');
+  if (p !== null) return p === '1';
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  return (m === 11) || (m === 0 && day <= 6);
+})();
+// points for good care
+const PTS = { request: 15, eat: 8, drink: 8, door: 15, bird: 12, evil: 12, curtain: 8, clump: 3,
+              sleepFloor: 6, sleepBasket: 15, mouseDrop: 15, houseMouse: 8, mouseRun: 5 };
+// toys you can buy; she only wants to play once she has at least one
+const TOYS = {
+  yarn:  { el: 'toyYarn',  icon: '🧶', spot: { x: 122, y: 598 }, pts: 20, fx: { x: 170, y: 545 } },
+  mouse: { el: 'toyMouse', icon: '🐁', spot: { x: 205, y: 652 }, pts: 25, fx: { x: 250, y: 610 } },
+  wand:  { el: 'toyWand',  icon: '🪶', spot: { x: 304, y: 626 }, pts: 30, fx: { x: 320, y: 560 } },
+};
+const SHOP = [
+  { id: 'food',   icon: '🥫', name: 'Zak voer',         desc: 'Eén keer het etensbakje vullen',      price: 25 },
+  { id: 'grit',   icon: '🪨', name: 'Kattenbakgrit',    desc: 'Eén keer de kattenbak verschonen',    price: 25 },
+  { id: 'yarn',   icon: '🧶', name: 'Bolletje wol',     desc: 'Milou gaat spelen: +20 per keer',     price: 80,  once: true },
+  { id: 'mouse',  icon: '🐁', name: 'Speelmuisje',      desc: 'Nog leuker: +25 per keer',            price: 160, once: true },
+  { id: 'wand',   icon: '🪶', name: 'Kattenhengel',     desc: 'Haar favoriet: +30 per keer',         price: 240, once: true },
+  { id: 'basket', icon: '🧺', name: 'Mandje',           desc: 'Ze slaapt erin: +15 per dutje',       price: 180, once: true },
+];
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('scene'), room = $('room'), gardenLayer = $('gardenLayer'), birdsFly = $('birdsFly'), fx = $('fx');
@@ -479,8 +593,7 @@ const SPOT = {
   food:   { x: 78,  y: 690 },
   water:  { x: 170, y: 690 },
   litter: { x: 320, y: 690 },
-  toy:    { x: 122, y: 598 },
-  bed:    { x: 82,  y: 606 },
+  basket: { x: 80,  y: 600 },
   door:   { x: 276, y: 528 },   // inside, in front of the glass door
   glass:  { x: 276, y: 496 },   // just behind the glass
 };
@@ -568,13 +681,44 @@ function mk(tag, attrs, parent) {
   return e;
 }
 
+// ---------- christmas (decoration only) ----------
+function buildXmas() {
+  if (!XMAS) return;
+  const COLORS = ['#ff4d4d', '#ffd84d', '#4dd2ff', '#7dff6a', '#ff8af0'];
+  let i = 0;
+  const bulb = (parent, x, y, r) => {
+    const c = mk('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r || 3.4, fill: COLORS[i % COLORS.length], class: 'bulb' }, parent);
+    c.style.animationDelay = (-(i * 0.37) % 1.6).toFixed(2) + 's'; i++;
+  };
+  // lights hanging in swoops: quadratic curves between x0..x1, n bulbs per swoop
+  const swoops = (parent, x0, x1, y, sag, count, per) => {
+    const w = (x1 - x0) / count;
+    for (let s = 0; s < count; s++) for (let k = 1; k < per; k++) {
+      const t = k / per, a = x0 + s * w, b = a + w, cx = (a + b) / 2;
+      const x = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * cx + t * t * b;
+      const yy = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * (y + sag) + t * t * y;
+      bulb(parent, x, yy + 2);
+    }
+  };
+  swoops($('rodLights'), 122, 418, 162, 24, 4, 5);
+  swoops($('houseLights'), 26, 374, 176, 18, 4, 5);
+  // tree lights: a few rows on each tier
+  const rows = [[-230, 6], [-200, 20], [-162, 24], [-138, 36], [-100, 30], [-68, 48]];
+  for (const [y, hw] of rows) for (let x = -hw; x <= hw + 0.1; x += hw > 10 ? 12 : 6) bulb($('treeLights'), x + (Math.random() * 4 - 2), y + Math.random() * 6, 3);
+  $('xmasTree').setAttribute('display', 'inline'); $('plant').setAttribute('display', 'none');
+  $('xmasRod').setAttribute('display', 'inline'); $('xmasHouse').setAttribute('display', 'inline');
+  document.title = 'Milou 🎄';
+}
+buildXmas();
+
 // ---------- state ----------
-let G, cat, lastT = 0, running = false, paused = false;
+let G, cat, lastT = 0, running = false, paused = false, shopOpen = false;
 function newGame() {
   // clean up dynamic things from a previous game
   for (const b of (G ? G.birds : [])) b.el.g.remove();
   if (G && G.gm) G.gm.el.remove();
-  G = { score: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
+  G = { score: 0, coins: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
+        stock: { food: 3, grit: 2 }, owned: { yarn: false, mouse: false, wand: false, basket: false },
         doorOpen: 0, gdOpen: 0, minusTick: 0, petCd: 0, scene: 'house',
         evil: null, evilT: rnd(35, 60),
         birds: [], birdT: 2, gm: null, gmT: 0,
@@ -583,7 +727,7 @@ function newGame() {
   cat = {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
-    need: { hunger: rnd(35, 55), thirst: rnd(10, 35), play: rnd(20, 45), pee: rnd(10, 40), out: rnd(25, 45) },
+    need: { hunger: rnd(35, 55), thirst: rnd(10, 35), play: 0, pee: rnd(10, 40), out: rnd(25, 45) },
     outT: 0, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0,
   };
   showScene('house');
@@ -591,10 +735,11 @@ function newGame() {
   $('evil').setAttribute('display', 'none');
   $('houseMouse').setAttribute('display', 'none');
   renderStatic(); renderCurtains();
+  renderOwned();
   updateHud();
-  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
-const diff = () => 1 + G.t / 170;                    // slowly gets harder
+const diff = () => 1 + Math.min(G.t, 360) / 360;      // slowly gets harder, max x2 after 6 min
 const grace = () => Math.max(5, 10 - G.t / 70);       // seconds before penalties
 
 // ---------- day & night ----------
@@ -680,6 +825,8 @@ function catScale() {
 function catScreenPos() { return { x: cat.x, y: cat.y - 130 * catScale() }; }
 function addScore(n, x, y, why) {
   G.score += n;
+  if (n > 0) G.coins += n;
+  if (G.score >= GOAL && running) setTimeout(win, 600);
   const p = (x == null) ? catScreenPos() : { x, y };
   floatText(p.x, p.y, (n > 0 ? '+' : '') + n + (why ? ' ' + why : ''), n > 0 ? '#3d8a4f' : '#c0392b');
   if (n > 0) sGood(); else sBad();
@@ -723,17 +870,70 @@ function drawMouse(g) {
 }
 drawMouse($('houseMouse').querySelector('.mouseG'));
 
+function fmtTime(sec) { const s = Math.floor(sec); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 function updateHud() {
-  $('score').textContent = '⭐ ' + G.score;
+  const left = Math.max(0, GOAL - G.score);
+  $('goal').textContent = left > 0 ? '⭐ nog ' + left : '⭐ klaar!';
+  $('goalFill').style.width = clamp(G.score / GOAL * 100, 0, 100) + '%';
+  $('coins').textContent = '🪙 ' + G.coins;
+  $('foodStock').textContent = '🥫 ' + G.stock.food;
+  $('gritStock').textContent = '🪨 ' + G.stock.grit;
+  $('foodStock').classList.toggle('empty', G.stock.food === 0);
+  $('gritStock').classList.toggle('empty', G.stock.grit === 0);
+  $('timer').textContent = '⏱ ' + fmtTime(G.t);
   $('clock').textContent = clockText();
+  // nudge towards the shop when you have run out of something you need
+  $('shopBtn').classList.toggle('pulse', running && (G.stock.food === 0 || G.stock.grit === 0));
   const f = $('moodFill');
   f.style.width = G.mood + '%';
   f.style.backgroundColor = G.mood > 60 ? '#5aa469' : G.mood > 30 ? '#e0a83a' : '#d9534f';
   $('moodWrap').firstElementChild.textContent = G.mood > 60 ? '😺' : G.mood > 30 ? '😼' : '😾';
 }
 
+// ---------- shop ----------
+function renderOwned() {
+  for (const k in TOYS) $(TOYS[k].el).setAttribute('display', G.owned[k] ? 'inline' : 'none');
+  $('basket').setAttribute('display', G.owned.basket ? 'inline' : 'none');
+  $('basketFront').setAttribute('display', G.owned.basket ? 'inline' : 'none');
+}
+function renderShop() {
+  $('shopCoins').textContent = '🪙 ' + G.coins;
+  const list = $('shopList'); list.innerHTML = '';
+  for (const it of SHOP) {
+    const owned = it.once && G.owned[it.id];
+    const row = document.createElement('div'); row.className = 'shopItem';
+    const have = it.id === 'food' ? ` (je hebt er ${G.stock.food})` : it.id === 'grit' ? ` (je hebt er ${G.stock.grit})` : '';
+    row.innerHTML = `<div class="ico">${it.icon}</div><div class="txt"><b>${it.name}</b><br>${it.desc}${have}</div>`;
+    const b = document.createElement('button');
+    if (owned) { b.textContent = '✓ gekocht'; b.className = 'owned'; b.disabled = true; }
+    else { b.textContent = '🪙 ' + it.price; b.disabled = G.coins < it.price; b.addEventListener('click', () => { buy(it.id); }); }
+    row.appendChild(b); list.appendChild(row);
+  }
+}
+function buy(id) {
+  const it = SHOP.find(s => s.id === id);
+  if (!it || G.coins < it.price || (it.once && G.owned[id])) return false;
+  G.coins -= it.price;
+  if (id === 'food') G.stock.food++;
+  else if (id === 'grit') G.stock.grit++;
+  else { G.owned[id] = true; renderOwned(); }
+  blip([700, 900, 1300], 'triangle', 0.08, 0.15);
+  renderShop(); updateHud();
+  return true;
+}
+function openShop() {
+  if (!running) return;
+  audio();
+  shopOpen = true; renderShop();
+  $('shopScreen').hidden = false;
+}
+function closeShop() { shopOpen = false; $('shopScreen').hidden = true; lastT = performance.now(); }
+$('shopBtn').addEventListener('click', e => { e.stopPropagation(); openShop(); });
+$('shopClose').addEventListener('click', closeShop);
+
 // ---------- cat basics ----------
 const REQ_ICON = { food: '🐟', water: '💧', play: '🧶', out: '🚪', in: '🏠', clean: '🧹' };
+const ownedToys = () => Object.keys(TOYS).filter(k => G.owned[k]);
 function walkTo(spot, onArrive, speed) {
   cat.act = 'walk'; cat.path = { x: spot.x, y: spot.y }; cat.onArrive = onArrive; cat.speed = speed || 120;
 }
@@ -756,11 +956,14 @@ function decide() {
   const night = G.phase === 'avond' || G.phase === 'nacht';
   if (Math.random() < (night ? 0.06 : 0.025) && G.t > 20) { goCurtain(); return; }
   const cand = [
-    ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', n.play],
+    ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', ownedToys().length ? n.play : 0],
   ].filter(([, v]) => v >= 70).sort((a, b) => b[1] - a[1]);
   if (!cand.length) {
-    const napChance = (G.phase === "nacht") ? 0.4 : (G.phase === "avond" ? 0.18 : 0.08);
-    if (G.t > 15 && Math.random() < napChance) { walkTo(SPOT.bed, startSleep, 100); return; }
+    const napChance = ((G.phase === "nacht") ? 0.4 : (G.phase === "avond" ? 0.18 : 0.08)) * (G.owned.basket ? 1.5 : 1);
+    if (G.t > 15 && Math.random() < napChance) {
+      const spot = G.owned.basket ? SPOT.basket : { x: rnd(FLOOR.x0 + 40, FLOOR.x1 - 40), y: rnd(FLOOR.y0 + 10, FLOOR.y1) };
+      walkTo(spot, startSleep, 100); return;
+    }
     cat.timer = rnd(1.5, 4);
     if (Math.random() < 0.55) walkTo({ x: rnd(FLOOR.x0, FLOOR.x1), y: rnd(FLOOR.y0, FLOOR.y1) }, () => idle(rnd(1.5, 3.5)));
     return;
@@ -769,20 +972,27 @@ function decide() {
   if (k === 'hunger') walkTo(SPOT.food, () => G.food > 0 ? startEat('food') : request('food'));
   else if (k === 'thirst') walkTo(SPOT.water, () => G.water > 0 ? startEat('water') : request('water'));
   else if (k === 'pee') walkTo(SPOT.litter, () => G.litter < 3 ? startLitter() : request('clean'));
-  else if (k === 'play') walkTo(SPOT.toy, () => request('play'));
+  else if (k === 'play') { const ts = ownedToys(); cat.toy = ts[Math.floor(Math.random() * ts.length)]; walkTo(TOYS[cat.toy].spot, () => request('play')); }
   else if (k === 'out') walkTo(SPOT.door, () => request('out'));
 }
 function startEat(kind) { cat.act = kind === 'food' ? 'eat' : 'drink'; cat.timer = 2.6; }
-function startSleep() { cat.act = "sleep"; cat.timer = rnd(14, 24); cat.zzzT = 0.5; say("gaap... 😪"); }
+function startSleep() {
+  cat.act = "sleep"; cat.inBasket = G.owned.basket && Math.hypot(cat.x - SPOT.basket.x, cat.y - SPOT.basket.y) < 12;
+  cat.timer = rnd(14, 24); cat.zzzT = 0.5; say(cat.inBasket ? "lekker in m'n mandje 🧺" : "gaap... 😪");
+}
 function wakeUp(natural) {
-  if (natural) { addScore(4, null, null, "uitgeslapen 😺"); addMood(4); }
+  if (natural) {
+    if (cat.inBasket) { addScore(PTS.sleepBasket, null, null, "heerlijk geslapen 🧺"); addMood(8); }
+    else { addScore(PTS.sleepFloor, null, null, "uitgeslapen 😺"); addMood(4); }
+  }
+  cat.inBasket = false;
   idle(1);
 }
 function startLitter() { cat.act = 'litter'; cat.timer = 2.5; }
 function finishAct() {
   const a = cat.act;
-  if (a === 'eat') { G.food = Math.max(0, G.food - 1); cat.need.hunger = 0; addScore(5, null, null, '😋'); addMood(6); }
-  else if (a === 'drink') { G.water = Math.max(0, G.water - 1); cat.need.thirst = 0; addScore(5, null, null, '💧'); addMood(6); }
+  if (a === 'eat') { G.food = Math.max(0, G.food - 1); cat.need.hunger = 0; addScore(PTS.eat, null, null, '😋'); addMood(6); }
+  else if (a === 'drink') { G.water = Math.max(0, G.water - 1); cat.need.thirst = 0; addScore(PTS.drink, null, null, '💧'); addMood(6); }
   else if (a === 'litter') { G.litter++; cat.need.pee = 0; addMood(3); }
   else if (a === 'play') { cat.need.play = 0; addMood(10); }
   renderStatic(); idle();
@@ -804,7 +1014,7 @@ function goCurtain() {
 }
 function stopCurtain(success) {
   cat.warn = false;
-  if (success) { addScore(6, null, null, 'nee Milou!'); }
+  if (success) { addScore(PTS.curtain, null, null, 'nee Milou!'); }
 }
 // ---- evil cat ----
 function spawnEvil() {
@@ -817,7 +1027,7 @@ function chaseEvil() {
   if (!G.evil || G.evil.state === 'out') return;
   sKnock();
   G.evil.state = 'out';
-  addScore(8, EVIL_X, 380, 'weg jij! 😈');
+  addScore(PTS.evil, EVIL_X, 380, 'weg jij! 😈');
   addMood(3);
   if (cat.act === 'angry' || cat.act === 'walk') { idle(1.2); }
 }
@@ -890,7 +1100,7 @@ function tapBird(b) {
   if (b.state === 'ground' || b.state === 'descend') {
     b.state = 'flee'; birdsFly.appendChild(b.el.g); b.el.ring.setAttribute('display', 'none'); b.el.legs.setAttribute('display', 'none');
     sChirp();
-    addScore(8, b.x, b.y - 30, 'weggejaagd 🐦');
+    addScore(PTS.bird, b.x, b.y - 30, 'weggejaagd 🐦');
     if (['stalk', 'pounce'].includes(cat.act)) { idle(1.5); say('😾'); }
   }
 }
@@ -958,7 +1168,7 @@ function spawnGardenMouse(from, to, escapeOnly) {
   g.addEventListener('pointerdown', e => {
     e.stopPropagation(); e.preventDefault();
     if (!running || paused || m.boost) return;
-    m.boost = true; m.speed = 330; sSqueak(); addScore(4, m.x, m.y - 30, 'rennen! 🐭');
+    m.boost = true; m.speed = 330; sSqueak(); addScore(PTS.mouseRun, m.x, m.y - 30, 'rennen! 🐭');
   });
   G.gm = m;
   sSqueak();
@@ -1023,35 +1233,38 @@ function tapAt(id) {
   audio();
   if (id === 'food') {
     if (G.food >= 3) { floatText(78, 670, 'al vol', '#6d5a4a'); return; }
-    G.food = 3; sFill(); renderStatic();
-    if (cat.req === 'food') { const b = clearRequest(); addScore(10 + b, 78, 660); addMood(5); startEat('food'); }
+    if (G.stock.food <= 0) { floatText(78, 660, 'geen voer! 🛒', '#c0392b'); sBad(); return; }
+    G.stock.food--; G.food = 3; sFill(); renderStatic(); updateHud();
+    if (cat.req === 'food') { const b = clearRequest(); addScore(PTS.request + b, 78, 660); addMood(5); startEat('food'); }
     else floatText(78, 670, '🐟 gevuld', '#6d5a4a');
   } else if (id === 'water') {
     if (G.water >= 3) { floatText(170, 670, 'al vol', '#6d5a4a'); return; }
     G.water = 3; sFill(); renderStatic();
-    if (cat.req === 'water') { const b = clearRequest(); addScore(10 + b, 170, 660); addMood(5); startEat('water'); }
+    if (cat.req === 'water') { const b = clearRequest(); addScore(PTS.request + b, 170, 660); addMood(5); startEat('water'); }
     else floatText(170, 670, '💧 gevuld', '#6d5a4a');
   } else if (id === 'litter') {
     if (G.litter === 0) { floatText(320, 640, 'is schoon', '#6d5a4a'); return; }
-    const n = G.litter; G.litter = 0; renderStatic(); sFill();
-    if (cat.req === 'clean') { const b = clearRequest(); addScore(10 + b, 320, 640, '🧹'); addMood(6); startLitter(); }
-    else addScore(2 * n, 320, 640, '🧹');
+    if (G.stock.grit <= 0) { floatText(320, 640, 'geen grit! 🛒', '#c0392b'); sBad(); return; }
+    const n = G.litter; G.litter = 0; G.stock.grit--; renderStatic(); sFill(); updateHud();
+    if (cat.req === 'clean') { const b = clearRequest(); addScore(PTS.request + b, 320, 640, '🧹'); addMood(6); startLitter(); }
+    else addScore(PTS.clump * n, 320, 640, '🧹');
   } else if (id === 'puddle') {
     G.puddle = false; renderStatic(); sFill(); floatText(236, 650, 'opgeruimd', '#6d5a4a');
-  } else if (id === 'toy') {
-    if (cat.act === "sleep") { floatText(170, 545, "ze slaapt 💤", "#6d5a4a"); return; }
+  } else if (id in TOYS) {
+    const T = TOYS[id];
+    if (cat.act === "sleep") { floatText(T.fx.x, T.fx.y, "ze slaapt 💤", "#6d5a4a"); return; }
     if (cat.req === 'play') {
-      const b = clearRequest(); addScore(10 + b, 170, 545, '🧶');
-      cat.act = 'play'; cat.timer = 3;
+      const b = clearRequest(); addScore(T.pts + b, T.fx.x, T.fx.y, T.icon); addMood(4);
+      cat.toy = id; walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 3; }, 160);
     } else if (cat.loc === 'in' && (cat.act === 'idle' || cat.act === 'walk') && !cat.warn && cat.need.play > 35) {
-      cat.need.play = 0; walkTo(SPOT.toy, () => { cat.act = 'play'; cat.timer = 2.5; });
-      addScore(3, 170, 545, '🧶');
-    } else floatText(170, 545, 'geen zin 😼', '#6d5a4a');
+      cat.toy = id; walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 2.5; });
+      addScore(PTS.clump, T.fx.x, T.fx.y, T.icon);
+    } else floatText(T.fx.x, T.fx.y, 'geen zin 😼', '#6d5a4a');
   } else if (id === 'door') {
     if (G.evil && G.evil.state !== 'out') { chaseEvil(); return; }
     G.doorOpen = 1.6; sDoor();
     if (cat.req === 'out') {
-      const b = clearRequest(); addScore(10 + b, 276, 170, '🚪');
+      const b = clearRequest(); addScore(PTS.door + b, 276, 170, '🚪');
       cat.need.out = 0; addMood(5); goOutside(); G.doorOpen = 2.5;
     } else addScore(-2, 276, 170, 'tocht!');
   } else if (id === 'gardenDoor') {
@@ -1062,12 +1275,12 @@ function tapAt(id) {
         addMood(-5);
         goInside(true);
       } else {
-        const b = clearRequest(); addScore(10 + b, 200, 320, '🏠'); addMood(5); goInside(false);
+        const b = clearRequest(); addScore(PTS.door + b, 200, 320, '🏠'); addMood(5); goInside(false);
       }
     } else { G.gdOpen = 1; sDoor(); floatText(200, 320, 'Milou speelt nog buiten 🌳', '#fff8ee'); }
-  } else if (id === "blanket") {
-    if (cat.act === "sleep") floatText(78, 570, "sst, ze slaapt 💤", "#6d5a4a");
-    else floatText(78, 570, "het dekentje van Milou", "#6d5a4a");
+  } else if (id === "basket") {
+    if (cat.act === "sleep") floatText(80, 545, "sst, ze slaapt 💤", "#6d5a4a");
+    else floatText(80, 545, "het mandje van Milou 🧺", "#6d5a4a");
   } else if (id === 'cat') {
     if (cat.act === "sleep") { addScore(-3, null, null, "ze sliep! 😾"); addMood(-4); wakeUp(false); return; }
     // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
@@ -1091,12 +1304,14 @@ function tapAt(id) {
     else if ((cat.act === 'hang' || cat.act === 'climb') && cat.curtain === i) { cat.act = 'drop'; say('eraf jij! 😅'); }
   } else if (id === 'houseMouse') {
     G.houseMouse = null; $('houseMouse').setAttribute('display', 'none');
-    sSqueak(); addScore(5, 200, 480, 'muis gevangen en buiten gezet');
+    sSqueak(); addScore(PTS.houseMouse, 200, 480, 'muis gevangen en buiten gezet');
   }
 }
-for (const id of ['food', 'water', 'litter', 'puddle', 'toy', 'door', 'cat', "blanket", 'gardenDoor', 'curtainL', 'curtainR', 'houseMouse']) {
+for (const id of ['food', 'water', 'litter', 'puddle', 'door', 'cat', 'gardenDoor', 'curtainL', 'curtainR', 'houseMouse']) {
   $(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); tapAt(id); });
 }
+for (const k in TOYS) $(TOYS[k].el).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); tapAt(k); });
+for (const el of ['basket', 'basketFront']) $(el).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); tapAt('basket'); });
 
 // ---------- main loop ----------
 function stepWalk(dt) {
@@ -1125,7 +1340,7 @@ function update(dt) {
   const n = cat.need;
   if (cat.act === "sleep") { n.hunger += 0.5 * dt; n.thirst += 0.5 * dt; n.pee += 0.5 * dt; }
   else   if (cat.loc === 'in') {
-    n.hunger += 1.5 * D * dt * night; n.thirst += 1.8 * D * dt * night; n.play += 1.6 * D * dt;
+    n.hunger += 1.5 * D * dt * night; n.thirst += 1.8 * D * dt * night; if (ownedToys().length) n.play += 1.6 * D * dt;
     n.pee += 1.4 * D * dt * night; n.out += 1.1 * D * dt * night;
   } else { n.hunger += 0.6 * D * dt; n.thirst += 0.6 * D * dt; }
   for (const k in n) n[k] = Math.min(n[k], 120);
@@ -1169,7 +1384,7 @@ function update(dt) {
         if (cat.holdT > 9) {
           cat.hasMouse = false; cat.reqT = 0;
           spawnGardenMouse({ x: cat.x, y: cat.y + 8 }, Math.random() < 0.5 ? BUSH[0] : BUSH[1], true);
-          addScore(10, cat.x, cat.y - 120, 'goed opgelet! 🐭');
+          addScore(PTS.mouseDrop, cat.x, cat.y - 120, 'goed opgelet! 🐭');
         }
       } else if (late) {
         addMood(-2.6 * D * dt);
@@ -1374,7 +1589,7 @@ function render(now) {
   // bubble
   const bub = $('bubble');
   let icon = null, alarm = false;
-  if (cat.req) { icon = cat.hasMouse ? "🐭" : REQ_ICON[cat.req]; alarm = cat.reqT > grace() && !cat.hasMouse; }
+  if (cat.req) { icon = cat.hasMouse ? "🐭" : (cat.req === 'play' && cat.toy) ? TOYS[cat.toy].icon : REQ_ICON[cat.req]; alarm = cat.reqT > grace() && !cat.hasMouse; }
   if (cat.warn) { icon = '⚠️'; alarm = true; }
   if (a === 'angry') { icon = '💢'; alarm = true; }
   if (a === 'hang') { icon = '🆘'; alarm = true; }
@@ -1425,7 +1640,7 @@ function frame(now) {
   // keep the loop alive even if something goes wrong in one frame
   requestAnimationFrame(frame);
   try {
-    if (running && !paused) {
+    if (running && !paused && !shopOpen) {
       update(dt);
       hudT += dt; if (hudT > 0.2) { hudT = 0; updateHud(); }
     }
@@ -1434,24 +1649,42 @@ function frame(now) {
 }
 
 // ---------- screens ----------
-const best = () => +(localStorage.getItem('milou-best') || 0);
-function showBest() { $('bestStart').textContent = best() ? 'Record: ⭐ ' + best() : ''; }
+const bestTime = () => +(localStorage.getItem('milou-besttime') || 0);
+function showBest() {
+  const b = bestTime();
+  $('bestStart').textContent = b ? '🏆 Snelste tijd: ' + fmtTime(b) : '';
+}
+showBest();
 function start() {
   audio(); newGame();
-  $('startScreen').hidden = true; $('overScreen').hidden = true; $('pauseScreen').hidden = true;
-  running = true; paused = false; lastT = performance.now();
+  $('startScreen').hidden = true; $('overScreen').hidden = true; $('pauseScreen').hidden = true; $('shopScreen').hidden = true;
+  running = true; paused = false; shopOpen = false; lastT = performance.now();
   meowSound(1.05);
 }
-function gameOver() {
-  running = false; cat.req = null; cat.warn = false;
-  const b = Math.max(best(), G.score); localStorage.setItem('milou-best', b);
-  $('finalScore').textContent = '⭐ ' + G.score;
-  const s = Math.floor(G.t);
-  const days = Math.floor((G.t / DAY_LEN) + 0.04);
-  $('finalTime').textContent = 'Volgehouden: ' + Math.floor(s / 60) + ' min ' + (s % 60) + ' s' + (days ? ` (${days} ${days === 1 ? 'dag' : 'dagen'})` : '');
-  $('finalBest').textContent = G.score >= b && G.score > 0 ? '🏆 Nieuw record!' : 'Record: ⭐ ' + b;
-  updateHud(); sBad();
+function endScreen() {
+  running = false; shopOpen = false; cat.req = null; cat.warn = false;
+  $('shopScreen').hidden = true;
+  updateHud();
   $('overScreen').hidden = false;
+}
+function win() {
+  if (!running) return;
+  const t = G.t, b = bestTime(), record = !b || t < b;
+  if (record) localStorage.setItem('milou-besttime', t.toFixed(1));
+  $('overTitle').textContent = 'Gewonnen! 🎉';
+  $('overText').textContent = 'Milou is helemaal blij met jou. Je haalde 1000 punten in:';
+  $('finalScore').textContent = '⏱ ' + fmtTime(t);
+  $('finalTime').textContent = '';
+  $('finalBest').textContent = record ? '🏆 Nieuwe snelste tijd!' : 'Snelste tijd: ' + fmtTime(b);
+  endScreen(); showBest(); sGood(); setTimeout(() => meowSound(1.2), 300);
+}
+function gameOver() {
+  $('overTitle').textContent = 'Game over';
+  $('overText').textContent = 'Milou is niet meer tevreden en gaat mopperend in de hoek liggen. 😾';
+  $('finalScore').textContent = '⭐ ' + G.score;
+  $('finalTime').textContent = 'Nog ' + Math.max(0, GOAL - G.score) + ' punten te gaan, na ' + fmtTime(G.t);
+  $('finalBest').textContent = bestTime() ? 'Snelste tijd: ' + fmtTime(bestTime()) : '';
+  endScreen(); sBad();
 }
 $('startBtn').addEventListener('click', start);
 $('againBtn').addEventListener('click', start);

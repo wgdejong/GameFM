@@ -5,22 +5,39 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **2.1.1** (staat ook op het startscherm van het spel).
+Huidige versie: **3.0.0** (staat ook op het startscherm van het spel).
+
+## Doel
+
+Haal zo snel mogelijk **1000 punten**: je tijd is je score (ongeveer 10 minuten). Bovenin zie je hoeveel punten je nog nodig hebt. Je snelste tijd wordt bewaard.
+
+## Winkel 🛒
+
+Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je begint met alleen eten, water en een kattenbak.
+
+| Te koop | Prijs | Wat het doet |
+|---|---|---|
+| 🥫 Zak voer | 25 | Eén keer het etensbakje vullen (je begint met 3) |
+| 🪨 Kattenbakgrit | 25 | Eén keer de kattenbak verschonen (je begint met 2) |
+| 🧶 Bolletje wol | 80 | Milou wil voortaan spelen: +20 per keer |
+| 🐁 Speelmuisje | 160 | +25 per keer |
+| 🪶 Kattenhengel | 240 | +30 per keer |
+| 🧺 Mandje | 180 | Ze slaapt er vaker en beter in: +15 per dutje |
 
 ## Binnen
 
 | Wat er gebeurt | Wat je doet |
 |---|---|
-| 🐟 Milou miauwt bij het etensbakje | Tik op het **etensbakje** |
+| 🐟 Milou miauwt bij het etensbakje | Tik op het **etensbakje** (kost 1 🥫) |
 | 💧 Milou miauwt bij het waterbakje | Tik op het **waterbakje** |
-| 🧶 Ze zit bij het bolletje wol | Tik op het **bolletje wol** |
-| 🧹 De kattenbak is vol | Tik op de **kattenbak** |
+| 🧶 Ze wil spelen (alleen als je speeltjes hebt) | Tik op het **speeltje** uit haar ballon |
+| 🧹 De kattenbak is vol | Tik op de **kattenbak** (kost 1 🪨) |
 | 🚪 Ze miauwt voor de glazen tuindeur | Tik op de **deur**: ze gaat de tuin in |
 | 😈 Er zit een **evil cat** achter het glas en Milou springt boos tegen de deur | Tik op de **deur** om hem weg te jagen |
 | 🌙 's Avonds krijgt ze de **zoomies** en rent ze naar de **gordijnen** (⚠️) | Tik snel op **Milou**, anders klimt ze erin en scheurt ze de gordijnen |
 | 🆘 Ze hangt in het gordijn | Tik op Milou om haar eruit te halen |
 | 🐭 Er loopt een muis door de kamer | Tik op de **muis** om hem te vangen |
-| 💤 Milou slaapt op haar dekentje | Laat haar met rust! Wakker maken kost punten; uitgeslapen geeft punten |
+| 💤 Milou slaapt (op de grond of in haar mandje) | Laat haar met rust! Wakker maken kost punten; uitgeslapen geeft punten |
 
 ## In de tuin
 
@@ -41,7 +58,7 @@ Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, 
 
 - Goede zorg geeft punten, met een bonus als je snel reageert.
 - Laat je Milou te lang wachten, dan krijg je minpunten en zakt haar tevredenheid (balk bovenaan).
-- Is ze helemaal ontevreden, dan is het **game over**. Je record wordt bewaard.
+- Is ze helemaal ontevreden, dan is het **game over**.
 
 ## Publiceren op de eigen website (OVHcloud)
 
@@ -57,9 +74,11 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 - Lokaal testen: `.claude/serve.ps1` start een kleine webserver op http://localhost:8123 (Claude Code gebruikt dit via `.claude/launch.json`).
 - Met `#debug` achter de URL kun je de spelstatus bekijken in de console via `window.__milou`.
+- Kerstversiering (boom en lampjes) staat automatisch aan van 1 december t/m 6 januari. Testen kan met `?xmas=1` of `?xmas=0` achter de URL.
 
 ## Versies
 
+- **3.0.0** — Haal 1000 punten zo snel mogelijk (je tijd is je score). Winkel met voer, kattenbakgrit, drie speeltjes en een mandje; voer en grit raken op. Geen namen meer bij de voorwerpen. Kerstboom en lampjes rond de feestdagen.
 - **2.1.1** — Fix: een gordijn bleef soms eindeloos heen en weer bewegen nadat de zoomies voorbij waren.
 - **2.1.0** — Milou klimt nu echt in de gordijnen (je ziet haar van achteren met haar nageltjes in de stof). Nieuw dekentje waarop ze soms slaapt, vooral 's avonds en 's nachts.
 - **2.0.2** — Fix: het spel bevroor soms als Milou vanuit de tuin naar binnen ging terwijl er een vogel in beeld was. Een fout in één frame kan het spel ook niet meer laten bevriezen.
