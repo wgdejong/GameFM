@@ -103,6 +103,12 @@
       <rect width="30" height="60" fill="#97c777"/>
       <path d="M8 20 l2 -6 l2 6 M40 44 l2 -6 l2 6 M24 52 l2 -5 l2 5" stroke="#7aa95c" stroke-width="1.5" fill="none"/>
     </pattern>
+    <pattern id="plaid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#d9a35c"/>
+      <rect width="24" height="8" y="8" fill="#c0563f" opacity=".55"/>
+      <rect width="8" height="24" x="8" fill="#c0563f" opacity=".45"/>
+      <path d="M0 4H24M4 0V24" stroke="#fff3d6" stroke-width="1" opacity=".6"/>
+    </pattern>
     <clipPath id="doorClip"><rect x="190" y="184" width="172" height="316"/></clipPath>
 
     <!-- shared stars -->
@@ -223,6 +229,12 @@
 
     <!-- ROOM LAYER (sorted by y) -->
     <g id="room">
+      <g id="blanket" class="tap" data-y="590">
+        <ellipse cx="78" cy="614" rx="62" ry="10" fill="#000" opacity=".1"/>
+        <path d="M22 600 Q20 584 40 582 L118 580 Q138 582 136 598 Q138 616 116 620 L40 622 Q20 620 22 600 Z" fill="url(#plaid)" stroke="#a8743a" stroke-width="2"/>
+        <path d="M30 612 Q60 606 90 614 Q110 618 128 610" stroke="#a8743a" stroke-width="1.5" fill="none" opacity=".6"/>
+        <text class="label" x="78" y="644">dekentje</text>
+      </g>
       <g id="toy" class="tap" data-y="585" transform="translate(-120 0)">
         <ellipse cx="290" cy="588" rx="22" ry="5" fill="#000" opacity=".12"/>
         <circle cx="290" cy="570" r="17" fill="#d96b8a"/>
@@ -361,6 +373,38 @@
         </g>
       </g>
     </g>
+    <!-- back view: climbing up the curtain -->
+    <g id="catBack" display="none">
+      <g filter="url(#fur)">
+        <path id="backTail" d="M-7 -26 C-16 10 10 34 2 66 C0 76 14 76 16 66 C24 32 8 6 9 -26 Z" fill="url(#furG)"/>
+        <ellipse id="legBL" cx="-25" cy="-20" rx="11" ry="21" fill="#2f2f36"/>
+        <ellipse id="legBR" cx="25" cy="-20" rx="11" ry="21" fill="#2f2f36"/>
+        <ellipse cx="0" cy="-62" rx="35" ry="52" fill="url(#furG)"/>
+        <ellipse cx="0" cy="-66" rx="15" ry="40" fill="#5b5b64" opacity=".55"/>
+        <g id="armL"><path d="M-20 -98 L-30 -166" stroke="#34343b" stroke-width="15" stroke-linecap="round"/></g>
+        <g id="armR"><path d="M20 -98 L30 -166" stroke="#34343b" stroke-width="15" stroke-linecap="round"/></g>
+        <path d="M-27 -128 L-22 -168 L-3 -140 Z" fill="#35353c"/>
+        <path d="M27 -128 L22 -168 L3 -140 Z" fill="#35353c"/>
+        <ellipse cx="0" cy="-124" rx="31" ry="27" fill="url(#headG)"/>
+      </g>
+      <path d="M-22 -168 L-21 -178 M22 -168 L21 -178" stroke="#3a3a41" stroke-width="2"/>
+      <g id="clawL"><path d="M-36 -168 l-2 -6 M-31 -170 l0 -7 M-26 -168 l2 -6" stroke="#eee" stroke-width="1.6" stroke-linecap="round"/></g>
+      <g id="clawR"><path d="M36 -168 l2 -6 M31 -170 l0 -7 M26 -168 l-2 -6" stroke="#eee" stroke-width="1.6" stroke-linecap="round"/></g>
+    </g>
+    <!-- curled up asleep -->
+    <g id="catSleep" display="none">
+      <g filter="url(#fur)">
+        <ellipse cx="4" cy="-30" rx="58" ry="31" fill="url(#furG)"/>
+        <ellipse cx="-16" cy="-22" rx="22" ry="11" fill="#8f8f99"/>
+        <path d="M-58 -52 L-62 -84 L-40 -64 Z" fill="#35353c"/>
+        <path d="M-28 -62 L-20 -90 L-12 -60 Z" fill="#35353c"/>
+        <ellipse cx="-36" cy="-44" rx="28" ry="22" fill="url(#headG)"/>
+        <path d="M58 -18 C66 8 -10 14 -52 -2 C-60 -6 -56 -16 -46 -13 C-10 -2 40 -4 44 -24 Z" fill="#3a3a42"/>
+        <path d="M-46 -6 C-50 -8 -50 -14 -44 -13" stroke="#6b6b75" stroke-width="4" fill="none"/>
+      </g>
+      <path d="M-49 -44 q5 4 10 0 M-31 -44 q5 4 10 0" stroke="#1d1d22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M-38 -35 L-32 -35 L-35 -31 Z" fill="#232328"/>
+    </g>
     <g id="bubble" display="none" transform="translate(48 -175)">
       <path d="M-26 -22 H26 Q34 -22 34 -14 V12 Q34 20 26 20 H-6 L-18 32 L-16 20 H-26 Q-34 20 -34 12 V-14 Q-34 -22 -26 -22 Z" fill="#fff" stroke="#2b2530" stroke-width="2"/>
       <text id="bubbleText" x="0" y="9" text-anchor="middle" font-size="26">🐟</text>
@@ -420,7 +464,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "2.0.2";
+const VERSION = "2.1.0";
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('scene'), room = $('room'), gardenLayer = $('gardenLayer'), birdsFly = $('birdsFly'), fx = $('fx');
@@ -435,6 +479,7 @@ const SPOT = {
   water:  { x: 170, y: 690 },
   litter: { x: 320, y: 690 },
   toy:    { x: 122, y: 598 },
+  bed:    { x: 82,  y: 606 },
   door:   { x: 276, y: 528 },   // inside, in front of the glass door
   glass:  { x: 276, y: 496 },   // just behind the glass
 };
@@ -713,6 +758,8 @@ function decide() {
     ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', n.play],
   ].filter(([, v]) => v >= 70).sort((a, b) => b[1] - a[1]);
   if (!cand.length) {
+    const napChance = (G.phase === "nacht") ? 0.4 : (G.phase === "avond" ? 0.18 : 0.08);
+    if (G.t > 15 && Math.random() < napChance) { walkTo(SPOT.bed, startSleep, 100); return; }
     cat.timer = rnd(1.5, 4);
     if (Math.random() < 0.55) walkTo({ x: rnd(FLOOR.x0, FLOOR.x1), y: rnd(FLOOR.y0, FLOOR.y1) }, () => idle(rnd(1.5, 3.5)));
     return;
@@ -725,6 +772,11 @@ function decide() {
   else if (k === 'out') walkTo(SPOT.door, () => request('out'));
 }
 function startEat(kind) { cat.act = kind === 'food' ? 'eat' : 'drink'; cat.timer = 2.6; }
+function startSleep() { cat.act = "sleep"; cat.timer = rnd(14, 24); cat.zzzT = 0.5; say("gaap... 😪"); }
+function wakeUp(natural) {
+  if (natural) { addScore(4, null, null, "uitgeslapen 😺"); addMood(4); }
+  idle(1);
+}
 function startLitter() { cat.act = 'litter'; cat.timer = 2.5; }
 function finishAct() {
   const a = cat.act;
@@ -988,6 +1040,7 @@ function tapAt(id) {
   } else if (id === 'puddle') {
     G.puddle = false; renderStatic(); sFill(); floatText(236, 650, 'opgeruimd', '#6d5a4a');
   } else if (id === 'toy') {
+    if (cat.act === "sleep") { floatText(170, 545, "ze slaapt 💤", "#6d5a4a"); return; }
     if (cat.req === 'play') {
       const b = clearRequest(); addScore(10 + b, 170, 545, '🧶');
       cat.act = 'play'; cat.timer = 3;
@@ -1013,7 +1066,11 @@ function tapAt(id) {
         const b = clearRequest(); addScore(10 + b, 200, 320, '🏠'); addMood(5); goInside(false);
       }
     } else { G.gdOpen = 1; sDoor(); floatText(200, 320, 'Milou speelt nog buiten 🌳', '#fff8ee'); }
+  } else if (id === "blanket") {
+    if (cat.act === "sleep") floatText(78, 570, "sst, ze slaapt 💤", "#6d5a4a");
+    else floatText(78, 570, "het dekentje van Milou", "#6d5a4a");
   } else if (id === 'cat') {
+    if (cat.act === "sleep") { addScore(-3, null, null, "ze sliep! 😾"); addMood(-4); wakeUp(false); return; }
     // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
     if (cat.req === 'in' && cat.loc === 'garden') { tapAt('gardenDoor'); return; }
     if (cat.req === 'out' && cat.loc === 'in') { tapAt('door'); return; }
@@ -1038,7 +1095,7 @@ function tapAt(id) {
     sSqueak(); addScore(5, 200, 480, 'muis gevangen en buiten gezet');
   }
 }
-for (const id of ['food', 'water', 'litter', 'puddle', 'toy', 'door', 'cat', 'gardenDoor', 'curtainL', 'curtainR', 'houseMouse']) {
+for (const id of ['food', 'water', 'litter', 'puddle', 'toy', 'door', 'cat', "blanket", 'gardenDoor', 'curtainL', 'curtainR', 'houseMouse']) {
   $(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); tapAt(id); });
 }
 
@@ -1067,7 +1124,8 @@ function update(dt) {
 
   // needs
   const n = cat.need;
-  if (cat.loc === 'in') {
+  if (cat.act === "sleep") { n.hunger += 0.5 * dt; n.thirst += 0.5 * dt; n.pee += 0.5 * dt; }
+  else   if (cat.loc === 'in') {
     n.hunger += 1.5 * D * dt * night; n.thirst += 1.8 * D * dt * night; n.play += 1.6 * D * dt;
     n.pee += 1.4 * D * dt * night; n.out += 1.1 * D * dt * night;
   } else { n.hunger += 0.6 * D * dt; n.thirst += 0.6 * D * dt; }
@@ -1207,6 +1265,14 @@ function update(dt) {
     case 'chase':
       if (!G.gm) idle(1);
       break;
+    case "sleep": {
+      cat.timer -= dt; cat.zzzT -= dt;
+      addMood(0.5 * dt);
+      if (cat.zzzT <= 0) { cat.zzzT = 1.6; floatText(cat.x + 30, cat.y - 70, "Zzz", "#6b6b9a"); }
+      const n2 = cat.need;
+      if (cat.timer <= 0 || Math.max(n2.hunger, n2.thirst, n2.pee) > 95) wakeUp(true);
+      break;
+    }
   }
 
   if (G.mood <= 0) gameOver();
@@ -1245,15 +1311,32 @@ function render(now) {
   if (a === 'stalk') { sy = 0.78; sx = 1.1; }
   if (a === 'pounce') bob = -Math.sin(cat.jump * Math.PI) * 50;
   if (a === 'angry') { sx = 1.18; sy = 1.05; bob = -Math.abs(Math.sin(t * 5.5)) * 60; }   // jumps against the glass
-  if (a === 'climb' || a === 'hang') { sy = 1.08; rot = Math.sin(t * 4) * 5; }
+  if (a === "climb") { rot = Math.sin(t * 6) * 3; bob = -Math.abs(Math.sin(t * 10)) * 4; }
+  if (a === "hang") { rot = Math.sin(t * 2.2) * 6; }
+  if (a === "sleep") { sy = 1 + Math.sin(t * 1.8) * 0.025; }
   if (cat.warn && a === 'curtainWarn') { sy = 0.85; }
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.opacity.toFixed(2));
   catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a));
   catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : y;
   const shadow = $('catShadow');
-  shadow.setAttribute('display', ['climb', 'hang'].includes(a) ? 'none' : 'inline');
-  shadow.setAttribute('rx', 40 + bob * 0.4);
+  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) ? "none" : "inline");
+  shadow.setAttribute("rx", a === "sleep" ? 62 : 40 + bob * 0.4);
+  // which drawing: front, back (climbing) or curled up (asleep)
+  const backView = ["climb", "hang", "drop"].includes(a), asleep = a === "sleep";
+  $("catBody").setAttribute("display", backView || asleep ? "none" : "inline");
+  $("catBack").setAttribute("display", backView ? "inline" : "none");
+  $("catSleep").setAttribute("display", asleep ? "inline" : "none");
+  if (backView) {
+    const c = a === "climb" ? Math.sin(t * 10) : a === "hang" ? Math.sin(t * 2.2) * 0.3 : 0;
+    $("armL").setAttribute("transform", `translate(0 ${(c * 9).toFixed(1)})`);
+    $("clawL").setAttribute("transform", `translate(0 ${(c * 9).toFixed(1)})`);
+    $("armR").setAttribute("transform", `translate(0 ${(-c * 9).toFixed(1)})`);
+    $("clawR").setAttribute("transform", `translate(0 ${(-c * 9).toFixed(1)})`);
+    $("legBL").setAttribute("transform", `translate(0 ${(-c * 7).toFixed(1)})`);
+    $("legBR").setAttribute("transform", `translate(0 ${(c * 7).toFixed(1)})`);
+    $("backTail").setAttribute("transform", `rotate(${(Math.sin(t * 3) * 8).toFixed(1)} 0 -26)`);
+  }
 
   // head
   let headT = '';
