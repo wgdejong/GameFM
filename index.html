@@ -420,7 +420,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = '2.0.1';
+const VERSION = "2.0.2";
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const svg = $('scene'), room = $('room'), gardenLayer = $('gardenLayer'), birdsFly = $('birdsFly'), fx = $('fx');
@@ -526,7 +526,7 @@ function mk(tag, attrs, parent) {
 let G, cat, lastT = 0, running = false, paused = false;
 function newGame() {
   // clean up dynamic things from a previous game
-  for (const b of (G ? G.birds : [])) b.el.remove();
+  for (const b of (G ? G.birds : [])) b.el.g.remove();
   if (G && G.gm) G.gm.el.remove();
   G = { score: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
         doorOpen: 0, gdOpen: 0, minusTick: 0, petCd: 0, scene: 'house',
@@ -792,7 +792,7 @@ function goInside(withMouse) {
 }
 function arriveHouse() {
   const withMouse = cat.bringMouse; cat.bringMouse = false;
-  for (const b of G.birds) b.el.remove();
+  for (const b of G.birds) b.el.g.remove();
   G.birds = [];
   if (G.gm) { G.gm.el.remove(); G.gm = null; }
   switchScene('house', () => {
@@ -1337,12 +1337,15 @@ let hudT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0);
   lastT = now;
-  if (running && !paused) {
-    update(dt);
-    hudT += dt; if (hudT > 0.2) { hudT = 0; updateHud(); }
-  }
-  render(now);
+  // keep the loop alive even if something goes wrong in one frame
   requestAnimationFrame(frame);
+  try {
+    if (running && !paused) {
+      update(dt);
+      hudT += dt; if (hudT > 0.2) { hudT = 0; updateHud(); }
+    }
+    render(now);
+  } catch (err) { console.error(err); }
 }
 
 // ---------- screens ----------
