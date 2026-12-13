@@ -43,6 +43,14 @@ Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, 
 - Laat je Milou te lang wachten, dan krijg je minpunten en zakt haar tevredenheid (balk bovenaan).
 - Is ze helemaal ontevreden, dan is het **game over**. Je record wordt bewaard.
 
+## Publiceren op de eigen website (OVHcloud)
+
+Bij elke gepubliceerde **release** op GitHub zet `.github/workflows/deploy.yml` het spel automatisch via SFTP op de eigen hosting. Pushen naar `main` alleen verandert de eigen site niet.
+
+- Eenmalig: maak in *Settings → Secrets and variables → Actions* de secrets `SFTP_HOST`, `SFTP_USER` en `SFTP_PASSWORD` aan, en eventueel de variabelen `SFTP_DIR` (standaard `www/milou`) en `SITE_URL`.
+- Live zetten: maak een release (bijvoorbeeld `v2.2.0`) op GitHub.
+- Oudere versie terugzetten: *Actions → Deploy naar eigen hosting → Run workflow*, en vul de tag in.
+
 ## Ontwikkelen
 
 Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluiden komen uit de Web Audio API.
