@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.2.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.2.1** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -58,7 +58,7 @@ Tik in de tuin op het bordje **Speeltuin**. Kater **O'Malley** komt er dan ook a
 |---|---|
 | Tik op de **schommels** | Ze gaan samen schommelen; nog eens tikken is een duwtje |
 | Tik op de **wip** | Ze gaan samen op de wip; nog eens tikken en het gaat sneller |
-| Tik op **Milou** of **O'Malley** | Ze spelen tikkertje |
+| Tik op het **gras** | Ze spelen tikkertje, ook als ze op de schommels of de wip zitten |
 | Tik op het bordje **Naar huis** | Milou gaat terug naar de tuin |
 
 Doe je niets, dan kiezen ze zelf iets. Is Milou bezig met een vogel of muis, dan moet dat eerst klaar zijn.
@@ -91,6 +91,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.2.1** — Tik in de speeltuin op het gras voor tikkertje, ook als ze op de schommels of de wip zitten.
 - **3.2.0** — Schilderijtje van O'Malley en een klok aan de muur die de tijd in het spel aanwijst. Milou valt niet meer twee keer achter elkaar in slaap. Er komt vaker een muis in de tuin.
 - **3.1.0** — Speeltuin met twee schommels, een wip en kater O'Malley. Te bereiken via het bordje in de tuin.
 - **3.0.0** — Haal 1000 punten zo snel mogelijk (je tijd is je score). Winkel met voer, kattenbakgrit, drie speeltjes en een mandje; voer en grit raken op. Geen namen meer bij de voorwerpen. Kerstboom en lampjes rond de feestdagen.

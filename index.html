@@ -482,10 +482,12 @@
     <!-- fence -->
     <rect x="-800" y="418" width="2000" height="56" fill="url(#fenceP)"/>
     <!-- grass, with soft sand under the swings -->
+    <g id="parkGrass" class="tap">
     <rect x="-800" y="470" width="2000" height="1100" fill="url(#lawn)"/>
     <ellipse cx="200" cy="512" rx="164" ry="26" fill="#ecd9a4"/>
     <ellipse cx="240" cy="672" rx="146" ry="22" fill="#ecd9a4"/>
     <g><circle cx="30" cy="560" r="4" fill="#fff"/><circle cx="376" cy="570" r="4" fill="#f2c94c"/><circle cx="350" cy="730" r="4" fill="#eb7d9a"/><circle cx="130" cy="728" r="4" fill="#f2c94c"/><circle cx="206" cy="742" r="4" fill="#fff"/><circle cx="18" cy="728" r="4" fill="#eb7d9a"/></g>
+    </g>
 
     <g id="parkLayer">
       <!-- two swings -->
@@ -669,7 +671,7 @@
           <li>🐦 Landt er een <b>vogeltje</b>? Tik er binnen <b>5 seconden</b> op</li>
           <li>🐭 Heeft Milou een <b>muis</b>? <b>Laat haar niet binnen</b> tot ze hem loslaat!</li>
           <li>🏠 Zit ze voor de tuindeur te miauwen? Tik op de <b>deur</b></li>
-          <li>🛝 Tik op het bordje <b>Speeltuin</b> en speel met kater <b>O'Malley</b>: schommelen, wippen en tikkertje. Je tijd staat daar stil en je krijgt er geen punten</li>
+          <li>🛝 Tik op het bordje <b>Speeltuin</b> en speel met kater <b>O'Malley</b>: schommelen, wippen en tikkertje (tik op het gras). Je tijd staat daar stil en je krijgt er geen punten</li>
         </ul>
         <p style="font-size:14.5px">Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
         <button class="btn" id="startBtn">Start</button>
@@ -704,7 +706,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.2.0";
+const VERSION = "3.2.1";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -1376,6 +1378,7 @@ function parkTap(id) {
   if (id === 'signPark') { goPark(); return; }
   if (!P || P.leaving) return;
   if (id === 'signHome') leavePark();
+  else if (id === "parkGrass") { if (P.mode !== "tag") setMode("tag"); }       // always works, also from the swings or seesaw
   else if (id === 'swings' || id === 'seesaw') {
     const mode = id === 'swings' ? 'swing' : 'seesaw';
     if (P.mode !== mode) { setMode(mode); return; }
@@ -1388,7 +1391,7 @@ function parkTap(id) {
     else if (id === 'cat') meow(false); else omSay();
   }
 }
-for (const id of ['signPark', 'signHome', 'swings', 'seesaw', 'omalley'])
+for (const id of ["signPark", "signHome", "swings", "seesaw", "omalley", "parkGrass"])
   $(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); parkTap(id); });
 
 function updatePark(dt) {
