@@ -1,11 +1,14 @@
-# Zet Milou op de eigen hosting (OVHcloud) zodra er een release wordt gepubliceerd.
+# Zet het spel Milou op https://www.miloudekat.nl/game/ zodra er een release wordt gepubliceerd.
 #
 # Eenmalig instellen in GitHub: Settings → Secrets and variables → Actions
-#   Secrets:   SFTP_HOST      bv. ssh.cluster0XX.hosting.ovh.net
-#              SFTP_USER      je FTP/SSH-login van OVH
-#              SFTP_PASSWORD  het wachtwoord van die login
-#   Variables: SFTP_DIR       map op de hosting, bv. www/milou   (standaard: www/milou)
-#              SITE_URL       (optioneel) bv. https://jouwdomein.nl/milou/  → wordt na het uploaden gecontroleerd
+#   Secrets:   MILOU_SFTP_HOST      bv. ssh.cluster0XX.hosting.ovh.net
+#              MILOU_SFTP_USER      de FTP/SSH-login van de hosting van miloudekat.nl
+#              MILOU_SFTP_PASSWORD  het wachtwoord van die login
+#   Variables: MILOU_SFTP_DIR       (optioneel) map op de hosting, standaard www/game
+#              MILOU_SITE_URL       (optioneel) standaard https://www.miloudekat.nl/game/
+#
+# De map erboven (www) is van de website, die in een andere repo staat.
+# Deze workflow schrijft daarom alleen index.html en version.txt in de map van het spel.
 #
 # Een oudere versie terugzetten: tabblad Actions → "Deploy naar eigen hosting" → Run workflow → vul de tag in (bv. v2.0.2).
 
@@ -32,19 +35,19 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
-      SFTP_DIR: ${{ vars.SFTP_DIR || 'www/milou' }}
-      SITE_URL: ${{ vars.SITE_URL }}
+      SFTP_DIR: ${{ vars.MILOU_SFTP_DIR || 'www/game' }}
+      SITE_URL: ${{ vars.MILOU_SITE_URL || 'https://www.miloudekat.nl/game/' }}
     steps:
       - name: Controleer instellingen
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
         run: |
           missing=""
-          [ -z "$SFTP_HOST" ] && missing="$missing SFTP_HOST"
-          [ -z "$SFTP_USER" ] && missing="$missing SFTP_USER"
-          [ -z "$SFTP_PASSWORD" ] && missing="$missing SFTP_PASSWORD"
+          [ -z "$SFTP_HOST" ] && missing="$missing MILOU_SFTP_HOST"
+          [ -z "$SFTP_USER" ] && missing="$missing MILOU_SFTP_USER"
+          [ -z "$SFTP_PASSWORD" ] && missing="$missing MILOU_SFTP_PASSWORD"
           if [ -n "$missing" ]; then
             echo "::error::Deze secrets ontbreken:$missing (Settings → Secrets and variables → Actions)"
             exit 1
@@ -68,18 +71,19 @@ jobs:
 
       - name: Upload via SFTP
         env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
         run: |
           # Eerst als tijdelijk bestand uploaden en daarna hernoemen,
           # zodat bezoekers nooit een half geüpload spel te zien krijgen.
+          # Lukt het openen van de map niet, dan stoppen we: anders komt het spel in de verkeerde map.
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
           set sftp:auto-confirm yes
           set net:max-retries 2
           set net:timeout 20
           mkdir -p -f "$SFTP_DIR"
-          cd "$SFTP_DIR"
+          cd "$SFTP_DIR" || exit 1
           put site/index.html -o index.html.uploading
           rm -f index.html
           mv index.html.uploading index.html
