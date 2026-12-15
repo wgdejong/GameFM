@@ -66,6 +66,14 @@
   #evilTail { transform-origin:26px -20px; animation:evilTail 1.2s ease-in-out infinite; }
   @keyframes shake { 0%,100% { transform:skewX(0); } 25% { transform:skewX(3deg); } 75% { transform:skewX(-3deg); } }
   .shaking { animation:shake .25s linear infinite; transform-box:fill-box; transform-origin:50% 0; }
+  .signTxt { font-size:15px; font-weight:800; fill:#5a3a18; pointer-events:none; }
+  #omTail { transform-origin:24px -16px; animation:sway 2.1s ease-in-out infinite; }
+  .wagging #omTail { animation-duration:.45s; }
+  @keyframes drift { from { transform:translateX(-18px); } to { transform:translateX(26px); } }
+  .cloud { animation:drift 14s ease-in-out infinite alternate; }
+  .cloud.slow { animation-duration:23s; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #sunRays { transform-origin:326px 92px; animation:spin 40s linear infinite; }
 </style>
 </head>
 <body>
@@ -101,6 +109,19 @@
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop id="sky0" offset="0" stop-color="#bfe0f5"/><stop id="sky1" offset="1" stop-color="#eaf5fb"/>
     </linearGradient>
+    <linearGradient id="skyPark" x1="0" y1=".72" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb0ee"/><stop offset="1" stop-color="#c9ecff"/>
+    </linearGradient>
+    <radialGradient id="omG" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#eda04c"/><stop offset=".6" stop-color="#db8431"/><stop offset="1" stop-color="#bd6820"/>
+    </radialGradient>
+    <radialGradient id="omHeadG" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#efa654"/><stop offset="1" stop-color="#d07828"/>
+    </radialGradient>
+    <pattern id="fenceP" x="0" y="418" width="26" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 18 H26 M0 40 H26" stroke="#e9e2d6" stroke-width="5"/>
+      <path d="M6 56 V9 L13 1 L20 9 V56 Z" fill="#fbf8f1" stroke="#ddd4c4" stroke-width="1"/>
+    </pattern>
     <radialGradient id="glowG">
       <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffcf70" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/>
     </radialGradient>
@@ -402,8 +423,115 @@
     <g transform="translate(14 700)"><ellipse cx="18" cy="6" rx="10" ry="6" fill="#2a3a22"/><circle cx="-6" cy="-20" r="34" fill="#4f7d43"/><circle cx="20" cy="-8" r="24" fill="#5f9150"/></g>
     <g transform="translate(392 660)"><ellipse cx="-20" cy="4" rx="10" ry="6" fill="#2a3a22"/><circle cx="6" cy="-22" r="34" fill="#4f7d43"/><circle cx="-20" cy="-8" r="22" fill="#5f9150"/></g>
 
-    <g id="gardenLayer"></g>
+    <g id="gardenLayer">
+      <!-- sign to the playground -->
+      <g id="signPark" class="tap" data-y="566">
+        <rect x="280" y="488" width="104" height="86" fill="#000" opacity="0"/>
+        <ellipse cx="332" cy="566" rx="16" ry="4" fill="#000" opacity=".15"/>
+        <rect x="328" y="508" width="8" height="58" rx="2" fill="#8a5a2a"/>
+        <path d="M288 498 H364 L380 513 L364 528 H288 Z" fill="#f2c94c" stroke="#8a5a2a" stroke-width="3" stroke-linejoin="round"/>
+        <text x="328" y="518.5" text-anchor="middle" class="signTxt">Speeltuin</text>
+      </g>
+    </g>
     <g id="birdsFly"></g>
+  </g>
+
+  <!-- ===================== PLAYGROUND (always sunny) ===================== -->
+  <g id="park" display="none">
+    <rect x="-800" y="-1500" width="2000" height="2000" fill="url(#skyPark)"/>
+    <g id="parkSun" transform="translate(-20 0)">
+      <circle cx="326" cy="92" r="52" fill="#fff3b8" opacity=".45"/>
+      <path id="sunRays" d="M326 26 V8 M326 158 V176 M260 92 H242 M392 92 H410 M279 45 L267 33 M373 139 L385 151 M279 139 L267 151 M373 45 L385 33" stroke="#ffd45e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="326" cy="92" r="34" fill="#ffd45e"/>
+    </g>
+    <g fill="#fff">
+      <g class="cloud"><ellipse cx="90" cy="96" rx="42" ry="15"/><circle cx="76" cy="84" r="17"/><circle cx="101" cy="80" r="21"/></g>
+      <g class="cloud slow" opacity=".85"><ellipse cx="200" cy="176" rx="34" ry="11"/><circle cx="190" cy="168" r="13"/><circle cx="209" cy="165" r="16"/></g>
+      <g class="cloud" opacity=".8"><ellipse cx="-130" cy="140" rx="40" ry="13"/><circle cx="-142" cy="130" r="15"/><circle cx="-120" cy="127" r="19"/></g>
+      <g class="cloud slow" opacity=".85"><ellipse cx="540" cy="150" rx="40" ry="13"/><circle cx="528" cy="140" r="15"/><circle cx="550" cy="137" r="19"/></g>
+    </g>
+    <!-- hills and trees -->
+    <path d="M-800 420 Q-600 300 -380 390 Q-180 290 20 380 Q180 310 330 372 Q520 290 700 385 Q950 290 1200 400 V520 H-800 Z" fill="#a9d28d"/>
+    <g id="parkTrees">
+      <rect x="10" y="350" width="13" height="120" fill="#7a5a3e"/><circle cx="16" cy="324" r="46" fill="#5f9f50"/><circle cx="-14" cy="350" r="32" fill="#70b05e"/><circle cx="44" cy="352" r="28" fill="#70b05e"/>
+      <rect x="378" y="360" width="13" height="110" fill="#7a5a3e"/><circle cx="385" cy="332" r="44" fill="#5f9f50"/><circle cx="412" cy="356" r="32" fill="#70b05e"/><circle cx="358" cy="360" r="26" fill="#70b05e"/>
+      <rect x="-212" y="350" width="13" height="120" fill="#7a5a3e"/><circle cx="-206" cy="326" r="48" fill="#5f9f50"/><circle cx="-172" cy="352" r="30" fill="#70b05e"/>
+      <rect x="600" y="350" width="13" height="120" fill="#7a5a3e"/><circle cx="606" cy="326" r="48" fill="#5f9f50"/><circle cx="572" cy="352" r="30" fill="#70b05e"/>
+    </g>
+    <!-- fence -->
+    <rect x="-800" y="418" width="2000" height="56" fill="url(#fenceP)"/>
+    <!-- grass, with soft sand under the swings -->
+    <rect x="-800" y="470" width="2000" height="1100" fill="url(#lawn)"/>
+    <ellipse cx="200" cy="512" rx="164" ry="26" fill="#ecd9a4"/>
+    <ellipse cx="240" cy="672" rx="146" ry="22" fill="#ecd9a4"/>
+    <g><circle cx="30" cy="560" r="4" fill="#fff"/><circle cx="376" cy="570" r="4" fill="#f2c94c"/><circle cx="350" cy="730" r="4" fill="#eb7d9a"/><circle cx="130" cy="728" r="4" fill="#f2c94c"/><circle cx="206" cy="742" r="4" fill="#fff"/><circle cx="18" cy="728" r="4" fill="#eb7d9a"/></g>
+
+    <g id="parkLayer">
+      <!-- two swings -->
+      <g id="swings" class="tap" data-y="512">
+        <rect x="52" y="244" width="296" height="274" fill="#000" opacity="0"/>
+        <path d="M74 258 L46 512 M74 258 L98 506 M326 258 L302 506 M326 258 L354 512" stroke="#3f7fbf" stroke-width="9" stroke-linecap="round"/>
+        <path d="M60 400 H88 M312 400 H340" stroke="#3f7fbf" stroke-width="6"/>
+        <rect x="62" y="250" width="276" height="12" rx="6" fill="#e0574a"/>
+        <g id="swing0"><path d="M112 260 V458 M158 260 V458" stroke="#8d8d96" stroke-width="3"/><rect x="105" y="455" width="60" height="9" rx="3" fill="#f2c94c" stroke="#b98a24" stroke-width="1.5"/></g>
+        <g id="swing1"><path d="M242 260 V458 M288 260 V458" stroke="#8d8d96" stroke-width="3"/><rect x="235" y="455" width="60" height="9" rx="3" fill="#f2c94c" stroke="#b98a24" stroke-width="1.5"/></g>
+      </g>
+      <!-- seesaw -->
+      <g id="seesaw" class="tap" data-y="668">
+        <rect x="116" y="610" width="248" height="76" fill="#000" opacity="0"/>
+        <path d="M240 630 L218 674 H262 Z" fill="#3f7fbf" stroke="#2f639a" stroke-width="2" stroke-linejoin="round"/>
+        <g id="plank">
+          <rect x="120" y="626" width="240" height="11" rx="5" fill="#e0574a"/>
+          <rect x="120" y="626" width="26" height="11" rx="5" fill="#f2c94c"/><rect x="334" y="626" width="26" height="11" rx="5" fill="#f2c94c"/>
+          <path d="M178 626 V608 M172 608 H184 M302 626 V608 M296 608 H308" stroke="#5b5b64" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <circle cx="240" cy="632" r="6" fill="#f6f2ea" stroke="#2f639a" stroke-width="2"/>
+      </g>
+      <!-- sign back home -->
+      <g id="signHome" class="tap" data-y="640">
+        <rect x="0" y="560" width="106" height="90" fill="#000" opacity="0"/>
+        <ellipse cx="54" cy="640" rx="16" ry="4" fill="#000" opacity=".15"/>
+        <rect x="50" y="584" width="8" height="56" rx="2" fill="#8a5a2a"/>
+        <path d="M100 572 H20 L4 587 L20 602 H100 Z" fill="#f2c94c" stroke="#8a5a2a" stroke-width="3" stroke-linejoin="round"/>
+        <text x="57" y="592.5" text-anchor="middle" class="signTxt">Naar huis</text>
+      </g>
+      <!-- O'Malley: short-haired ginger tabby with a white bib and white socks -->
+      <g id="omalley" class="tap" data-y="600" display="none">
+        <ellipse id="omShadow" cx="0" cy="0" rx="38" ry="8" fill="#000" opacity=".15"/>
+        <g id="omTail">
+          <path d="M24 -14 C60 -6 82 -42 70 -88" stroke="#d9822f" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M44 -20 L50 -8 M58 -32 L70 -24 M65 -49 L79 -45 M67 -66 L80 -66" stroke="#a9571c" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <path d="M-22 -86 C-42 -60 -46 -20 -34 -4 H34 C46 -20 42 -60 22 -86 Z" fill="url(#omG)"/>
+        <path d="M-38 -50 Q-30 -48 -25 -42 M-41 -34 Q-32 -32 -27 -26 M38 -50 Q30 -48 25 -42 M41 -34 Q32 -32 27 -26 M-33 -65 Q-27 -62 -23 -57 M33 -65 Q27 -62 23 -57" stroke="#a9571c" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <path d="M-20 -82 Q-18 -44 0 -34 Q18 -44 20 -82 Z" fill="#fffaf2"/>
+        <!-- back paws, front legs, white socks -->
+        <ellipse cx="-29" cy="-4" rx="11" ry="6" fill="#fffaf2"/><ellipse cx="29" cy="-4" rx="11" ry="6" fill="#fffaf2"/>
+        <path d="M-17 -48 L-15 -8 H-3 L-2 -44 Z M17 -48 L15 -8 H3 L2 -44 Z" fill="#dd8934"/>
+        <path d="M-16 -32 H-8 M-15 -23 H-7 M16 -32 H8 M15 -23 H7" stroke="#a9571c" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-16 -14 H-2 V-5 Q-2 1 -9 1 Q-17 1 -17 -5 Z M16 -14 H2 V-5 Q2 1 9 1 Q17 1 17 -5 Z" fill="#fffaf2"/>
+        <path d="M-11 -3 V0 M-7 -3 V0 M11 -3 V0 M7 -3 V0" stroke="#d8c9b4" stroke-width="1.2"/>
+        <g id="omHead">
+          <path d="M-36 -106 Q-38 -134 -33 -152 Q-16 -142 -6 -126 Z" fill="#d07a2a"/>
+          <path d="M36 -106 Q38 -134 33 -152 Q16 -142 6 -126 Z" fill="#d07a2a"/>
+          <path d="M-31 -114 Q-33 -132 -30 -144 Q-20 -136 -14 -126 Z" fill="#eab09a"/>
+          <path d="M31 -114 Q33 -132 30 -144 Q20 -136 14 -126 Z" fill="#eab09a"/>
+          <path d="M0 -133 C26 -133 40 -118 39 -100 C38 -82 22 -71 0 -71 C-22 -71 -38 -82 -39 -100 C-40 -118 -26 -133 0 -133 Z" fill="url(#omHeadG)"/>
+          <!-- tabby M and cheek stripes -->
+          <path d="M-17 -115 L-12 -129 L-5 -119 L0 -131 L5 -119 L12 -129 L17 -115" stroke="#a9571c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M-38 -101 Q-31 -100 -26 -97 M-36 -91 Q-30 -91 -25 -89 M38 -101 Q31 -100 26 -97 M36 -91 Q30 -91 25 -89" stroke="#a9571c" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <!-- lighter muzzle, white chin -->
+          <ellipse cx="-8" cy="-84" rx="11" ry="8" fill="#f0b673"/><ellipse cx="8" cy="-84" rx="11" ry="8" fill="#f0b673"/>
+          <path d="M-13 -79 Q0 -84 13 -79 Q9 -69 0 -69 Q-9 -69 -13 -79 Z" fill="#fffaf2"/>
+          <g class="omEye" data-x="-15"><ellipse rx="8.5" ry="7.2" fill="#b9c07e" stroke="#7a4216" stroke-width="1.5"/><ellipse class="omPupil" rx="3" ry="5.6" fill="#151518"/><circle cx="2.5" cy="-2.5" r="1.7" fill="#fff"/></g>
+          <g class="omEye" data-x="15"><ellipse rx="8.5" ry="7.2" fill="#b9c07e" stroke="#7a4216" stroke-width="1.5"/><ellipse class="omPupil" rx="3" ry="5.6" fill="#151518"/><circle cx="2.5" cy="-2.5" r="1.7" fill="#fff"/></g>
+          <path d="M-5.5 -92 Q0 -94 5.5 -92 L0 -85.5 Z" fill="#b5614a"/>
+          <path id="omMouthClosed" d="M0 -85.5 Q-4 -79 -10 -82 M0 -85.5 Q4 -79 10 -82" stroke="#6b3a1c" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+          <ellipse id="omMouthOpen" cx="0" cy="-78" rx="6" ry="6.5" fill="#7a2f35" display="none"/>
+          <path d="M-13 -86 L-46 -93 M-13 -83 L-47 -82 M-13 -80 L-42 -71 M13 -86 L46 -93 M13 -83 L47 -82 M13 -80 L42 -71" stroke="#fff" stroke-width="1.2" opacity=".9"/>
+        </g>
+      </g>
+    </g>
   </g>
 
   <!-- the cat (moved between #room and #gardenLayer) -->
@@ -520,6 +648,7 @@
           <li>🐦 Landt er een <b>vogeltje</b>? Tik er binnen <b>5 seconden</b> op</li>
           <li>🐭 Heeft Milou een <b>muis</b>? <b>Laat haar niet binnen</b> tot ze hem loslaat!</li>
           <li>🏠 Zit ze voor de tuindeur te miauwen? Tik op de <b>deur</b></li>
+          <li>🛝 Tik op het bordje <b>Speeltuin</b> en speel met kater <b>O'Malley</b>: schommelen, wippen en tikkertje. Je tijd staat daar stil en je krijgt er geen punten</li>
         </ul>
         <p style="font-size:14.5px">Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
         <button class="btn" id="startBtn">Start</button>
@@ -554,7 +683,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.0.0";
+const VERSION = "3.1.0";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -634,6 +763,27 @@ function meowSound(pitch = 1, urgent = false) {
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(f); f.connect(f2); f2.connect(g); g.connect(ac.destination);
   o.start(t); o.stop(t + dur + 0.05);
+}
+// O'Malley: a lower, rougher tomcat voice that drops at the end ("mauw")
+function omalleySound() {
+  if (!soundOn || !audio()) return;
+  const t = ac.currentTime, dur = 0.8;
+  const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), vib = ac.createOscillator(), vg = ac.createGain();
+  o.type = 'sawtooth'; o2.type = 'square';
+  for (const [x, m] of [[o, 1], [o2, 0.5]]) {
+    x.frequency.setValueAtTime(270 * m, t);
+    x.frequency.linearRampToValueAtTime(330 * m, t + dur * 0.2);
+    x.frequency.linearRampToValueAtTime(175 * m, t + dur);
+  }
+  vib.frequency.value = 24; vg.gain.value = 13; vib.connect(vg); vg.connect(o.frequency);      // growl
+  f.type = 'bandpass'; f.Q.value = 2.2;
+  f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1250, t + dur * 0.3); f.frequency.linearRampToValueAtTime(420, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.4, t + 0.05);
+  g.gain.setValueAtTime(0.4, t + dur * 0.5);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(ac.destination);
+  for (const x of [o, o2, vib]) { x.start(t); x.stop(t + dur + 0.05); }
 }
 function blip(freqs, type = 'triangle', len = 0.09, vol = 0.18) {
   if (!soundOn || !audio()) return;
@@ -730,6 +880,7 @@ function newGame() {
     need: { hunger: rnd(35, 55), thirst: rnd(10, 35), play: 0, pee: rnd(10, 40), out: rnd(25, 45) },
     outT: 0, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0,
   };
+  resetPark();
   showScene('house');
   room.appendChild(catEl);
   $('evil').setAttribute('display', 'none');
@@ -737,7 +888,7 @@ function newGame() {
   renderStatic(); renderCurtains();
   renderOwned();
   updateHud();
-  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
 const diff = () => 1 + Math.min(G.t, 360) / 360;      // slowly gets harder, max x2 after 6 min
 const grace = () => Math.max(5, 10 - G.t / 70);       // seconds before penalties
@@ -764,6 +915,10 @@ function clockText() {
   return icon + ' ' + String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(Math.floor(mins / 15) * 15 % 60).padStart(2, '0');
 }
 function renderDayNight() {
+  if (G.scene === 'park') {                       // always sunny in the playground
+    for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
+    return;
+  }
   const f = dayF(), d = darkness(f), w = warmth(f), k = d / 0.55;
   $('night').setAttribute('opacity', d.toFixed(3));
   $('dusk').setAttribute('opacity', w.toFixed(3));
@@ -791,6 +946,7 @@ function showScene(name) {
   G.scene = name;
   $('house').setAttribute('display', name === 'house' ? 'inline' : 'none');
   $('garden').setAttribute('display', name === 'garden' ? 'inline' : 'none');
+  $('park').setAttribute('display', name === 'park' ? 'inline' : 'none');
   $('stage').style.background = name === 'house' ? '#efe3cf' : '#8fbf6f';
 }
 let fading = false;
@@ -820,6 +976,7 @@ function catScale() {
   if (cat.act === 'jumpIn') return cat.s;
   if (['climb', 'hang', 'drop'].includes(cat.act)) return floorScale(CURTAIN[cat.curtain].base.y);
   if (cat.loc === 'garden') return gardenScale(cat.y);
+  if (cat.loc === 'park') return cat.ps;
   return floorScale(cat.y);
 }
 function catScreenPos() { return { x: cat.x, y: cat.y - 130 * catScale() }; }
@@ -880,8 +1037,9 @@ function updateHud() {
   $('gritStock').textContent = '🪨 ' + G.stock.grit;
   $('foodStock').classList.toggle('empty', G.stock.food === 0);
   $('gritStock').classList.toggle('empty', G.stock.grit === 0);
-  $('timer').textContent = '⏱ ' + fmtTime(G.t);
-  $('clock').textContent = clockText();
+  const inPark = G.scene === 'park';
+  $('timer').textContent = (inPark ? '⏸ ' : '⏱ ') + fmtTime(G.t);
+  $('clock').textContent = inPark ? '☀️ pauze' : clockText();
   // nudge towards the shop when you have run out of something you need
   $('shopBtn').classList.toggle('pulse', running && (G.stock.food === 0 || G.stock.grit === 0));
   const f = $('moodFill');
@@ -1043,7 +1201,7 @@ function arriveGarden() {
     cat.outT = rnd(16, 28);
     G.birdT = rnd(1.5, 3);
     G.gmT = Math.random() < (G.phase === 'nacht' || G.phase === 'avond' ? 0.75 : 0.4) ? rnd(5, 14) : -1;
-    walkTo({ x: rnd(120, 280), y: rnd(600, 660) }, () => idle(1), 110);
+    walkTo({ x: rnd(120, 250), y: rnd(600, 660) }, () => idle(1), 110);
   });
 }
 function goInside(withMouse) {
@@ -1065,6 +1223,226 @@ function arriveHouse() {
     cat.x = cat.from.x; cat.y = cat.from.y;
     if (withMouse) setTimeout(() => spawnHouseMouse(), 700);
   });
+}
+
+// ---------- playground (bonus: no points, the clock and Milou's needs stand still) ----------
+const PK = { pivots: [135, 265], pivotY: 256, rope: 200, see: { x: 240, y: 631, arm: 94 }, sign: { x: 124, y: 652 }, gardenSign: { x: 312, y: 582 } };
+const om = { x: 450, y: 600, st: 'idle', ps: 0.65, rot: 0, mouthT: 0, blinkT: 3 };   // O'Malley
+let P = null;                                                                       // playground state
+const parkScale = y => 0.52 + clamp((y - 500) / 200, 0, 1) * 0.26;
+const pals = () => [cat, om];
+function omSay(txt) {
+  om.mouthT = 0.7; omalleySound();
+  floatText(om.x, om.y - 150 * om.ps, txt || 'Mauw!', '#b5601c');
+}
+function goPark() {
+  if (cat.loc !== 'garden' || !['gIdle', 'walk', 'wait', 'stalk', 'pounce', 'chase'].includes(cat.act)) return;
+  const no = txt => floatText(200, 470, txt, '#6d5a4a');
+  if (cat.hasMouse) { no('eerst de muis loslaten! 🐭'); return; }
+  if (['stalk', 'pounce'].includes(cat.act) || G.birds.some(b => b.state === 'ground' || b.state === 'descend')) { no('eerst het vogeltje! 🐦'); return; }
+  if (G.gm) { no('eerst de muis! 🐭'); return; }
+  cat.backOutT = cat.req === 'in' ? 2 : Math.max(cat.outT, 2);     // afterwards she still wants to go in
+  cat.req = null; cat.reqT = 0; cat.onArrive = null;
+  cat.act = 'toPark'; cat.path = { ...PK.gardenSign }; cat.speed = 150;
+  blip([520, 660, 880], 'triangle', 0.08, 0.12);
+}
+function clearGardenAnimals() {
+  for (const b of G.birds) b.el.g.remove();
+  G.birds = [];
+  if (G.gm) { G.gm.el.remove(); G.gm = null; }
+}
+function enterPark() {
+  switchScene('park', () => {
+    clearGardenAnimals();
+    $('parkLayer').appendChild(catEl);
+    P = { t: 0, mode: 'free', left: 7, last: '', amp: [0, 0], ang: [0, 0], ph: 0, tilt: -11, sph: 0, boost: 0, omHere: false, leaving: 0 };
+    Object.assign(cat, { loc: 'park', act: 'park', opacity: 1, x: -20, y: 600, rot: 0, z: null, ps: parkScale(600) });
+    Object.assign(om, { x: 450, y: 600, st: 'away', rot: 0, z: null, ps: parkScale(600) });
+    $('omalley').setAttribute('display', 'none');
+    go(cat, { x: 165, y: 600 }, 120);
+    updateHud();
+  });
+}
+function resetPark() { P = null; $('omalley').setAttribute('display', 'none'); }
+function omArrives() {
+  P.omHere = true; $('omalley').setAttribute('display', 'inline');
+  go(om, { x: 275, y: 600 }, 120, () => {
+    omSay("Mauw! 👋");
+    floatText(200, 400, "Daar is O'Malley!", '#b5601c');
+  });
+}
+// --- moving around ---
+function go(a, to, speed, then) { a.st = 'walk'; a.path = to; a.speed = speed; a.then = then || null; a.z = null; a.rot = 0; }
+function hop(a, to, z, then) { a.st = 'hop'; a.from = { x: a.x, y: a.y, s: a.ps, r: a.rot || 0 }; a.to = to; a.hopK = 0; a.z = z; a.then = then || null; }
+function seat(i, mode) {
+  if (mode === 'swing') {
+    const r = P.ang[i] * Math.PI / 180;
+    return { x: PK.pivots[i] - PK.rope * Math.sin(r), y: PK.pivotY + PK.rope * Math.cos(r), r: P.ang[i], s: 0.56 };
+  }
+  const r = P.tilt * Math.PI / 180, lx = (i ? 1 : -1) * PK.see.arm, ly = -5;
+  return { x: PK.see.x + lx * Math.cos(r) - ly * Math.sin(r), y: PK.see.y + lx * Math.sin(r) + ly * Math.cos(r), r: P.tilt, s: 0.64 };
+}
+// step off whatever they are sitting on, then do the next thing
+function stepOff(a, then) {
+  if (a.z != null) {
+    const high = a.z < 600, y = high ? 548 : 694;
+    hop(a, () => ({ x: clamp(a.from.x, 60, 345), y, r: 0, s: parkScale(y) }), a.z, () => { a.z = null; then(); });
+  } else then();
+}
+function setMode(mode) {
+  if (!P.omHere) omArrives();
+  P.last = mode; P.mode = mode; P.boost = 0;
+  P.left = mode === 'tag' ? 12 : 13;
+  if (mode === 'tag') { P.chaser = 1; P.wait = 0.6; }
+  pals().forEach((a, i) => stepOff(a, () => {
+    if (mode === 'tag') { a.st = 'run'; a.path = null; a.rot = 0; return; }
+    const spot = mode === 'swing' ? { x: PK.pivots[i], y: 540 } : { x: PK.see.x + (i ? 1 : -1) * 104, y: 692 };
+    go(a, spot, 170, () => hop(a, () => seat(i, mode), mode === 'swing' ? 513 : 669, () => { a.st = 'on'; }));
+  }));
+}
+function endMode() {
+  P.mode = 'free'; P.left = rnd(5, 8);
+  pals().forEach((a, i) => stepOff(a, () => go(a, { x: i ? 275 : 165, y: 600 }, 110)));
+}
+function cheer() {
+  for (const a of pals()) { a.st = 'joy'; a.joyT = 1.8; a.rot = 0; a.path = null; }
+  floatText((cat.x + om.x) / 2, 440, '💕', '#e9806e');
+  meow(false); setTimeout(() => P && omSay(), 500);
+}
+function leavePark() {
+  if (P.leaving) return;
+  P.leaving = 1; P.mode = 'free';
+  blip([880, 660, 520], 'triangle', 0.08, 0.12);
+  if (P.omHere) stepOff(om, () => go(om, { x: 250, y: 600 }, 130));
+  stepOff(cat, () => go(cat, PK.sign, 170, () => {
+    P.leaving = 2; P.byeT = P.omHere ? 1.3 : 0.1;
+    if (P.omHere) { om.st = 'joy'; om.joyT = 3; om.path = null; om.rot = 0; omSay('Dag Milou! 👋'); }
+  }));
+}
+function backToGarden() {
+  switchScene('garden', () => {
+    gardenLayer.appendChild(catEl);
+    resetPark();
+    Object.assign(cat, { loc: 'garden', act: 'gIdle', opacity: 1, x: PK.gardenSign.x, y: PK.gardenSign.y, outT: cat.backOutT, path: null });
+    G.birdT = rnd(2, 4); G.gmT = -1;
+    walkTo({ x: rnd(130, 230), y: rnd(600, 660) }, () => idle(1), 110);
+    updateHud();
+  });
+}
+function parkTap(id) {
+  if (!running || paused || fading) return;
+  audio();
+  if (id === 'signPark') { goPark(); return; }
+  if (!P || P.leaving) return;
+  if (id === 'signHome') leavePark();
+  else if (id === 'swings' || id === 'seesaw') {
+    const mode = id === 'swings' ? 'swing' : 'seesaw';
+    if (P.mode !== mode) { setMode(mode); return; }
+    if (!pals().some(a => a.st === 'on')) return;
+    P.boost = 1; P.left = Math.max(P.left, 5);                    // a push!
+    floatText(mode === 'swing' ? 200 : 240, mode === 'swing' ? 330 : 540, mode === 'swing' ? 'Hoger! 🎉' : 'Wip wap! 🎉', '#e0574a');
+    if (Math.random() < 0.5) meow(false); else omSay();
+  } else {                                                         // tapped one of the cats
+    if (P.mode === 'free') setMode('tag');
+    else if (id === 'cat') meow(false); else omSay();
+  }
+}
+for (const id of ['signPark', 'signHome', 'swings', 'seesaw', 'omalley'])
+  $(id).addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); parkTap(id); });
+
+function updatePark(dt) {
+  if (!P) return;
+  P.t += dt;
+  if (!P.omHere && !P.leaving && P.t > 1.6) omArrives();
+  if (P.leaving === 2) { P.byeT -= dt; if (P.byeT <= 0) { P.leaving = 3; backToGarden(); } }
+  P.boost = Math.max(0, P.boost - dt * 0.3);
+  const both = pals().every(a => a.st === 'on');
+
+  // swings: they keep on moving for a while after someone jumps off
+  P.ph += dt * 2.5;
+  for (let i = 0; i < 2; i++) {
+    const on = P.mode === 'swing' && pals()[i].st === 'on';
+    P.amp[i] += ((on ? 17 + P.boost * 8 : 0) - P.amp[i]) * Math.min(1, dt * (on ? 1.1 : 0.9));
+    P.ang[i] = P.amp[i] * Math.sin(P.ph + i * 0.45);
+  }
+  // seesaw
+  let want = -11;
+  if (P.mode === 'seesaw') {
+    if (both) { P.sph += dt * (2.4 + P.boost * 1.6); want = 13 * Math.sin(P.sph); }
+    else if (cat.st === 'on') want = -12; else if (om.st === 'on') want = 12;
+  }
+  P.tilt += (want - P.tilt) * Math.min(1, dt * 7);
+
+  pals().forEach((a, i) => {
+    if (a.st === 'walk') {
+      if (moveTo(a, a.path, a.speed * dt)) { a.st = 'idle'; const f = a.then; a.then = null; if (f) f(); }
+    } else if (a.st === 'hop') {
+      a.hopK = Math.min(1, a.hopK + dt / 0.45);
+      const to = a.to(), k = a.hopK;
+      a.x = lerp(a.from.x, to.x, k); a.y = lerp(a.from.y, to.y, k) - Math.sin(k * Math.PI) * 34;
+      a.ps = lerp(a.from.s, to.s, k); a.rot = lerp(a.from.r, to.r, k);
+      if (k >= 1) { a.st = 'idle'; const f = a.then; a.then = null; if (f) f(); }
+      return;
+    } else if (a.st === 'on') {
+      const s = seat(i, P.mode); a.x = s.x; a.y = s.y; a.rot = s.r; a.ps = s.s;
+      return;
+    } else if (a.st === 'joy') { a.joyT -= dt; if (a.joyT <= 0) a.st = 'idle'; }
+    if (a.z == null) a.ps = parkScale(a.y);
+  });
+
+  if (P.mode === 'tag') {
+    const c = pals()[P.chaser], r = pals()[1 - P.chaser];
+    if (c.st === 'run' && r.st === 'run') {
+      P.left -= dt; P.wait -= dt;
+      if (!r.path || moveTo(r, r.path, 175 * dt)) r.path = { x: c.x > 230 ? rnd(120, 190) : rnd(270, 340), y: rnd(548, 616) };
+      if (P.wait <= 0) {
+        moveTo(c, r, 215 * dt);
+        if (Math.hypot(c.x - r.x, (c.y - r.y) * 1.5) < 38) {
+          floatText((c.x + r.x) / 2, c.y - 110, 'Tikkie! 🐾', '#6b4f7a');
+          if (c === om) omSay(''); else meow(false);
+          P.chaser = 1 - P.chaser; P.wait = 0.9; c.path = null; r.path = null;
+        }
+      }
+      if (P.left <= 0) { P.mode = 'free'; P.left = rnd(5, 8); cheer(); }
+    }
+  } else if (P.mode !== 'free') {
+    if (both) { P.left -= dt; if (P.left <= 0) endMode(); }
+  } else if (!P.leaving && P.omHere && pals().every(a => a.st === 'idle')) {
+    P.left -= dt;                                                  // bored? then they pick something themselves
+    if (P.left <= 0) { const o = ['swing', 'seesaw', 'tag'].filter(m => m !== P.last); setMode(o[Math.floor(Math.random() * o.length)]); }
+  }
+}
+function moveTo(a, to, step) {
+  const dx = to.x - a.x, dy = to.y - a.y, d = Math.hypot(dx, dy);
+  if (d <= step) { a.x = to.x; a.y = to.y; return true; }
+  a.x += dx / d * step; a.y += dy / d * step; return false;
+}
+function parkPose(a, t) {
+  const p = { bob: 0, rot: a.rot || 0 };
+  if (a.st === 'walk') p.bob = -Math.abs(Math.sin(t * 11)) * 5;
+  else if (a.st === 'run') { p.bob = -Math.abs(Math.sin(t * 17)) * 9; p.rot = Math.sin(t * 9) * 5; }
+  else if (a.st === 'joy') p.bob = -Math.abs(Math.sin(t * 7)) * 26;
+  return p;
+}
+const omEl = $('omalley'), omEyes = [...document.querySelectorAll('.omEye')], omPupils = [...document.querySelectorAll('.omPupil')];
+function renderPark(t) {
+  $('swing0').setAttribute('transform', `rotate(${P.ang[0].toFixed(2)} ${PK.pivots[0]} ${PK.pivotY})`);
+  $('swing1').setAttribute('transform', `rotate(${P.ang[1].toFixed(2)} ${PK.pivots[1]} ${PK.pivotY})`);
+  $('plank').setAttribute('transform', `rotate(${P.tilt.toFixed(2)} ${PK.see.x} ${PK.see.y})`);
+  const p = parkPose(om, t + 0.2);
+  omEl.setAttribute('transform', `translate(${om.x.toFixed(1)} ${(om.y + p.bob).toFixed(1)}) rotate(${p.rot.toFixed(1)}) scale(${(-om.ps).toFixed(3)} ${om.ps.toFixed(3)})`);
+  omEl.dataset.y = om.z != null ? om.z : om.y;
+  omEl.classList.toggle('wagging', ['run', 'joy', 'on'].includes(om.st));
+  $('omShadow').setAttribute('display', om.z != null ? 'none' : 'inline');
+  $('omHead').setAttribute('transform', om.st === 'idle' ? `rotate(${(Math.sin(t * 1.3) * 4).toFixed(1)} 0 -90)` : '');
+  om.blinkT -= 1 / 60; om.mouthT -= 1 / 60;
+  let e = 1;
+  if (om.blinkT < 0) { e = 0.1; if (om.blinkT < -0.12) om.blinkT = rnd(2, 5); }
+  for (const el of omEyes) el.setAttribute('transform', `translate(${el.dataset.x} -102) scale(1 ${e})`);
+  const px = clamp((om.x - cat.x) / 30, -3.5, 3.5);               // mirrored drawing, so mirrored look
+  for (const el of omPupils) { el.setAttribute('cx', px.toFixed(1)); el.setAttribute('rx', om.st === 'idle' || om.st === 'walk' ? 3 : 4.6); }
+  $('omMouthOpen').setAttribute('display', om.mouthT > 0 ? 'inline' : 'none');
+  $('omMouthClosed').setAttribute('display', om.mouthT > 0 ? 'none' : 'inline');
 }
 
 // ---------- garden: birds ----------
@@ -1282,6 +1660,7 @@ function tapAt(id) {
     if (cat.act === "sleep") floatText(80, 545, "sst, ze slaapt 💤", "#6d5a4a");
     else floatText(80, 545, "het mandje van Milou 🧺", "#6d5a4a");
   } else if (id === 'cat') {
+    if (cat.loc === 'park') { parkTap('cat'); return; }
     if (cat.act === "sleep") { addScore(-3, null, null, "ze sliep! 😾"); addMood(-4); wakeUp(false); return; }
     // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
     if (cat.req === 'in' && cat.loc === 'garden') { tapAt('gardenDoor'); return; }
@@ -1320,6 +1699,7 @@ function stepWalk(dt) {
   cat.x += dx / d * sp; cat.y += dy / d * sp; return false;
 }
 function update(dt) {
+  if (G.scene === 'park') { updatePark(dt); return; }
   G.t += dt;
   const D = diff();
   G.petCd -= dt;
@@ -1403,6 +1783,9 @@ function update(dt) {
       cat.opacity -= dt * 1.4;
       if (cat.opacity <= 0) { cat.opacity = 0; cat.act = 'transit'; arriveGarden(); }
       break;
+    case 'toPark':
+      if (stepWalk(dt)) { cat.act = 'transit'; enterPark(); }
+      break;
     case 'enterHouse':
       stepWalk(dt * 0.5);
       cat.opacity -= dt * 1.6;
@@ -1458,7 +1841,7 @@ function update(dt) {
         walkTo(GSPOT.door, () => request('in'), cat.hasMouse ? 150 : 110);
       } else if (cat.timer <= 0) {
         cat.timer = rnd(2, 4);
-        if (Math.random() < 0.45) walkTo({ x: rnd(LAWN.x0, LAWN.x1), y: rnd(LAWN.y0, LAWN.y1) }, () => idle(rnd(1.5, 3)), 90);
+        if (Math.random() < 0.45) walkTo({ x: rnd(LAWN.x0, LAWN.x1 - 75), y: rnd(LAWN.y0, LAWN.y1) }, () => idle(rnd(1.5, 3)), 90);
       }
       break;
     case 'stalk': {
@@ -1518,7 +1901,7 @@ function render(now) {
   const t = now / 1000;
   let s = catScale(), x = cat.x, y = cat.y, bob = 0, sx = 1, sy = 1, rot = 0;
   const a = cat.act;
-  if (a === 'walk' || a === 'leave' || a === 'jumpIn' || a === 'enterHouse' || a === 'chase') bob = -Math.abs(Math.sin(t * (cat.speed > 200 || a === 'chase' ? 18 : 11))) * 5;
+  if (a === 'walk' || a === 'leave' || a === 'jumpIn' || a === 'enterHouse' || a === 'chase' || a === 'toPark') bob = -Math.abs(Math.sin(t * (cat.speed > 200 || a === 'chase' ? 18 : 11))) * 5;
   if (a === 'zoomies') { bob = -Math.abs(Math.sin(t * 20)) * 10; rot = Math.sin(t * 9) * 6; }
   if (a === 'play') bob = -Math.abs(Math.sin(t * 7)) * 26;
   if (a === 'litter') sy = 0.9;
@@ -1529,12 +1912,14 @@ function render(now) {
   if (a === "hang") { rot = Math.sin(t * 2.2) * 6; }
   if (a === "sleep") { sy = 1 + Math.sin(t * 1.8) * 0.025; }
   if (cat.warn && a === 'curtainWarn') { sy = 0.85; }
+  const pk = cat.loc === 'park' && P;
+  if (pk) { const p = parkPose(cat, t); bob = p.bob; rot = p.rot; }
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.opacity.toFixed(2));
-  catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a));
-  catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : y;
+  catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a) || !!(pk && ['run', 'joy', 'on'].includes(cat.st)));
+  catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : (pk && cat.z != null) ? cat.z : y;
   const shadow = $('catShadow');
-  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) ? "none" : "inline");
+  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || (pk && cat.z != null) ? "none" : "inline");
   shadow.setAttribute("rx", a === "sleep" ? 62 : 40 + bob * 0.4);
   // which drawing: front, back (climbing) or curled up (asleep)
   const backView = ["climb", "hang", "drop"].includes(a), asleep = a === "sleep";
@@ -1569,13 +1954,14 @@ function render(now) {
   eyeL.setAttribute('transform', `translate(-14 -104) scale(1 ${eyeS})`);
   eyeR.setAttribute('transform', `translate(14 -104) scale(1 ${eyeS})`);
   // pupils: big when hunting/playing, follow birds / evil cat
-  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play';
+  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play' || !!(pk && ['run', 'joy', 'on'].includes(cat.st));
   let px = 0, py = 0;
   if (cat.loc === 'garden') {
     const b = a === 'stalk' ? cat.target : nearestBird();
     if (b) { px = clamp((b.x - cat.x) / 40, -3.5, 3.5); py = clamp((b.y - (cat.y - 110 * s)) / 60, -3, 3); }
     if (G.gm) { px = clamp((G.gm.x - cat.x) / 40, -3.5, 3.5); py = 2; }
-  } else if (G.evil && G.scene === 'house') { px = clamp((G.evil.x - cat.x) / 30, -3.5, 3.5); py = -1; }
+  } else if (pk && P.omHere) px = clamp((om.x - cat.x) / 30, -3.5, 3.5);
+  else if (G.evil && G.scene === 'house') { px = clamp((G.evil.x - cat.x) / 30, -3.5, 3.5); py = -1; }
   for (const p of catEl.querySelectorAll('.pupil')) { p.setAttribute('rx', big ? 4.5 : 2.3); p.setAttribute('cx', px.toFixed(1)); p.setAttribute('cy', py.toFixed(1)); }
   $('brows').setAttribute('display', a === 'angry' ? 'inline' : 'none');
 
@@ -1621,10 +2007,11 @@ function render(now) {
     $('evilEyes').setAttribute('opacity', (Math.sin(t * 9) > -0.2 ? 1 : 0.15));
   }
 
+  if (P) renderPark(t);
   if (G) renderDayNight();
 
   // depth sort the active layer
-  for (const layer of [room, gardenLayer]) {
+  for (const layer of [room, gardenLayer, $('parkLayer')]) {
     const kids = [...layer.children].filter(e => e.dataset && e.dataset.y != null);
     kids.sort((p, q) => (+p.dataset.y) - (+q.dataset.y));
     let changed = false;

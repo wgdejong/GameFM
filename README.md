@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.0.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.1.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -50,6 +50,19 @@ Gaat Milou naar buiten, dan wisselt het beeld naar de tuin. Achter haar zie je h
 | 🐭 Milou heeft de muis toch gepakt en zit met hem voor de deur | **Niet** opendoen! Na een tijdje laat ze hem los (+10). Doe je wel open, dan zit er een muis in huis (-20) |
 | 🏠 Ze miauwt voor de tuindeur | Tik op de **deur** om haar binnen te laten |
 
+## In de speeltuin 🛝
+
+Tik in de tuin op het bordje **Speeltuin**. Kater **O'Malley** komt er dan ook aanlopen. Dit is een extraatje: je krijgt er geen punten, en de stopwatch en de behoeften van Milou staan stil. Het is er altijd zonnig.
+
+| Wat je doet | Wat er gebeurt |
+|---|---|
+| Tik op de **schommels** | Ze gaan samen schommelen; nog eens tikken is een duwtje |
+| Tik op de **wip** | Ze gaan samen op de wip; nog eens tikken en het gaat sneller |
+| Tik op **Milou** of **O'Malley** | Ze spelen tikkertje |
+| Tik op het bordje **Naar huis** | Milou gaat terug naar de tuin |
+
+Doe je niets, dan kiezen ze zelf iets. Is Milou bezig met een vogel of muis, dan moet dat eerst klaar zijn.
+
 ## Dag en nacht
 
 Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, met lampen aan, maan en sterren. 's Nachts vliegen er geen vogels, maar lopen er vaker muizen.
@@ -65,7 +78,7 @@ Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, 
 Bij elke gepubliceerde **release** op GitHub zet `.github/workflows/deploy.yml` het spel automatisch via SFTP op https://www.miloudekat.nl/game/. De website op de hoofdmap staat in een aparte repo. Pushen naar `main` alleen verandert de eigen site niet.
 
 - Eenmalig: maak in *Settings → Secrets and variables → Actions* de secrets `MILOU_SFTP_HOST`, `MILOU_SFTP_USER` en `MILOU_SFTP_PASSWORD` aan, en eventueel de variabelen `MILOU_SFTP_DIR` (standaard `www/game`) en `MILOU_SITE_URL`.
-- Live zetten: maak een release (bijvoorbeeld `v2.2.0`) op GitHub.
+- Live zetten: maak een release (bijvoorbeeld `v3.1.0`) op GitHub.
 - Oudere versie terugzetten: *Actions → Deploy naar eigen hosting → Run workflow*, en vul de tag in.
 
 ## Ontwikkelen
@@ -78,6 +91,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.1.0** — Speeltuin met twee schommels, een wip en kater O'Malley. Te bereiken via het bordje in de tuin.
 - **3.0.0** — Haal 1000 punten zo snel mogelijk (je tijd is je score). Winkel met voer, kattenbakgrit, drie speeltjes en een mandje; voer en grit raken op. Geen namen meer bij de voorwerpen. Kerstboom en lampjes rond de feestdagen.
 - **2.1.1** — Fix: een gordijn bleef soms eindeloos heen en weer bewegen nadat de zoomies voorbij waren.
 - **2.1.0** — Milou klimt nu echt in de gordijnen (je ziet haar van achteren met haar nageltjes in de stof). Nieuw dekentje waarop ze soms slaapt, vooral 's avonds en 's nachts.
