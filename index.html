@@ -155,6 +155,7 @@
       <rect width="8" height="24" x="8" fill="#c0563f" opacity=".45"/>
       <path d="M0 4H24M4 0V24" stroke="#fff3d6" stroke-width="1" opacity=".6"/>
     </pattern>
+    <clipPath id="portraitClip"><rect x="-29" y="-30" width="58" height="60"/></clipPath>
     <clipPath id="doorClip"><rect x="190" y="184" width="172" height="316"/></clipPath>
 
     <!-- shared stars -->
@@ -200,6 +201,26 @@
       <rect x="-28" y="-22" width="56" height="44" rx="3" fill="#7b5a3e"/>
       <rect x="-22" y="-16" width="44" height="32" fill="#f6efe1"/>
       <text x="0" y="8" text-anchor="middle" font-size="20">🐟</text>
+    </g>
+
+    <!-- portrait of O'Malley (his head is copied in by script) -->
+    <g id="omPortrait" transform="translate(206 92)">
+      <path d="M-18 -37 L0 -54 L18 -37" stroke="#8a7560" stroke-width="1.5" fill="none"/><circle cx="0" cy="-54" r="2.5" fill="#6f4f3a"/>
+      <rect x="-36" y="-37" width="72" height="74" rx="3" fill="#b98a3c" stroke="#8f6726" stroke-width="2"/>
+      <rect x="-29" y="-30" width="58" height="60" fill="#a9cfd0"/>
+      <g clip-path="url(#portraitClip)"><g id="portraitCat" transform="translate(0 52) scale(.5)">
+        <path d="M-50 -38 Q-46 -80 -20 -82 H20 Q46 -80 50 -38 Z" fill="url(#omG)"/>
+        <path d="M-19 -82 Q-16 -56 0 -42 Q16 -56 19 -82 Z" fill="#fffaf2"/>
+      </g></g>
+    </g>
+    <!-- clock: shows the time in the game -->
+    <g id="wallClock" transform="translate(326 92)">
+      <circle r="34" fill="#7b5a3e"/><circle r="28.5" fill="#fffaf0"/>
+      <g id="clockTicks"></g>
+      <g font-size="10" font-weight="700" fill="#4a3a30" text-anchor="middle"><text y="-15.5">12</text><text x="19.5" y="3.6">3</text><text y="22.8">6</text><text x="-19.5" y="3.6">9</text></g>
+      <path id="handH" d="M0 4 V-13" stroke="#2b2530" stroke-width="4" stroke-linecap="round"/>
+      <path id="handM" d="M0 5 V-21" stroke="#2b2530" stroke-width="2.4" stroke-linecap="round"/>
+      <circle r="3" fill="#e0574a"/>
     </g>
 
     <!-- pendant lamp -->
@@ -683,7 +704,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.1.0";
+const VERSION = "3.2.0";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -861,6 +882,21 @@ function buildXmas() {
 }
 buildXmas();
 
+// ---------- on the wall: O'Malley's portrait and the clock ----------
+{
+  const h = $('omHead').cloneNode(true);
+  for (const e of [h, ...h.querySelectorAll('[id]')]) e.removeAttribute('id');
+  for (const e of h.querySelectorAll('.omEye')) { e.setAttribute('transform', `translate(${e.dataset.x} -102)`); e.removeAttribute('class'); }
+  for (const e of h.querySelectorAll('.omPupil')) e.removeAttribute('class');
+  $('portraitCat').appendChild(h);
+  for (let i = 0; i < 12; i++) mk('path', { d: i % 3 ? 'M0 -26.5 V-24' : 'M0 -27 V-25', stroke: '#4a3a30', 'stroke-width': i % 3 ? 1.4 : 2, transform: `rotate(${i * 30})` }, $('clockTicks'));
+}
+function renderClock() {
+  const m = 7 * 60 + dayF() * 24 * 60;
+  $('handH').setAttribute('transform', `rotate(${(m / 2 % 360).toFixed(1)})`);
+  $('handM').setAttribute('transform', `rotate(${(m * 6 % 360).toFixed(1)})`);
+}
+
 // ---------- state ----------
 let G, cat, lastT = 0, running = false, paused = false, shopOpen = false;
 function newGame() {
@@ -878,7 +914,7 @@ function newGame() {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
     need: { hunger: rnd(35, 55), thirst: rnd(10, 35), play: 0, pee: rnd(10, 40), out: rnd(25, 45) },
-    outT: 0, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0,
+    outT: 0, napped: false, napT: -99, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0,
   };
   resetPark();
   showScene('house');
@@ -932,6 +968,7 @@ function renderDayNight() {
   for (const s of document.querySelectorAll('.stars')) s.setAttribute('display', starsOn ? 'inline' : 'none');
   $('sun').setAttribute('display', k < 0.5 ? 'inline' : 'none');
   $('moon').setAttribute('display', k >= 0.5 ? 'inline' : 'none');
+  renderClock();
   // lights
   const lampOn = k > 0.35;
   $('lampGlow').setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
@@ -1118,7 +1155,7 @@ function decide() {
   ].filter(([, v]) => v >= 70).sort((a, b) => b[1] - a[1]);
   if (!cand.length) {
     const napChance = ((G.phase === "nacht") ? 0.4 : (G.phase === "avond" ? 0.18 : 0.08)) * (G.owned.basket ? 1.5 : 1);
-    if (G.t > 15 && Math.random() < napChance) {
+    if (G.t > 15 && !cat.napped && G.t > cat.napT + 30 && Math.random() < napChance) {
       const spot = G.owned.basket ? SPOT.basket : { x: rnd(FLOOR.x0 + 40, FLOOR.x1 - 40), y: rnd(FLOOR.y0 + 10, FLOOR.y1) };
       walkTo(spot, startSleep, 100); return;
     }
@@ -1139,6 +1176,7 @@ function startSleep() {
   cat.timer = rnd(14, 24); cat.zzzT = 0.5; say(cat.inBasket ? "lekker in m'n mandje 🧺" : "gaap... 😪");
 }
 function wakeUp(natural) {
+  cat.napped = true; cat.napT = G.t;          // first do something else before the next nap
   if (natural) {
     if (cat.inBasket) { addScore(PTS.sleepBasket, null, null, "heerlijk geslapen 🧺"); addMood(8); }
     else { addScore(PTS.sleepFloor, null, null, "uitgeslapen 😺"); addMood(4); }
@@ -1148,6 +1186,7 @@ function wakeUp(natural) {
 }
 function startLitter() { cat.act = 'litter'; cat.timer = 2.5; }
 function finishAct() {
+  cat.napped = false;
   const a = cat.act;
   if (a === 'eat') { G.food = Math.max(0, G.food - 1); cat.need.hunger = 0; addScore(PTS.eat, null, null, '😋'); addMood(6); }
   else if (a === 'drink') { G.water = Math.max(0, G.water - 1); cat.need.thirst = 0; addScore(PTS.drink, null, null, '💧'); addMood(6); }
@@ -1158,6 +1197,7 @@ function finishAct() {
 
 // ---- zoomies & curtains ----
 function startZoomies() {
+  cat.napped = false;
   cat.req = null; cat.warn = false;
   cat.act = "zoomies"; cat.zoomT = rnd(6, 8.5); cat.zoomE = 0; cat.path = null;
   cat.curtainAt = Math.random() < 0.8 ? rnd(2, 4.5) : -1;
@@ -1193,6 +1233,7 @@ function chaseEvil() {
 // ---------- going out / coming in ----------
 function goOutside() { cat.act = 'leave'; cat.path = { x: SPOT.glass.x, y: SPOT.glass.y }; cat.opacity = 1; }
 function arriveGarden() {
+  cat.napped = false;
   cat.loc = 'garden'; cat.opacity = 1;
   switchScene('garden', () => {
     gardenLayer.appendChild(catEl);
@@ -1200,7 +1241,7 @@ function arriveGarden() {
     G.gdOpen = 1.2;
     cat.outT = rnd(16, 28);
     G.birdT = rnd(1.5, 3);
-    G.gmT = Math.random() < (G.phase === 'nacht' || G.phase === 'avond' ? 0.75 : 0.4) ? rnd(5, 14) : -1;
+    G.gmT = Math.random() < (G.phase === 'nacht' || G.phase === 'avond' ? 0.85 : 0.58) ? rnd(3, 9) : -1;
     walkTo({ x: rnd(120, 250), y: rnd(600, 660) }, () => idle(1), 110);
   });
 }
@@ -1324,7 +1365,7 @@ function backToGarden() {
     gardenLayer.appendChild(catEl);
     resetPark();
     Object.assign(cat, { loc: 'garden', act: 'gIdle', opacity: 1, x: PK.gardenSign.x, y: PK.gardenSign.y, outT: cat.backOutT, path: null });
-    G.birdT = rnd(2, 4); G.gmT = -1;
+    G.birdT = rnd(2, 4);
     walkTo({ x: rnd(130, 230), y: rnd(600, 660) }, () => idle(1), 110);
     updateHud();
   });

@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.1.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.2.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -65,7 +65,7 @@ Doe je niets, dan kiezen ze zelf iets. Is Milou bezig met een vogel of muis, dan
 
 ## Dag en nacht
 
-Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, met lampen aan, maan en sterren. 's Nachts vliegen er geen vogels, maar lopen er vaker muizen.
+Een dag in het spel duurt bijna 3 minuten. Het wordt avond (zoomies!) en nacht, met lampen aan, maan en sterren. De klok in huis wijst de tijd in het spel aan. 's Nachts vliegen er geen vogels, maar lopen er vaker muizen.
 
 ## Punten
 
@@ -91,6 +91,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.2.0** — Schilderijtje van O'Malley en een klok aan de muur die de tijd in het spel aanwijst. Milou valt niet meer twee keer achter elkaar in slaap. Er komt vaker een muis in de tuin.
 - **3.1.0** — Speeltuin met twee schommels, een wip en kater O'Malley. Te bereiken via het bordje in de tuin.
 - **3.0.0** — Haal 1000 punten zo snel mogelijk (je tijd is je score). Winkel met voer, kattenbakgrit, drie speeltjes en een mandje; voer en grit raken op. Geen namen meer bij de voorwerpen. Kerstboom en lampjes rond de feestdagen.
 - **2.1.1** — Fix: een gordijn bleef soms eindeloos heen en weer bewegen nadat de zoomies voorbij waren.
