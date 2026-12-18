@@ -123,7 +123,7 @@ $db->prepare('INSERT INTO scores (name, name_key, time, version, created) VALUES
 $q = $db->prepare('SELECT MIN(time) FROM scores WHERE name_key = ?');
 $q->execute([$key]);
 $best = (float)$q->fetchColumn();
-$q = $db->prepare('SELECT COUNT(*) FROM (SELECT MIN(time) AS b FROM scores GROUP BY name_key) WHERE b < ?');
+$q = $db->prepare('SELECT COUNT(*) FROM (SELECT MIN(time) AS b FROM scores GROUP BY name_key) WHERE b < CAST(? AS REAL)');   // CAST: PDO sends the number as text
 $q->execute([$best]);
 $rank = (int)$q->fetchColumn() + 1;
 
