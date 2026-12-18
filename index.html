@@ -176,8 +176,9 @@
     <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#07050f"/><stop offset=".5" stop-color="#241634"/><stop offset=".75" stop-color="#3a2041"/><stop offset="1" stop-color="#1d1528"/>
     </linearGradient>
+    <radialGradient id="threatGlow"><stop offset="0" stop-color="#ff6a8a" stop-opacity=".55"/><stop offset=".6" stop-color="#c23a6a" stop-opacity=".25"/><stop offset="1" stop-color="#c23a6a" stop-opacity="0"/></radialGradient>
     <radialGradient id="nightEdge" gradientUnits="userSpaceOnUse" cx="200" cy="400" r="470">
-      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/>
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
     </radialGradient>
     <!-- shared stars -->
     <g id="starSet">
@@ -642,8 +643,8 @@
         <path d="M372 560 L360 330 L392 280 M362 360 L330 306 M364 420 L396 396 M360 330 L350 262" stroke="#120d1a" stroke-width="9" stroke-linecap="round"/>
         <path d="M-800 560 Q-200 530 0 548 Q120 520 210 546 Q300 530 400 548 Q700 526 1200 552 V1200 H-800 Z"/>
       </g>
-      <g fill="#1d1528"><rect x="-800" y="575" width="2000" height="800"/></g>
-      <g class="drift" style="animation-duration:14s" fill="#9a88b8" opacity=".14">
+      <g fill="#3a2d4e"><rect x="-800" y="575" width="2000" height="800"/></g>
+      <g class="drift" style="animation-duration:14s" fill="#9a88b8" opacity=".22">
         <ellipse cx="80" cy="600" rx="140" ry="22"/><ellipse cx="320" cy="660" rx="160" ry="24"/><ellipse cx="180" cy="720" rx="170" ry="26"/>
       </g>
       <!-- bats -->
@@ -815,7 +816,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.5.0";
+const VERSION = "3.5.1";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -1988,6 +1989,7 @@ const NIGHT_Y = 650, nightScale = 0.62;
 }
 function makeThreat(kind) {
   const g = mk('g', { class: 'nopt' }, $('nightLayer'));
+  mk('ellipse', { cx: 0, cy: kind === 'evil' ? -60 : -50, rx: kind === 'evil' ? 95 : 130, ry: kind === 'evil' ? 110 : 90, fill: 'url(#threatGlow)' }, g);   // so you can see it in the dark
   const inner = mk('g', {}, g);
   if (kind === 'evil') {
     const e = $('evil').cloneNode(true);
@@ -2017,8 +2019,8 @@ function makeThreat(kind) {
   return { g, inner, bang };
 }
 function spawnThreat() {
-  const d = G.dream, kind = Math.random() < 0.32 ? 'mouse' : 'evil';
-  const side = cat.x > 200 ? (Math.random() < 0.7 ? -1 : 1) : (Math.random() < 0.7 ? 1 : -1);    // mostly from the side with room behind her
+  const d = G.dream, kind = Math.random() < 0.4 ? 'mouse' : 'evil';
+  const side = cat.x > 280 ? -1 : cat.x < 120 ? 1 : (Math.random() < 0.5 ? -1 : 1);    // never from right behind her when she is at the edge
   const el = makeThreat(kind);
   d.threat = { kind, el, x: side < 0 ? -80 : 480, y: NIGHT_Y + rnd(-6, 10), st: 'creep', t: 0, op: 1 };
   if (kind === 'mouse') sSqueak(); else hiss();
@@ -2057,7 +2059,7 @@ function updateNight(dt) {
   if (th.st !== 'leave') th.dir = dir;
   if (th.st === 'creep') {
     th.x += dir * (th.kind === 'mouse' ? 95 : 80) * dt;
-    if (dist < 170) { th.st = 'warn'; th.t = 0; th.el.bang.setAttribute('display', 'inline'); if (th.kind === 'mouse') sSqueak(); else hiss(); }
+    if (dist < 170 && th.x > 55 && th.x < 345) { th.st = 'warn'; th.t = 0; th.el.bang.setAttribute('display', 'inline'); if (th.kind === 'mouse') sSqueak(); else hiss(); }
   } else if (th.st === 'warn') {
     if (th.t > 1.5) { th.st = 'lunge'; th.t = 0; }
   } else if (th.st === 'lunge') {
@@ -2076,7 +2078,7 @@ function updateNight(dt) {
 function renderNight(t) {
   const th = G.dream.threat; if (!th) return;
   const shake = th.st === 'warn' ? Math.sin(t * 50) * 2.5 : 0, hopY = th.st === 'lunge' ? -Math.abs(Math.sin(t * 16)) * 10 : th.st === 'creep' ? -Math.abs(Math.sin(t * 8)) * 3 : 0;
-  const sc = th.kind === 'evil' ? 0.66 : 0.95, face = th.kind === 'mouse' ? th.dir : 1;
+  const sc = th.kind === 'evil' ? 0.8 : 0.95, face = th.kind === 'mouse' ? th.dir : 1;
   th.el.g.setAttribute('transform', `translate(${(th.x + shake).toFixed(1)} ${(th.y + hopY).toFixed(1)}) scale(${sc})`);
   th.el.inner.setAttribute('transform', `scale(${face} ${th.st === 'warn' ? 1.06 : 1})`);
   th.el.g.setAttribute('opacity', th.op.toFixed(2));
