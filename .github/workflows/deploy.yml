@@ -8,7 +8,8 @@
 #              MILOU_SITE_URL       (optioneel) standaard https://www.miloudekat.nl/game/
 #
 # De map erboven (www) is van de website, die in een andere repo staat.
-# Deze workflow schrijft daarom alleen index.html en version.txt in de map van het spel.
+# Deze workflow schrijft daarom alleen index.html, version.txt en api/scores.php in de map van het spel.
+# De scores zelf staan in milou-scores/scores-game.sqlite naast www en worden nooit overschreven.
 #
 # Een oudere versie terugzetten: tabblad Actions → "Deploy naar eigen hosting" → Run workflow → vul de tag in (bv. v2.0.2).
 
@@ -59,10 +60,14 @@ jobs:
         with:
           ref: ${{ env.TAG }}
 
+      - name: Test de scorelijst (PHP en SQLite)
+        run: if [ -f api/scores.php ]; then bash .github/test-api.sh; else echo "Deze versie heeft nog geen scorelijst"; fi
+
       - name: Maak het pakket klaar (alleen de spelbestanden)
         run: |
           mkdir -p site
           cp index.html site/
+          if [ -f api/scores.php ]; then mkdir -p site/api && cp api/scores.php site/api/; fi
           echo "$TAG" > site/version.txt
           ls -l site
 
@@ -91,6 +96,17 @@ jobs:
           ls
           bye
           EOF
+          if [ -f site/api/scores.php ]; then
+            lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 20
+          cd "$SFTP_DIR" || exit 1
+          mkdir -p -f api
+          put site/api/scores.php -o api/scores.php
+          bye
+          EOF
+          fi
 
       - name: Controleer de live site
         if: env.SITE_URL != ''
@@ -99,7 +115,12 @@ jobs:
           for i in 1 2 3 4 5; do
             live=$(curl -fsSL -H 'Cache-Control: no-cache' "$url?nc=$RANDOM" || true)
             echo "Live: '$live' (verwacht '$TAG')"
-            [ "$live" = "$TAG" ] && exit 0
+            if [ "$live" = "$TAG" ]; then
+              [ -f site/api/scores.php ] || exit 0
+              health=$(curl -fsSL "${SITE_URL%/}/api/scores.php?health=1&nc=$RANDOM" || true)
+              echo "Scorelijst: $health"
+              printf '%s' "$health" | grep -q '"ok":true' && exit 0
+            fi
             sleep 5
           done
           echo "::error::De site toont niet versie $TAG op $url"
