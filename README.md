@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.4.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.5.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -39,6 +39,7 @@ Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je
 | 🐭 Er loopt een muis door de kamer | Tik op de **muis** om hem te vangen |
 | 💤 Milou slaapt (op de grond of in haar mandje) | Laat haar met rust! Wakker maken kost punten; uitgeslapen geeft punten |
 | 💭 Milou droomt | Ze vliegt op kleine vleugeltjes. Tik op een **vlinder** (+15), **vogel** (+20) of **gouden vlinder** (+40) en ze vangt hem; tik ergens anders en ze vliegt erheen |
+| 😨 Milou heeft een nachtmerrie (om de beurt met de fijne droom) | De evil cat en een enge muis komen op haar af. Zie je ❗, tik dan snel: ze rent weg (+25, enge muis +30). Te laat? Boe! (-8). Na het wakker worden trilt ze nog even |
 
 ## In de tuin
 
@@ -93,6 +94,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.5.0** — Tweede droom: om de beurt een fijne droom en een nachtmerrie. In de nachtmerrie rent Milou weg voor de evil cat en een grote enge muis. Na een nachtmerrie zie je haar nog 5 seconden trillen.
 - **3.4.0** — Droomwereld: slaapt Milou, dan vliegt ze in haar droom op kleine vleugeltjes en vang je vlinders en vogels voor punten. Ze gaat minder vaak naar de kattenbak, maar alleen op een schone bak; schoonmaken geeft +35. Meer punten voor goede zorg, zodat je in ongeveer 5 minuten 1000 punten kunt halen.
 - **3.3.0** — Glijbaan in de speeltuin: Milou en O'Malley gaan om de beurt naar beneden.
 - **3.2.1** — Tik in de speeltuin op het gras voor tikkertje, ook als ze op de schommels of de wip zitten.

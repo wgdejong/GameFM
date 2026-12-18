@@ -71,6 +71,9 @@
   .dstar { animation:twinkle 2.2s ease-in-out infinite; }
   @keyframes dreamZ { 0% { opacity:0; transform:translateY(6px); } 40% { opacity:1; } 100% { opacity:0; transform:translateY(-14px); } }
   .dreamZ { font-size:16px; font-weight:800; fill:#fff; opacity:0; animation:dreamZ 1.8s ease-out infinite; }
+  .evilTailC { transform-origin:26px -20px; animation:evilTail 1.2s ease-in-out infinite; }
+  @keyframes bat { 0%,100% { transform:scaleY(1); } 50% { transform:scaleY(-.6); } }
+  .bat { animation:bat .35s linear infinite; transform-box:fill-box; transform-origin:50% 50%; }
   .signTxt { font-size:15px; font-weight:800; fill:#5a3a18; pointer-events:none; }
   #omTail { transform-origin:24px -16px; animation:sway 2.1s ease-in-out infinite; }
   .wagging #omTail { animation-duration:.45s; }
@@ -169,6 +172,12 @@
     <mask id="moonMask"><circle r="31" fill="#fff"/><circle cx="13" cy="-9" r="27" fill="#000"/></mask>
     <radialGradient id="dreamEdge" gradientUnits="userSpaceOnUse" cx="200" cy="380" r="470">
       <stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#f6e9ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/>
+    </radialGradient>
+    <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07050f"/><stop offset=".5" stop-color="#241634"/><stop offset=".75" stop-color="#3a2041"/><stop offset="1" stop-color="#1d1528"/>
+    </linearGradient>
+    <radialGradient id="nightEdge" gradientUnits="userSpaceOnUse" cx="200" cy="400" r="470">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/>
     </radialGradient>
     <!-- shared stars -->
     <g id="starSet">
@@ -619,6 +628,37 @@
     <g id="dreamLayer"></g>
   </g>
 
+  <!-- ===================== NIGHTMARE (the other dream) ===================== -->
+  <g id="nightmare" display="none">
+    <rect id="nightSky" class="tap" x="-800" y="-400" width="2000" height="1600" fill="url(#nightG)"/>
+    <g class="nopt">
+      <g id="nightStars"></g>
+      <g transform="translate(300 130)">
+        <circle r="58" fill="#d2463c" opacity=".14"/><circle r="40" fill="#d2463c" opacity=".2"/>
+        <circle r="30" fill="#c9473d"/><circle cx="-9" cy="-6" r="6" fill="#a83a32"/><circle cx="8" cy="9" r="4" fill="#a83a32"/>
+      </g>
+      <g fill="#120d1a" opacity=".9">
+        <path d="M30 560 L40 300 L14 250 M40 320 L74 266 M36 380 L4 352 M40 300 L52 236" stroke="#120d1a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M372 560 L360 330 L392 280 M362 360 L330 306 M364 420 L396 396 M360 330 L350 262" stroke="#120d1a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-800 560 Q-200 530 0 548 Q120 520 210 546 Q300 530 400 548 Q700 526 1200 552 V1200 H-800 Z"/>
+      </g>
+      <g fill="#1d1528"><rect x="-800" y="575" width="2000" height="800"/></g>
+      <g class="drift" style="animation-duration:14s" fill="#9a88b8" opacity=".14">
+        <ellipse cx="80" cy="600" rx="140" ry="22"/><ellipse cx="320" cy="660" rx="160" ry="24"/><ellipse cx="180" cy="720" rx="170" ry="26"/>
+      </g>
+      <!-- bats -->
+      <g fill="#0b0810"><path class="bat" d="M90 170 q8 -10 16 0 q8 -10 16 0 q-8 -2 -16 6 q-8 -8 -16 -6 Z"/><path class="bat" style="animation-delay:-.3s" d="M196 96 q6 -8 12 0 q6 -8 12 0 q-6 -2 -12 5 q-6 -7 -12 -5 Z"/></g>
+      <rect x="-800" y="-400" width="2000" height="1600" fill="url(#nightEdge)"/>
+      <!-- Milou asleep in the corner: a bad dream -->
+      <g transform="translate(78 724)">
+        <g id="nightSleeper" transform="scale(.42)"></g>
+        <circle cx="26" cy="-46" r="4.5" fill="#b9aecb" opacity=".8"/><circle cx="42" cy="-66" r="7" fill="#b9aecb" opacity=".8"/><circle cx="64" cy="-92" r="10" fill="#b9aecb" opacity=".8"/>
+        <path d="M-4 -46 q-5 8 0 11 q5 -3 0 -11 Z" fill="#8fd0ff"/>
+      </g>
+    </g>
+    <g id="nightLayer"></g>
+  </g>
+
   <!-- the cat (moved between #room and #gardenLayer) -->
   <g id="cat" class="tap" data-y="600">
     <ellipse id="catShadow" cx="0" cy="0" rx="40" ry="8" fill="#000" opacity=".15"/>
@@ -733,7 +773,7 @@
           <li>🚪 Miauwt ze bij de glazen deur? <b>Doe de deur open</b></li>
           <li>😈 Zit er een <b>evil cat</b> achter het glas? <b>Tik op de deur</b> om hem weg te jagen</li>
           <li>🌙 's Avonds krijgt ze soms de <b>zoomies</b>. Rent ze naar de <b>gordijnen</b> (⚠️)? <b>Tik snel op Milou</b></li>
-          <li>💤 Slaapt ze? Dan kom je in haar <b>droom</b>: ze vliegt op kleine vleugeltjes. Tik op <b>vlinders</b> en <b>vogels</b> om ze te vangen. In een <b>mandje</b> slaapt ze extra goed</li>
+          <li>💤 Slaapt ze? Dan kom je in haar <b>droom</b>, om de beurt een fijne droom en een nachtmerrie. In de fijne droom vliegt ze op kleine vleugeltjes: tik op <b>vlinders</b> en <b>vogels</b> om ze te vangen. In de nachtmerrie komen de <b>evil cat</b> en een <b>enge muis</b> op haar af: tik snel als je ❗ ziet en ze rent weg. In een <b>mandje</b> slaapt ze extra goed</li>
         </ul>
         <h3>🌳 In de tuin</h3>
         <ul>
@@ -775,7 +815,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.4.0";
+const VERSION = "3.5.0";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -981,14 +1021,14 @@ function newGame() {
   // clean up dynamic things from a previous game
   for (const b of (G ? G.birds : [])) b.el.g.remove();
   if (G && G.gm) G.gm.el.remove();
-  if (G && G.dream) for (const it of G.dream.items) it.g.remove();
+  if (G && G.dream) { for (const it of G.dream.items) it.g.remove(); if (G.dream.threat) G.dream.threat.el.g.remove(); }
   G = { score: 0, coins: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
         stock: { food: 3, grit: 2 }, owned: { yarn: false, mouse: false, wand: false, basket: false },
         doorOpen: 0, gdOpen: 0, minusTick: 0, petCd: 0, scene: 'house',
         evil: null, evilT: rnd(35, 60),
         birds: [], birdT: 2, gm: null, gmT: 0,
         houseMouse: null, curtainDmg: [0, 0],
-        phase: 'dag', zoomAt: null, shadeAt: 0, dream: null };
+        phase: 'dag', zoomAt: null, shadeAt: 0, dream: null, dreamNext: 'sweet' };
   cat = {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
@@ -1003,7 +1043,7 @@ function newGame() {
   renderStatic(); renderCurtains();
   renderOwned();
   updateHud();
-  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, nightTap, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
 const diff = () => 1 + Math.min(G.t, 240) / 240;      // slowly gets harder, max x2 after 4 min
 const grace = () => Math.max(5, 10 - G.t / 45);       // seconds before penalties
@@ -1030,7 +1070,7 @@ function clockText() {
   return icon + ' ' + String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(Math.floor(mins / 15) * 15 % 60).padStart(2, '0');
 }
 function renderDayNight() {
-  if (G.scene === 'park' || G.scene === 'dream') {  // always sunny in the playground, and a dream has its own sky
+  if (G.scene === 'park' || G.scene === 'dream' || G.scene === 'nightmare') {  // always sunny in the playground, and a dream has its own sky
     for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
     return;
   }
@@ -1064,7 +1104,8 @@ function showScene(name) {
   $('garden').setAttribute('display', name === 'garden' ? 'inline' : 'none');
   $('park').setAttribute('display', name === 'park' ? 'inline' : 'none');
   $('dream').setAttribute('display', name === 'dream' ? 'inline' : 'none');
-  $('stage').style.background = name === 'house' ? '#efe3cf' : name === 'dream' ? '#7b5bb4' : '#8fbf6f';
+  $('nightmare').setAttribute('display', name === 'nightmare' ? 'inline' : 'none');
+  $('stage').style.background = name === 'house' ? '#efe3cf' : name === 'dream' ? '#7b5bb4' : name === 'nightmare' ? '#1d1528' : '#8fbf6f';
 }
 let fading = false;
 function switchScene(name, mid) {
@@ -1094,7 +1135,7 @@ function catScale() {
   if (['climb', 'hang', 'drop'].includes(cat.act)) return floorScale(CURTAIN[cat.curtain].base.y);
   if (cat.loc === 'garden') return gardenScale(cat.y);
   if (cat.loc === 'park') return cat.ps;
-  if (cat.loc === 'dream') return dreamScale;
+  if (cat.loc === 'dream') return G.dream && G.dream.kind === 'night' ? nightScale : dreamScale;
   return floorScale(cat.y);
 }
 function catScreenPos() { return { x: cat.x, y: cat.y - 130 * catScale() }; }
@@ -1257,6 +1298,7 @@ function startSleep() {
   cat.timer = rnd(17, 25); cat.zzzT = 0.5; cat.dreamIn = 1.6; say(cat.inBasket ? "lekker in m'n mandje 🧺" : "gaap... 😪");
 }
 function wakeUp(natural) {
+  const bad = cat.loc === 'dream' && G.dream && G.dream.kind === 'night';
   if (cat.loc === 'dream') leaveDream();
   cat.napped = true; cat.napT = G.t;          // first do something else before the next nap
   if (natural) {
@@ -1265,6 +1307,10 @@ function wakeUp(natural) {
   }
   cat.inBasket = false;
   idle(1);
+  if (bad) {                                   // you can see she had a bad dream
+    cat.act = 'shaken'; cat.timer = 5;
+    setTimeout(() => running && cat.act === 'shaken' && say('wat een nachtmerrie! 😿'), 450);
+  }
 }
 function startLitter() { cat.act = 'litter'; cat.timer = 2.5; }
 function finishAct() {
@@ -1787,20 +1833,25 @@ const FLY_COLORS = [['#f7a8d8', '#c86fb0'], ['#9fd8f5', '#4f9ed1'], ['#ffd27a', 
 const dreamScale = 0.55;
 const canDream = () => !G.houseMouse && !G.evil && G.scene === 'house' && !fading && running;
 function enterDream() {
+  const kind = G.dreamNext || 'sweet', night = kind === 'night';
+  G.dreamNext = night ? 'sweet' : 'night';                    // the two dreams take turns
   cat.home = { x: cat.x, y: cat.y };
-  G.dream = { t: 0, items: [], spawnT: 0.4, vx: 0, vy: 0, target: null, wanderT: 0, caught: 0 };
-  blip([523, 659, 784, 1047], 'sine', 0.14, 0.1);
-  switchScene('dream', () => {
-    $('dreamLayer').appendChild(catEl);
-    cat.loc = 'dream'; cat.x = 200; cat.y = 560; cat.opacity = 1;
-    floatText(200, 330, 'Milou droomt… 💭', '#7a4fb0');
-    setTimeout(() => G.dream && running && floatText(200, 365, 'tik op de vlinders en vogels!', '#7a4fb0'), 900);
+  G.dream = { kind, t: 0, items: [], spawnT: night ? 1.4 : 0.4, vx: 0, vy: 0, target: null, wanderT: 0, caught: 0, threat: null, run: null, scareT: 0 };
+  if (night) blip([392, 330, 262, 196], 'triangle', 0.16, 0.1); else blip([523, 659, 784, 1047], 'sine', 0.14, 0.1);
+  switchScene(night ? 'nightmare' : 'dream', () => {
+    if (!G.dream) return;
+    $(night ? 'nightLayer' : 'dreamLayer').appendChild(catEl);
+    cat.loc = 'dream'; cat.x = 200; cat.y = night ? NIGHT_Y : 560; cat.opacity = 1;
+    const c = night ? '#e0d4f5' : '#7a4fb0';
+    floatText(200, 330, night ? 'Oei, een nachtmerrie… 😨' : 'Milou droomt… 💭', night ? '#8a2b3a' : c);
+    setTimeout(() => G.dream && running && floatText(200, 365, night ? 'komt er iets op haar af? tik snel!' : 'tik op de vlinders en vogels!', night ? '#8a2b3a' : c), 900);
     updateHud();
   });
 }
 function leaveDream() {
   const d = G.dream; if (!d) return;
   for (const it of d.items) it.g.remove();
+  if (d.threat) d.threat.el.g.remove();
   G.dream = null;
   cat.loc = 'in'; cat.x = cat.home.x; cat.y = cat.home.y; cat.rot = 0;
   blip([1047, 784, 659, 523], 'sine', 0.14, 0.1);
@@ -1866,6 +1917,7 @@ function catchFly(it) {
 }
 function updateDream(dt) {
   const d = G.dream; if (!d || cat.loc !== 'dream') return;
+  if (d.kind === 'night') { updateNight(dt); return; }
   d.t += dt;
   // new butterflies and birds
   d.spawnT -= dt;
@@ -1911,6 +1963,7 @@ function updateDream(dt) {
 }
 function renderDream(t) {
   const d = G.dream; if (!d) return;
+  if (d.kind === 'night') { renderNight(t); return; }
   for (const it of d.items) {
     if (it.kind === 'bird') {
       it.body.setAttribute('transform', `scale(${it.dir} 1)`);
@@ -1922,6 +1975,112 @@ function renderDream(t) {
       it.g.setAttribute('transform', `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${(Math.cos(it.a) * 14).toFixed(1)})`);
     }
   }
+}
+
+// ---------- the other dream: a nightmare, she has to run away from the evil cat and a big scary mouse ----------
+const NIGHT_PTS = { evil: 25, mouse: 30 };
+const NIGHT_Y = 650, nightScale = 0.62;
+{
+  const sl = $('catSleep').cloneNode(true);
+  sl.removeAttribute('id'); sl.removeAttribute('display');
+  $('nightSleeper').appendChild(sl);
+  for (let i = 0; i < 30; i++) mk('circle', { cx: rnd(-200, 600), cy: rnd(-60, 420), r: rnd(0.6, 1.6), fill: '#d9d0ee', opacity: rnd(0.3, 0.8) }, $('nightStars'));
+}
+function makeThreat(kind) {
+  const g = mk('g', { class: 'nopt' }, $('nightLayer'));
+  const inner = mk('g', {}, g);
+  if (kind === 'evil') {
+    const e = $('evil').cloneNode(true);
+    for (const n of [e, ...e.querySelectorAll('[id]')]) { if (n.id === 'evilTail') n.setAttribute('class', 'evilTailC'); n.removeAttribute('id'); }
+    e.removeAttribute('display');
+    inner.appendChild(e);
+  } else {                                                   // a big scary mouse, drawn facing right
+    mk('path', { d: 'M-56 -30 C-110 -20 -120 -80 -150 -60', stroke: '#c48a8e', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, inner);
+    mk('ellipse', { cx: 0, cy: 0, rx: 46, ry: 8, fill: '#000', opacity: 0.25 }, inner);
+    mk('path', { d: 'M-62 -50 L-58 -74 L-48 -62 L-40 -86 L-30 -70 L-18 -92 L-8 -74 L6 -94 L12 -76 L26 -88 L28 -66 L44 -70 L36 -44 Z', fill: '#3e3843' }, inner);   // spiky fur
+    mk('ellipse', { cx: -6, cy: -44, rx: 60, ry: 42, fill: '#4d4652' }, inner);
+    mk('ellipse', { cx: -2, cy: -30, rx: 40, ry: 22, fill: '#7a7381' }, inner);
+    mk('path', { d: 'M-30 -6 v6 M-18 -6 v6 M20 -6 v6 M32 -6 v6', stroke: '#c48a8e', 'stroke-width': 7, 'stroke-linecap': 'round' }, inner);
+    mk('circle', { cx: 30, cy: -96, r: 22, fill: '#5d5663' }, inner); mk('circle', { cx: 30, cy: -96, r: 13, fill: '#c48a8e' }, inner);
+    mk('circle', { cx: 62, cy: -100, r: 20, fill: '#5d5663' }, inner); mk('circle', { cx: 62, cy: -100, r: 12, fill: '#c48a8e' }, inner);
+    mk('path', { d: 'M28 -82 C40 -96 70 -86 86 -60 L98 -54 C84 -44 60 -40 36 -48 Z', fill: '#6a6370' }, inner);
+    mk('circle', { cx: 98, cy: -55, r: 6, fill: '#2b1b20' }, inner);
+    mk('path', { d: 'M48 -72 L64 -66', stroke: '#300', 'stroke-width': 3, 'stroke-linecap': 'round' }, inner);
+    mk('circle', { cx: 60, cy: -64, r: 10, fill: '#ff2a2a', opacity: 0.25 }, inner);
+    mk('ellipse', { cx: 60, cy: -64, rx: 6, ry: 5, fill: '#ff2a2a' }, inner);
+    mk('ellipse', { cx: 61, cy: -64, rx: 1.6, ry: 4, fill: '#300' }, inner);
+    mk('path', { d: 'M70 -46 L74 -32 L79 -46 Z M81 -47 L85 -33 L89 -48 Z', fill: '#fff' }, inner);
+    mk('path', { d: 'M92 -58 L124 -66 M92 -54 L126 -52 M90 -50 L120 -38', stroke: '#2b2530', 'stroke-width': 1.4 }, inner);
+  }
+  const bang = mk('text', { x: 0, y: kind === 'evil' ? -170 : -128, 'text-anchor': 'middle', class: 'float', fill: '#ff4a3a', display: 'none' }, g);
+  bang.textContent = '❗';
+  return { g, inner, bang };
+}
+function spawnThreat() {
+  const d = G.dream, kind = Math.random() < 0.32 ? 'mouse' : 'evil';
+  const side = cat.x > 200 ? (Math.random() < 0.7 ? -1 : 1) : (Math.random() < 0.7 ? 1 : -1);    // mostly from the side with room behind her
+  const el = makeThreat(kind);
+  d.threat = { kind, el, x: side < 0 ? -80 : 480, y: NIGHT_Y + rnd(-6, 10), st: 'creep', t: 0, op: 1 };
+  if (kind === 'mouse') sSqueak(); else hiss();
+}
+function nightTap() {
+  if (!running || paused || fading) return;
+  const d = G.dream; if (!d || d.kind !== 'night') return;
+  audio();
+  const th = d.threat;
+  if (!th || th.st === 'leave' || d.scareT > 0) return;
+  if (th.st === 'creep') { floatText(cat.x, cat.y - 140, 'nog niet…', '#cfc3e6'); return; }
+  // run away!
+  d.run = { tx: th.x < cat.x ? rnd(330, 370) : rnd(30, 70) };
+  if (Math.abs(d.run.tx - cat.x) < 90) d.run.tx = th.x < cat.x ? 370 : 30;
+  th.st = 'leave'; th.t = 0; th.el.bang.setAttribute('display', 'none');
+  blip([523, 784, 1047], 'triangle', 0.08, 0.12);
+  cat.mouthT = 0.4;
+  addScore(NIGHT_PTS[th.kind], cat.x, cat.y - 150, th.kind === 'mouse' ? 'weg van de enge muis! 🐀' : 'ontsnapt! 💨');
+}
+$('nightSky').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); nightTap(); });
+function updateNight(dt) {
+  const d = G.dream;
+  d.scareT = Math.max(0, (d.scareT || 0) - dt);
+  if (d.run) {
+    const dx = d.run.tx - cat.x, sp = 320 * dt;
+    if (Math.abs(dx) <= sp) { cat.x = d.run.tx; d.run = null; } else cat.x += Math.sign(dx) * sp;
+  }
+  const th = d.threat;
+  if (!th) {
+    d.spawnT -= dt;
+    if (d.spawnT <= 0 && !d.run) spawnThreat();
+    return;
+  }
+  th.t += dt;
+  const dir = Math.sign(cat.x - th.x) || 1, dist = Math.abs(cat.x - th.x);
+  if (th.st !== 'leave') th.dir = dir;
+  if (th.st === 'creep') {
+    th.x += dir * (th.kind === 'mouse' ? 95 : 80) * dt;
+    if (dist < 170) { th.st = 'warn'; th.t = 0; th.el.bang.setAttribute('display', 'inline'); if (th.kind === 'mouse') sSqueak(); else hiss(); }
+  } else if (th.st === 'warn') {
+    if (th.t > 1.5) { th.st = 'lunge'; th.t = 0; }
+  } else if (th.st === 'lunge') {
+    th.x += dir * 300 * dt;
+    if (Math.abs(cat.x - th.x) < (th.kind === 'mouse' ? 80 : 46)) {                       // got her: a big fright
+      th.st = 'leave'; th.t = 0; th.el.bang.setAttribute('display', 'none');
+      d.scareT = 1; d.run = null;
+      meow(true, true);
+      addScore(-8, cat.x, cat.y - 150, 'boe! 😱'); addMood(-3);
+    }
+  } else {                                                    // slinks off again
+    th.x -= th.dir * 130 * dt; th.op = Math.max(0, th.op - dt * 0.8);
+    if (th.op <= 0 || th.x < -120 || th.x > 520) { th.el.g.remove(); d.threat = null; d.spawnT = rnd(0.6, 1.4); }
+  }
+}
+function renderNight(t) {
+  const th = G.dream.threat; if (!th) return;
+  const shake = th.st === 'warn' ? Math.sin(t * 50) * 2.5 : 0, hopY = th.st === 'lunge' ? -Math.abs(Math.sin(t * 16)) * 10 : th.st === 'creep' ? -Math.abs(Math.sin(t * 8)) * 3 : 0;
+  const sc = th.kind === 'evil' ? 0.66 : 0.95, face = th.kind === 'mouse' ? th.dir : 1;
+  th.el.g.setAttribute('transform', `translate(${(th.x + shake).toFixed(1)} ${(th.y + hopY).toFixed(1)}) scale(${sc})`);
+  th.el.inner.setAttribute('transform', `scale(${face} ${th.st === 'warn' ? 1.06 : 1})`);
+  th.el.g.setAttribute('opacity', th.op.toFixed(2));
+  th.el.g.dataset.y = th.y;
 }
 
 // ---------- taps ----------
@@ -1980,7 +2139,7 @@ function tapAt(id) {
     else floatText(80, 545, "het mandje van Milou 🧺", "#6d5a4a");
   } else if (id === 'cat') {
     if (cat.loc === 'park') { parkTap('cat'); return; }
-    if (cat.loc === 'dream') return;
+    if (cat.loc === 'dream') { if (G.dream && G.dream.kind === 'night') nightTap(); return; }
     if (cat.act === "sleep") { addScore(-3, null, null, "ze sliep! 😾"); addMood(-4); wakeUp(false); return; }
     // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
     if (cat.req === 'in' && cat.loc === 'garden') { tapAt('gardenDoor'); return; }
@@ -2183,6 +2342,9 @@ function update(dt) {
     case 'chase':
       if (!G.gm) idle(1);
       break;
+    case 'shaken':                             // after a nightmare: trembling for a few seconds
+      cat.timer -= dt; if (cat.timer <= 0) idle(0.5);
+      break;
     case "sleep": {
       cat.timer -= dt; cat.zzzT -= dt;
       addMood(0.5 * dt);
@@ -2236,19 +2398,25 @@ function render(now) {
   if (cat.warn && a === 'curtainWarn') { sy = 0.85; }
   const pk = cat.loc === 'park' && P;
   if (pk) { const p = parkPose(cat, t); bob = p.bob; rot = p.rot; }
-  const dr = cat.loc === 'dream' && G.dream;
-  if (dr) {
+  const dr = cat.loc === 'dream' && G.dream, nm = !!(dr && dr.kind === 'night');
+  if (nm) {
+    sy = 1;
+    if (dr.scareT > 0) { bob = -Math.sin(dr.scareT * Math.PI) * 45; sx = 1.12; sy = 1.08; }
+    else if (dr.run) bob = -Math.abs(Math.sin(t * 18)) * 7;
+    else rot = Math.sin(t * 30) * 1.2;
+  } else if (dr) {
     const fast = Math.hypot(dr.vx, dr.vy) > 60, f = Math.sin(t * (fast ? 22 : 12)) * (fast ? 28 : 20);
     bob = Math.sin(t * 3) * 6; rot = clamp(dr.vx / 14, -16, 16); sy = 1;
     $('wingL').setAttribute('transform', `rotate(${f.toFixed(1)} -24 -70)`); $('wingR').setAttribute('transform', `rotate(${(-f).toFixed(1)} 24 -70)`);
   }
-  $('catWings').setAttribute('display', dr ? 'inline' : 'none');
+  $('catWings').setAttribute('display', dr && !nm ? 'inline' : 'none');
+  if (a === 'shaken') { rot = Math.sin(t * 38) * 2.2; sx = 1.04; bob = 0; }
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.opacity.toFixed(2));
   catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a) || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)));
   catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : (pk && cat.z != null) ? cat.z : y;
   const shadow = $('catShadow');
-  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || dr || (pk && cat.z != null) ? "none" : "inline");
+  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || (dr && !nm) || (pk && cat.z != null) ? "none" : "inline");
   shadow.setAttribute("rx", a === "sleep" ? 62 : 40 + bob * 0.4);
   // which drawing: front, back (climbing) or curled up (asleep)
   const backView = ["climb", "hang", "drop"].includes(a), asleep = a === "sleep" && !dr;
@@ -2283,13 +2451,14 @@ function render(now) {
   eyeL.setAttribute('transform', `translate(-14 -104) scale(1 ${eyeS})`);
   eyeR.setAttribute('transform', `translate(14 -104) scale(1 ${eyeS})`);
   // pupils: big when hunting/playing, follow birds / evil cat
-  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play' || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)) || !!(dr && dr.target);
+  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play' || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)) || !!(dr && (dr.target || nm)) || a === 'shaken';
   let px = 0, py = 0;
   if (cat.loc === 'garden') {
     const b = a === 'stalk' ? cat.target : nearestBird();
     if (b) { px = clamp((b.x - cat.x) / 40, -3.5, 3.5); py = clamp((b.y - (cat.y - 110 * s)) / 60, -3, 3); }
     if (G.gm) { px = clamp((G.gm.x - cat.x) / 40, -3.5, 3.5); py = 2; }
-  } else if (dr && dr.target) { px = clamp((dr.target.x - cat.x) / 30, -3.5, 3.5); py = clamp((dr.target.y - (cat.y - 104 * s)) / 40, -3, 3); }
+  } else if (nm && dr.threat) px = clamp((dr.threat.x - cat.x) / 30, -3.5, 3.5);
+  else if (dr && dr.target) { px = clamp((dr.target.x - cat.x) / 30, -3.5, 3.5); py = clamp((dr.target.y - (cat.y - 104 * s)) / 40, -3, 3); }
   else if (pk && P.omHere) px = clamp((om.x - cat.x) / 30, -3.5, 3.5);
   else if (G.evil && G.scene === 'house') { px = clamp((G.evil.x - cat.x) / 30, -3.5, 3.5); py = -1; }
   for (const p of catEl.querySelectorAll('.pupil')) { p.setAttribute('rx', big ? 4.5 : 2.3); p.setAttribute('cx', px.toFixed(1)); p.setAttribute('cy', py.toFixed(1)); }
@@ -2309,6 +2478,7 @@ function render(now) {
   if (cat.warn) { icon = '⚠️'; alarm = true; }
   if (a === 'angry') { icon = '💢'; alarm = true; }
   if (a === 'hang') { icon = '🆘'; alarm = true; }
+  if (a === 'shaken') icon = '😨';
   if (icon && running) {
     bub.setAttribute('display', 'inline');
     $('bubbleText').textContent = icon;
@@ -2342,7 +2512,7 @@ function render(now) {
   if (G) renderDayNight();
 
   // depth sort the active layer
-  for (const layer of [room, gardenLayer, $('parkLayer')]) {
+  for (const layer of [room, gardenLayer, $('parkLayer'), $('nightLayer')]) {
     const kids = [...layer.children].filter(e => e.dataset && e.dataset.y != null);
     kids.sort((p, q) => (+p.dataset.y) - (+q.dataset.y));
     let changed = false;
