@@ -816,7 +816,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.6.0";
+const VERSION = "3.6.1";
 const TEST_SCENE = new URLSearchParams(location.search).get('scene');   // set by the test page (test/)
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
@@ -2023,7 +2023,7 @@ function spawnThreat() {
   const d = G.dream, kind = Math.random() < 0.4 ? 'mouse' : 'evil';
   const side = cat.x > 280 ? -1 : cat.x < 120 ? 1 : (Math.random() < 0.5 ? -1 : 1);    // never from right behind her when she is at the edge
   const el = makeThreat(kind);
-  d.threat = { kind, el, x: side < 0 ? -80 : 480, y: NIGHT_Y + rnd(-6, 10), st: 'creep', t: 0, op: 1 };
+  d.threat = { kind, el, x: side < 0 ? -80 : 480, dir: side < 0 ? 1 : -1, y: NIGHT_Y + rnd(-6, 10), st: 'creep', t: 0, op: 1 };
   if (kind === 'mouse') sSqueak(); else hiss();
 }
 function nightTap() {
@@ -2610,7 +2610,7 @@ if (TEST_SCENE) {
   badge.href = './test/';
   try {                                            // only back to a page on this same site
     const b = new URL(new URLSearchParams(location.search).get('back') || '', location.href);
-    if (b.origin === location.origin && /^https?: .test(b.protocol)) badge.href = b.href;
+    if (b.origin === location.origin && /^https?:$/.test(b.protocol)) badge.href = b.href;
   } catch (e) {}
   badge.textContent = '🧪 test: ' + TEST_SCENE + ' · ↩ scenes';
   badge.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9;background:#2b2530;color:#fff;font:600 13px system-ui;padding:6px 10px;border-radius:10px;opacity:.85;text-decoration:none';
