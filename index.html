@@ -66,6 +66,11 @@
   #evilTail { transform-origin:26px -20px; animation:evilTail 1.2s ease-in-out infinite; }
   @keyframes shake { 0%,100% { transform:skewX(0); } 25% { transform:skewX(3deg); } 75% { transform:skewX(-3deg); } }
   .shaking { animation:shake .25s linear infinite; transform-box:fill-box; transform-origin:50% 0; }
+  @keyframes drift { from { transform:translateX(-40px); } to { transform:translateX(40px); } }
+  .drift { animation:drift 20s ease-in-out infinite alternate; }
+  .dstar { animation:twinkle 2.2s ease-in-out infinite; }
+  @keyframes dreamZ { 0% { opacity:0; transform:translateY(6px); } 40% { opacity:1; } 100% { opacity:0; transform:translateY(-14px); } }
+  .dreamZ { font-size:16px; font-weight:800; fill:#fff; opacity:0; animation:dreamZ 1.8s ease-out infinite; }
   .signTxt { font-size:15px; font-weight:800; fill:#5a3a18; pointer-events:none; }
   #omTail { transform-origin:24px -16px; animation:sway 2.1s ease-in-out infinite; }
   .wagging #omTail { animation-duration:.45s; }
@@ -158,6 +163,13 @@
     <clipPath id="portraitClip"><rect x="-29" y="-30" width="58" height="60"/></clipPath>
     <clipPath id="doorClip"><rect x="190" y="184" width="172" height="316"/></clipPath>
 
+    <linearGradient id="dreamG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2463"/><stop offset=".45" stop-color="#7b5bb4"/><stop offset=".8" stop-color="#e8a6cf"/><stop offset="1" stop-color="#fbd9e8"/>
+    </linearGradient>
+    <mask id="moonMask"><circle r="31" fill="#fff"/><circle cx="13" cy="-9" r="27" fill="#000"/></mask>
+    <radialGradient id="dreamEdge" gradientUnits="userSpaceOnUse" cx="200" cy="380" r="470">
+      <stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#f6e9ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/>
+    </radialGradient>
     <!-- shared stars -->
     <g id="starSet">
       <circle cx="10" cy="10" r="1.4"/><circle cx="60" cy="40" r="1"/><circle cx="110" cy="18" r="1.6"/><circle cx="150" cy="60" r="1"/>
@@ -572,10 +584,52 @@
     </g>
   </g>
 
+  <!-- ===================== DREAM (while Milou sleeps) ===================== -->
+  <g id="dream" display="none">
+    <rect id="dreamSky" class="tap" x="-800" y="-400" width="2000" height="1600" fill="url(#dreamG)"/>
+    <g class="nopt">
+      <g id="dreamStars"></g>
+      <g transform="translate(318 118)">
+        <circle r="44" fill="#fff6c8" opacity=".18"/>
+        <circle r="30" fill="#fff3b0" mask="url(#moonMask)"/>
+        <path d="M-20 -4 q4 3 8 0" stroke="#c9a84a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="drift" style="animation-duration:19s">
+        <g fill="#f6d3ec" opacity=".85"><ellipse cx="70" cy="250" rx="52" ry="20"/><ellipse cx="98" cy="236" rx="32" ry="22"/><ellipse cx="50" cy="240" rx="24" ry="16"/></g>
+        <g fill="#e2d4fb" opacity=".8"><ellipse cx="300" cy="380" rx="60" ry="22"/><ellipse cx="330" cy="364" rx="34" ry="24"/><ellipse cx="276" cy="368" rx="26" ry="18"/></g>
+      </g>
+      <g class="drift" style="animation-duration:25s;animation-delay:-9s">
+        <g fill="#ffe3f1" opacity=".75"><ellipse cx="150" cy="520" rx="70" ry="24"/><ellipse cx="185" cy="502" rx="40" ry="26"/><ellipse cx="120" cy="508" rx="30" ry="20"/></g>
+        <g fill="#f3e6ff" opacity=".7"><ellipse cx="350" cy="620" rx="58" ry="20"/><ellipse cx="320" cy="606" rx="30" ry="20"/></g>
+      </g>
+      <!-- fluffy cloud floor -->
+      <g fill="#fbeefe">
+        <ellipse cx="200" cy="790" rx="300" ry="70"/><ellipse cx="30" cy="742" rx="70" ry="40"/><ellipse cx="130" cy="736" rx="62" ry="38"/>
+        <ellipse cx="240" cy="744" rx="70" ry="36"/><ellipse cx="350" cy="732" rx="74" ry="42"/><ellipse cx="-90" cy="750" rx="90" ry="40"/><ellipse cx="490" cy="748" rx="90" ry="40"/>
+      </g>
+      <!-- the soft edge of a dream -->
+      <rect x="-800" y="-400" width="2000" height="1600" fill="url(#dreamEdge)"/>
+      <!-- Milou asleep in the corner, dreaming -->
+      <g transform="translate(78 724)">
+        <g id="dreamSleeper" transform="scale(.42)"></g>
+        <circle cx="26" cy="-46" r="4.5" fill="#fff" opacity=".85"/><circle cx="42" cy="-66" r="7" fill="#fff" opacity=".85"/><circle cx="64" cy="-92" r="10" fill="#fff" opacity=".85"/>
+        <text x="-26" y="-44" class="dreamZ">z</text><text x="-14" y="-58" class="dreamZ" style="animation-delay:-.8s">Z</text>
+      </g>
+    </g>
+    <g id="dreamLayer"></g>
+  </g>
+
   <!-- the cat (moved between #room and #gardenLayer) -->
   <g id="cat" class="tap" data-y="600">
     <ellipse id="catShadow" cx="0" cy="0" rx="40" ry="8" fill="#000" opacity=".15"/>
     <g id="catBody">
+      <!-- little dream wings (only in her dream) -->
+      <g id="catWings" display="none">
+        <g id="wingL"><path d="M-24 -72 C-44 -104 -78 -112 -86 -96 C-78 -94 -82 -84 -72 -82 C-74 -74 -64 -70 -58 -72 C-52 -64 -36 -64 -24 -64 Z" fill="#fbf7ff" stroke="#c9b6ea" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M-30 -74 C-46 -90 -62 -94 -74 -92 M-32 -70 C-46 -80 -56 -82 -64 -80" stroke="#d8c8f2" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        <g id="wingR"><path d="M24 -72 C44 -104 78 -112 86 -96 C78 -94 82 -84 72 -82 C74 -74 64 -70 58 -72 C52 -64 36 -64 24 -64 Z" fill="#fbf7ff" stroke="#c9b6ea" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M30 -74 C46 -90 62 -94 74 -92 M32 -70 C46 -80 56 -82 64 -80" stroke="#d8c8f2" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      </g>
       <g id="tail" filter="url(#fur)">
         <path d="M26 -16 C66 -8 92 -46 76 -98 C72 -112 56 -108 58 -96 C70 -56 56 -32 22 -34 Z" fill="url(#furG)"/>
         <path d="M70 -96 C68 -108 60 -110 58 -100" stroke="#6b6b75" stroke-width="5" fill="none"/>
@@ -674,12 +728,12 @@
         <h3>🏠 Binnen</h3>
         <ul>
           <li>🐟 Tik op het <b>etensbakje</b> (kost 1 🥫), 💧 op het <b>waterbakje</b></li>
-          <li>🧹 Tik op de <b>kattenbak</b> om hem schoon te maken (kost 1 🪨)</li>
+          <li>🧹 Ze gaat alleen op een <b>schone kattenbak</b>: tik er na elke keer op om hem schoon te maken (kost 1 🪨)</li>
           <li>🧶 Heb je speeltjes gekocht? Wil ze spelen, tik dan op het <b>speeltje</b> in haar ballon</li>
           <li>🚪 Miauwt ze bij de glazen deur? <b>Doe de deur open</b></li>
           <li>😈 Zit er een <b>evil cat</b> achter het glas? <b>Tik op de deur</b> om hem weg te jagen</li>
           <li>🌙 's Avonds krijgt ze soms de <b>zoomies</b>. Rent ze naar de <b>gordijnen</b> (⚠️)? <b>Tik snel op Milou</b></li>
-          <li>💤 Slaapt ze? Laat haar met rust. In een <b>mandje</b> slaapt ze extra goed</li>
+          <li>💤 Slaapt ze? Dan kom je in haar <b>droom</b>: ze vliegt op kleine vleugeltjes. Tik op <b>vlinders</b> en <b>vogels</b> om ze te vangen. In een <b>mandje</b> slaapt ze extra goed</li>
         </ul>
         <h3>🌳 In de tuin</h3>
         <ul>
@@ -721,7 +775,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.3.0";
+const VERSION = "3.4.0";
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -731,21 +785,21 @@ const XMAS = (() => {
   return (m === 11) || (m === 0 && day <= 6);
 })();
 // points for good care
-const PTS = { request: 15, eat: 8, drink: 8, door: 15, bird: 12, evil: 12, curtain: 8, clump: 3,
-              sleepFloor: 6, sleepBasket: 15, mouseDrop: 15, houseMouse: 8, mouseRun: 5 };
+const PTS = { request: 30, eat: 15, drink: 15, door: 30, bird: 18, evil: 18, curtain: 12, clump: 5, clean: 35,
+              sleepFloor: 10, sleepBasket: 22, mouseDrop: 22, houseMouse: 12, mouseRun: 8 };
 // toys you can buy; she only wants to play once she has at least one
 const TOYS = {
-  yarn:  { el: 'toyYarn',  icon: '🧶', spot: { x: 122, y: 598 }, pts: 20, fx: { x: 170, y: 545 } },
-  mouse: { el: 'toyMouse', icon: '🐁', spot: { x: 205, y: 652 }, pts: 25, fx: { x: 250, y: 610 } },
-  wand:  { el: 'toyWand',  icon: '🪶', spot: { x: 304, y: 626 }, pts: 30, fx: { x: 320, y: 560 } },
+  yarn:  { el: 'toyYarn',  icon: '🧶', spot: { x: 122, y: 598 }, pts: 30, fx: { x: 170, y: 545 } },
+  mouse: { el: 'toyMouse', icon: '🐁', spot: { x: 205, y: 652 }, pts: 40, fx: { x: 250, y: 610 } },
+  wand:  { el: 'toyWand',  icon: '🪶', spot: { x: 304, y: 626 }, pts: 50, fx: { x: 320, y: 560 } },
 };
 const SHOP = [
   { id: 'food',   icon: '🥫', name: 'Zak voer',         desc: 'Eén keer het etensbakje vullen',      price: 25 },
   { id: 'grit',   icon: '🪨', name: 'Kattenbakgrit',    desc: 'Eén keer de kattenbak verschonen',    price: 25 },
-  { id: 'yarn',   icon: '🧶', name: 'Bolletje wol',     desc: 'Milou gaat spelen: +20 per keer',     price: 80,  once: true },
-  { id: 'mouse',  icon: '🐁', name: 'Speelmuisje',      desc: 'Nog leuker: +25 per keer',            price: 160, once: true },
-  { id: 'wand',   icon: '🪶', name: 'Kattenhengel',     desc: 'Haar favoriet: +30 per keer',         price: 240, once: true },
-  { id: 'basket', icon: '🧺', name: 'Mandje',           desc: 'Ze slaapt erin: +15 per dutje',       price: 180, once: true },
+  { id: 'yarn',   icon: '🧶', name: 'Bolletje wol',     desc: 'Milou gaat spelen: +30 per keer',     price: 80,  once: true },
+  { id: 'mouse',  icon: '🐁', name: 'Speelmuisje',      desc: 'Nog leuker: +40 per keer',            price: 160, once: true },
+  { id: 'wand',   icon: '🪶', name: 'Kattenhengel',     desc: 'Haar favoriet: +50 per keer',         price: 240, once: true },
+  { id: 'basket', icon: '🧺', name: 'Mandje',           desc: 'Ze slaapt erin: +22 per dutje',       price: 180, once: true },
 ];
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -927,13 +981,14 @@ function newGame() {
   // clean up dynamic things from a previous game
   for (const b of (G ? G.birds : [])) b.el.g.remove();
   if (G && G.gm) G.gm.el.remove();
+  if (G && G.dream) for (const it of G.dream.items) it.g.remove();
   G = { score: 0, coins: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
         stock: { food: 3, grit: 2 }, owned: { yarn: false, mouse: false, wand: false, basket: false },
         doorOpen: 0, gdOpen: 0, minusTick: 0, petCd: 0, scene: 'house',
         evil: null, evilT: rnd(35, 60),
         birds: [], birdT: 2, gm: null, gmT: 0,
         houseMouse: null, curtainDmg: [0, 0],
-        phase: 'dag', zoomAt: null, shadeAt: 0 };
+        phase: 'dag', zoomAt: null, shadeAt: 0, dream: null };
   cat = {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
@@ -948,10 +1003,10 @@ function newGame() {
   renderStatic(); renderCurtains();
   renderOwned();
   updateHud();
-  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
-const diff = () => 1 + Math.min(G.t, 360) / 360;      // slowly gets harder, max x2 after 6 min
-const grace = () => Math.max(5, 10 - G.t / 70);       // seconds before penalties
+const diff = () => 1 + Math.min(G.t, 240) / 240;      // slowly gets harder, max x2 after 4 min
+const grace = () => Math.max(5, 10 - G.t / 45);       // seconds before penalties
 
 // ---------- day & night ----------
 function dayF() { return ((G ? G.t : 0) / DAY_LEN + 0.04) % 1; }       // 0 = 07:00
@@ -975,7 +1030,7 @@ function clockText() {
   return icon + ' ' + String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(Math.floor(mins / 15) * 15 % 60).padStart(2, '0');
 }
 function renderDayNight() {
-  if (G.scene === 'park') {                       // always sunny in the playground
+  if (G.scene === 'park' || G.scene === 'dream') {  // always sunny in the playground, and a dream has its own sky
     for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
     return;
   }
@@ -1008,7 +1063,8 @@ function showScene(name) {
   $('house').setAttribute('display', name === 'house' ? 'inline' : 'none');
   $('garden').setAttribute('display', name === 'garden' ? 'inline' : 'none');
   $('park').setAttribute('display', name === 'park' ? 'inline' : 'none');
-  $('stage').style.background = name === 'house' ? '#efe3cf' : '#8fbf6f';
+  $('dream').setAttribute('display', name === 'dream' ? 'inline' : 'none');
+  $('stage').style.background = name === 'house' ? '#efe3cf' : name === 'dream' ? '#7b5bb4' : '#8fbf6f';
 }
 let fading = false;
 function switchScene(name, mid) {
@@ -1038,6 +1094,7 @@ function catScale() {
   if (['climb', 'hang', 'drop'].includes(cat.act)) return floorScale(CURTAIN[cat.curtain].base.y);
   if (cat.loc === 'garden') return gardenScale(cat.y);
   if (cat.loc === 'park') return cat.ps;
+  if (cat.loc === 'dream') return dreamScale;
   return floorScale(cat.y);
 }
 function catScreenPos() { return { x: cat.x, y: cat.y - 130 * catScale() }; }
@@ -1178,8 +1235,8 @@ function decide() {
     ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', ownedToys().length ? n.play : 0],
   ].filter(([, v]) => v >= 70).sort((a, b) => b[1] - a[1]);
   if (!cand.length) {
-    const napChance = ((G.phase === "nacht") ? 0.4 : (G.phase === "avond" ? 0.18 : 0.08)) * (G.owned.basket ? 1.5 : 1);
-    if (G.t > 15 && !cat.napped && G.t > cat.napT + 30 && Math.random() < napChance) {
+    const napChance = ((G.phase === "nacht") ? 0.6 : (G.phase === "avond" ? 0.45 : 0.3)) * (G.owned.basket ? 1.5 : 1);
+    if (G.t > 12 && !cat.napped && G.t > cat.napT + 30 && Math.random() < napChance) {
       const spot = G.owned.basket ? SPOT.basket : { x: rnd(FLOOR.x0 + 40, FLOOR.x1 - 40), y: rnd(FLOOR.y0 + 10, FLOOR.y1) };
       walkTo(spot, startSleep, 100); return;
     }
@@ -1190,16 +1247,17 @@ function decide() {
   const k = cand[0][0];
   if (k === 'hunger') walkTo(SPOT.food, () => G.food > 0 ? startEat('food') : request('food'));
   else if (k === 'thirst') walkTo(SPOT.water, () => G.water > 0 ? startEat('water') : request('water'));
-  else if (k === 'pee') walkTo(SPOT.litter, () => G.litter < 3 ? startLitter() : request('clean'));
+  else if (k === 'pee') walkTo(SPOT.litter, () => G.litter === 0 ? startLitter() : request('clean'));   // only on a clean litter box
   else if (k === 'play') { const ts = ownedToys(); cat.toy = ts[Math.floor(Math.random() * ts.length)]; walkTo(TOYS[cat.toy].spot, () => request('play')); }
   else if (k === 'out') walkTo(SPOT.door, () => request('out'));
 }
 function startEat(kind) { cat.act = kind === 'food' ? 'eat' : 'drink'; cat.timer = 2.6; }
 function startSleep() {
   cat.act = "sleep"; cat.inBasket = G.owned.basket && Math.hypot(cat.x - SPOT.basket.x, cat.y - SPOT.basket.y) < 12;
-  cat.timer = rnd(14, 24); cat.zzzT = 0.5; say(cat.inBasket ? "lekker in m'n mandje 🧺" : "gaap... 😪");
+  cat.timer = rnd(17, 25); cat.zzzT = 0.5; cat.dreamIn = 1.6; say(cat.inBasket ? "lekker in m'n mandje 🧺" : "gaap... 😪");
 }
 function wakeUp(natural) {
+  if (cat.loc === 'dream') leaveDream();
   cat.napped = true; cat.napT = G.t;          // first do something else before the next nap
   if (natural) {
     if (cat.inBasket) { addScore(PTS.sleepBasket, null, null, "heerlijk geslapen 🧺"); addMood(8); }
@@ -1714,6 +1772,158 @@ function updateHouseMouse(dt) {
   el.dataset.y = m.y;
 }
 
+// ---------- Milou's dream: she flies on little wings and catches butterflies and birds ----------
+const DREAM_PTS = { fly: 15, bird: 20, gold: 40 };
+const FLY_COLORS = [['#f7a8d8', '#c86fb0'], ['#9fd8f5', '#4f9ed1'], ['#ffd27a', '#e39b2d'], ['#b9f0a5', '#5fb04a'], ['#d7b8ff', '#9b6ad6']];
+{
+  const sl = $('catSleep').cloneNode(true);
+  sl.removeAttribute('id'); sl.removeAttribute('display');
+  $('dreamSleeper').appendChild(sl);
+  for (let i = 0; i < 46; i++) {
+    const c = mk('circle', { cx: rnd(-200, 600), cy: rnd(-60, 470), r: rnd(0.8, 2.2), fill: '#fff', class: 'dstar' }, $('dreamStars'));
+    c.style.animationDelay = rnd(-2.2, 0).toFixed(2) + 's';
+  }
+}
+const dreamScale = 0.55;
+const canDream = () => !G.houseMouse && !G.evil && G.scene === 'house' && !fading && running;
+function enterDream() {
+  cat.home = { x: cat.x, y: cat.y };
+  G.dream = { t: 0, items: [], spawnT: 0.4, vx: 0, vy: 0, target: null, wanderT: 0, caught: 0 };
+  blip([523, 659, 784, 1047], 'sine', 0.14, 0.1);
+  switchScene('dream', () => {
+    $('dreamLayer').appendChild(catEl);
+    cat.loc = 'dream'; cat.x = 200; cat.y = 560; cat.opacity = 1;
+    floatText(200, 330, 'Milou droomt… 💭', '#7a4fb0');
+    setTimeout(() => G.dream && running && floatText(200, 365, 'tik op de vlinders en vogels!', '#7a4fb0'), 900);
+    updateHud();
+  });
+}
+function leaveDream() {
+  const d = G.dream; if (!d) return;
+  for (const it of d.items) it.g.remove();
+  G.dream = null;
+  cat.loc = 'in'; cat.x = cat.home.x; cat.y = cat.home.y; cat.rot = 0;
+  blip([1047, 784, 659, 523], 'sine', 0.14, 0.1);
+  switchScene('house', () => { room.appendChild(catEl); });
+}
+function makeFly(kind) {
+  const g = mk('g', { class: 'tap' }, $('dreamLayer'));
+  mk('circle', { r: 30, fill: '#000', opacity: 0 }, g);
+  const it = { kind, g, x: 0, y: 0, ph: rnd(0, 6), t: 0, life: rnd(8, 12) };
+  if (kind === 'bird') {
+    const b = mk('g', {}, g);
+    mk('ellipse', { rx: 13, ry: 9, fill: '#9fd0ff' }, b);
+    mk('ellipse', { cx: 4, cy: 3, rx: 8, ry: 5.5, fill: '#ffd1e6' }, b);
+    mk('circle', { cx: 12, cy: -6, r: 6.5, fill: '#9fd0ff' }, b);
+    mk('circle', { cx: 14.5, cy: -7, r: 1.5, fill: '#2b2530' }, b);
+    mk('path', { d: 'M18 -6 L24 -5 L18 -3 Z', fill: '#f2b84c' }, b);
+    mk('path', { d: 'M-12 -1 L-22 -6 L-21 3 Z', fill: '#7fb6ea' }, b);
+    it.wing = mk('path', { d: 'M-2 -3 Q-8 -24 -20 -15 Q-10 -6 -2 -3 Z', fill: '#fff', stroke: '#bcd9f5', 'stroke-width': 1.5 }, b);
+    it.body = b;
+    it.dir = Math.random() < 0.5 ? 1 : -1; it.x = it.dir > 0 ? -30 : 430; it.y = rnd(140, 520); it.vx = it.dir * rnd(70, 95);
+  } else {
+    const [c1, c2] = kind === 'gold' ? ['#ffe066', '#f2b200'] : FLY_COLORS[Math.floor(Math.random() * FLY_COLORS.length)];
+    if (kind === 'gold') mk('circle', { r: 22, fill: '#fff4a8', opacity: 0.35 }, g);
+    const w = side => {
+      const s = mk('g', {}, g);
+      mk('ellipse', { cx: side * 11, cy: -6, rx: 11, ry: 9, fill: c1, stroke: c2, 'stroke-width': 2 }, s);
+      mk('ellipse', { cx: side * 8, cy: 7, rx: 7, ry: 6, fill: c1, stroke: c2, 'stroke-width': 2 }, s);
+      mk('circle', { cx: side * 12, cy: -7, r: 2.6, fill: '#fff', opacity: 0.8 }, s);
+      return s;
+    };
+    it.wl = w(-1); it.wr = w(1);
+    mk('ellipse', { rx: 2.6, ry: 11, fill: '#4a3a5a' }, g);
+    mk('path', { d: 'M-1 -10 Q-5 -18 -8 -19 M1 -10 Q5 -18 8 -19', stroke: '#4a3a5a', 'stroke-width': 1.4, fill: 'none' }, g);
+    it.x = rnd(40, 360); it.y = Math.random() < 0.5 ? -20 : rnd(150, 560); it.a = rnd(0, Math.PI * 2);
+    it.sp = kind === 'gold' ? 95 : rnd(45, 65);
+    if (it.y < 0) it.a = Math.PI / 2;
+    it.g.setAttribute('opacity', it.y < 0 ? 1 : 0);
+  }
+  g.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); dreamTarget(it); });
+  G.dream.items.push(it);
+  return it;
+}
+function dreamTarget(it) {
+  if (!running || paused || !G.dream || fading) return;
+  audio();
+  G.dream.target = it;
+}
+function dreamPoint(e) {
+  if (!running || paused || !G.dream || fading) return;
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  G.dream.target = { x: clamp(p.x, 20, 380), y: clamp(p.y, 90, 690), spot: true };
+}
+$('dreamSky').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); dreamPoint(e); });
+function catchFly(it) {
+  const d = G.dream;
+  it.g.remove(); d.items.splice(d.items.indexOf(it), 1);
+  if (d.target === it) d.target = null;
+  d.caught++;
+  blip(it.kind === 'gold' ? [1047, 1319, 1568, 2093] : [1319, 1760], 'sine', 0.1, 0.12);
+  cat.mouthT = 0.5;
+  addScore(DREAM_PTS[it.kind], it.x, it.y - 24, it.kind === 'bird' ? '🐦' : it.kind === 'gold' ? '✨🦋✨' : '🦋');
+}
+function updateDream(dt) {
+  const d = G.dream; if (!d || cat.loc !== 'dream') return;
+  d.t += dt;
+  // new butterflies and birds
+  d.spawnT -= dt;
+  if (d.spawnT <= 0 && d.items.length < 5) {
+    const r = Math.random();
+    makeFly(r < 0.1 ? 'gold' : r < 0.38 ? 'bird' : 'fly');
+    d.spawnT = rnd(1, 1.9);
+  }
+  for (const it of d.items.slice()) {
+    it.t += dt; it.ph += dt;
+    if (it.kind === 'bird') {
+      it.x += it.vx * dt; it.y += Math.sin(it.ph * 2.2) * 30 * dt;
+      if (it.x < -60 || it.x > 460) { it.g.remove(); d.items.splice(d.items.indexOf(it), 1); if (d.target === it) d.target = null; continue; }
+    } else {
+      const leaving = it.t > it.life;
+      it.a += rnd(-2.2, 2.2) * dt;
+      if (!leaving) {                                  // stay on screen and above the clouds
+        const cx = 200 - it.x, cy = 360 - it.y;
+        if (it.x < 30 || it.x > 370 || it.y < 110 || it.y > 600) it.a = Math.atan2(cy, cx) + rnd(-0.4, 0.4);
+      } else it.a += (-Math.PI / 2 - it.a) * Math.min(1, dt * 2);
+      it.x += Math.cos(it.a) * it.sp * dt; it.y += Math.sin(it.a) * it.sp * dt + Math.sin(it.ph * 7) * 18 * dt;
+      it.g.setAttribute('opacity', Math.min(1, it.t * 2).toFixed(2));
+      if (leaving && it.y < -40) { it.g.remove(); d.items.splice(d.items.indexOf(it), 1); if (d.target === it) d.target = null; continue; }
+    }
+  }
+  // Milou flies to where you tapped, or after the butterfly or bird you tapped
+  const cy = 80 * dreamScale, mx = cat.x, my = cat.y - cy;
+  let tx, ty, sp = 270;
+  if (d.target) { tx = d.target.x; ty = d.target.y; }
+  else {
+    d.wanderT -= dt;
+    if (d.wanderT <= 0 || !d.wander) { d.wanderT = rnd(2, 3.5); d.wander = { x: clamp(mx + rnd(-90, 90), 50, 350), y: clamp(my + rnd(-80, 80), 160, 620) }; }
+    tx = d.wander.x; ty = d.wander.y; sp = 55;
+  }
+  const dx = tx - mx, dy = ty - my, dist = Math.hypot(dx, dy);
+  if (d.target && d.target.spot && dist < 8) d.target = null;
+  const want = dist > 4 ? Math.min(sp, dist * 3) : 0;
+  const k = Math.min(1, dt * 5);
+  d.vx += ((dist ? dx / dist * want : 0) - d.vx) * k; d.vy += ((dist ? dy / dist * want : 0) - d.vy) * k;
+  cat.x = clamp(cat.x + d.vx * dt, 20, 380); cat.y = clamp(cat.y + d.vy * dt, 90 + cy, 690 + cy);
+  // anything she touches, she catches
+  for (const it of d.items.slice()) if (Math.hypot(it.x - cat.x, it.y - (cat.y - cy)) < 36 && it.t > 0.3) catchFly(it);
+}
+function renderDream(t) {
+  const d = G.dream; if (!d) return;
+  for (const it of d.items) {
+    if (it.kind === 'bird') {
+      it.body.setAttribute('transform', `scale(${it.dir} 1)`);
+      it.wing.setAttribute('transform', `rotate(${(Math.sin(it.ph * 14) * 35).toFixed(1)} -2 -3)`);
+      it.g.setAttribute('transform', `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)})`);
+    } else {
+      const f = 0.25 + 0.75 * Math.abs(Math.sin(it.ph * (it.kind === 'gold' ? 16 : 11)));
+      it.wl.setAttribute('transform', `scale(${f.toFixed(2)} 1)`); it.wr.setAttribute('transform', `scale(${f.toFixed(2)} 1)`);
+      it.g.setAttribute('transform', `translate(${it.x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${(Math.cos(it.a) * 14).toFixed(1)})`);
+    }
+  }
+}
+
 // ---------- taps ----------
 function tapAt(id) {
   if (!running || paused || fading) return;
@@ -1732,9 +1942,9 @@ function tapAt(id) {
   } else if (id === 'litter') {
     if (G.litter === 0) { floatText(320, 640, 'is schoon', '#6d5a4a'); return; }
     if (G.stock.grit <= 0) { floatText(320, 640, 'geen grit! 🛒', '#c0392b'); sBad(); return; }
-    const n = G.litter; G.litter = 0; G.stock.grit--; renderStatic(); sFill(); updateHud();
-    if (cat.req === 'clean') { const b = clearRequest(); addScore(PTS.request + b, 320, 640, '🧹'); addMood(6); startLitter(); }
-    else addScore(PTS.clump * n, 320, 640, '🧹');
+    G.litter = 0; G.stock.grit--; renderStatic(); sFill(); updateHud();
+    if (cat.req === 'clean') { const b = clearRequest(); addScore(PTS.clean + b, 320, 640, '🧹'); addMood(6); startLitter(); }
+    else { addScore(PTS.clean, 320, 640, '🧹'); addMood(3); }
   } else if (id === 'puddle') {
     G.puddle = false; renderStatic(); sFill(); floatText(236, 650, 'opgeruimd', '#6d5a4a');
   } else if (id in TOYS) {
@@ -1770,6 +1980,7 @@ function tapAt(id) {
     else floatText(80, 545, "het mandje van Milou 🧺", "#6d5a4a");
   } else if (id === 'cat') {
     if (cat.loc === 'park') { parkTap('cat'); return; }
+    if (cat.loc === 'dream') return;
     if (cat.act === "sleep") { addScore(-3, null, null, "ze sliep! 😾"); addMood(-4); wakeUp(false); return; }
     // Milou (and her speech bubble) sits right in front of the doors: a tap on her there means "the door"
     if (cat.req === 'in' && cat.loc === 'garden') { tapAt('gardenDoor'); return; }
@@ -1830,11 +2041,11 @@ function update(dt) {
   if (cat.act === "sleep") { n.hunger += 0.5 * dt; n.thirst += 0.5 * dt; n.pee += 0.5 * dt; }
   else   if (cat.loc === 'in') {
     n.hunger += 1.5 * D * dt * night; n.thirst += 1.8 * D * dt * night; if (ownedToys().length) n.play += 1.6 * D * dt;
-    n.pee += 1.4 * D * dt * night; n.out += 1.1 * D * dt * night;
+    n.pee += 0.75 * D * dt * night; n.out += 1.1 * D * dt * night;
   } else { n.hunger += 0.6 * D * dt; n.thirst += 0.6 * D * dt; }
   for (const k in n) n[k] = Math.min(n[k], 120);
 
-  if (G.litter >= 3) addMood(-0.4 * dt);
+  if (G.litter >= 1) addMood(-0.25 * dt);
   if (G.puddle) addMood(-0.8 * dt);
   updateHouseMouse(dt);
 
@@ -1850,6 +2061,7 @@ function update(dt) {
   }
   updateEvil(dt);
   if (G.scene === 'garden') { updateBirds(dt); updateGardenMouse(dt); }
+  updateDream(dt);
 
   // cat
   switch (cat.act) {
@@ -1974,7 +2186,8 @@ function update(dt) {
     case "sleep": {
       cat.timer -= dt; cat.zzzT -= dt;
       addMood(0.5 * dt);
-      if (cat.zzzT <= 0) { cat.zzzT = 1.6; floatText(cat.x + 30, cat.y - 70, "Zzz", "#6b6b9a"); }
+      if (cat.loc === 'in' && cat.dreamIn > 0 && (cat.dreamIn -= dt) <= 0 && cat.timer > 6 && canDream()) enterDream();
+      if (cat.zzzT <= 0 && cat.loc !== 'dream') { cat.zzzT = 1.6; floatText(cat.x + 30, cat.y - 70, "Zzz", "#6b6b9a"); }
       const n2 = cat.need;
       if (cat.timer <= 0 || Math.max(n2.hunger, n2.thirst, n2.pee) > 95) wakeUp(true);
       break;
@@ -2023,15 +2236,22 @@ function render(now) {
   if (cat.warn && a === 'curtainWarn') { sy = 0.85; }
   const pk = cat.loc === 'park' && P;
   if (pk) { const p = parkPose(cat, t); bob = p.bob; rot = p.rot; }
+  const dr = cat.loc === 'dream' && G.dream;
+  if (dr) {
+    const fast = Math.hypot(dr.vx, dr.vy) > 60, f = Math.sin(t * (fast ? 22 : 12)) * (fast ? 28 : 20);
+    bob = Math.sin(t * 3) * 6; rot = clamp(dr.vx / 14, -16, 16); sy = 1;
+    $('wingL').setAttribute('transform', `rotate(${f.toFixed(1)} -24 -70)`); $('wingR').setAttribute('transform', `rotate(${(-f).toFixed(1)} 24 -70)`);
+  }
+  $('catWings').setAttribute('display', dr ? 'inline' : 'none');
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.opacity.toFixed(2));
   catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a) || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)));
   catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : (pk && cat.z != null) ? cat.z : y;
   const shadow = $('catShadow');
-  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || (pk && cat.z != null) ? "none" : "inline");
+  shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || dr || (pk && cat.z != null) ? "none" : "inline");
   shadow.setAttribute("rx", a === "sleep" ? 62 : 40 + bob * 0.4);
   // which drawing: front, back (climbing) or curled up (asleep)
-  const backView = ["climb", "hang", "drop"].includes(a), asleep = a === "sleep";
+  const backView = ["climb", "hang", "drop"].includes(a), asleep = a === "sleep" && !dr;
   $("catBody").setAttribute("display", backView || asleep ? "none" : "inline");
   $("catBack").setAttribute("display", backView ? "inline" : "none");
   $("catSleep").setAttribute("display", asleep ? "inline" : "none");
@@ -2063,13 +2283,14 @@ function render(now) {
   eyeL.setAttribute('transform', `translate(-14 -104) scale(1 ${eyeS})`);
   eyeR.setAttribute('transform', `translate(14 -104) scale(1 ${eyeS})`);
   // pupils: big when hunting/playing, follow birds / evil cat
-  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play' || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st));
+  const big = ['play', 'stalk', 'pounce', 'chase', 'zoomies', 'angry'].includes(a) || cat.req === 'play' || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)) || !!(dr && dr.target);
   let px = 0, py = 0;
   if (cat.loc === 'garden') {
     const b = a === 'stalk' ? cat.target : nearestBird();
     if (b) { px = clamp((b.x - cat.x) / 40, -3.5, 3.5); py = clamp((b.y - (cat.y - 110 * s)) / 60, -3, 3); }
     if (G.gm) { px = clamp((G.gm.x - cat.x) / 40, -3.5, 3.5); py = 2; }
-  } else if (pk && P.omHere) px = clamp((om.x - cat.x) / 30, -3.5, 3.5);
+  } else if (dr && dr.target) { px = clamp((dr.target.x - cat.x) / 30, -3.5, 3.5); py = clamp((dr.target.y - (cat.y - 104 * s)) / 40, -3, 3); }
+  else if (pk && P.omHere) px = clamp((om.x - cat.x) / 30, -3.5, 3.5);
   else if (G.evil && G.scene === 'house') { px = clamp((G.evil.x - cat.x) / 30, -3.5, 3.5); py = -1; }
   for (const p of catEl.querySelectorAll('.pupil')) { p.setAttribute('rx', big ? 4.5 : 2.3); p.setAttribute('cx', px.toFixed(1)); p.setAttribute('cy', py.toFixed(1)); }
   $('brows').setAttribute('display', a === 'angry' ? 'inline' : 'none');
@@ -2117,6 +2338,7 @@ function render(now) {
   }
 
   if (P) renderPark(t);
+  if (G && G.dream) renderDream(t);
   if (G) renderDayNight();
 
   // depth sort the active layer

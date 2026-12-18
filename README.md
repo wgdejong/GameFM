@@ -5,11 +5,11 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.3.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.4.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
-Haal zo snel mogelijk **1000 punten**: je tijd is je score (ongeveer 10 minuten). Bovenin zie je hoeveel punten je nog nodig hebt. Je snelste tijd wordt bewaard.
+Haal zo snel mogelijk **1000 punten**: je tijd is je score (met goed opletten lukt dat binnen 5 minuten). Bovenin zie je hoeveel punten je nog nodig hebt. Je snelste tijd wordt bewaard.
 
 ## Winkel 🛒
 
@@ -19,10 +19,10 @@ Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je
 |---|---|---|
 | 🥫 Zak voer | 25 | Eén keer het etensbakje vullen (je begint met 3) |
 | 🪨 Kattenbakgrit | 25 | Eén keer de kattenbak verschonen (je begint met 2) |
-| 🧶 Bolletje wol | 80 | Milou wil voortaan spelen: +20 per keer |
-| 🐁 Speelmuisje | 160 | +25 per keer |
-| 🪶 Kattenhengel | 240 | +30 per keer |
-| 🧺 Mandje | 180 | Ze slaapt er vaker en beter in: +15 per dutje |
+| 🧶 Bolletje wol | 80 | Milou wil voortaan spelen: +30 per keer |
+| 🐁 Speelmuisje | 160 | +40 per keer |
+| 🪶 Kattenhengel | 240 | +50 per keer |
+| 🧺 Mandje | 180 | Ze slaapt er vaker en beter in: +22 per dutje |
 
 ## Binnen
 
@@ -31,13 +31,14 @@ Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je
 | 🐟 Milou miauwt bij het etensbakje | Tik op het **etensbakje** (kost 1 🥫) |
 | 💧 Milou miauwt bij het waterbakje | Tik op het **waterbakje** |
 | 🧶 Ze wil spelen (alleen als je speeltjes hebt) | Tik op het **speeltje** uit haar ballon |
-| 🧹 De kattenbak is vol | Tik op de **kattenbak** (kost 1 🪨) |
+| 🧹 Milou is op de kattenbak geweest | Tik op de **kattenbak** (kost 1 🪨, +35). Ze gaat alleen op een schone bak |
 | 🚪 Ze miauwt voor de glazen tuindeur | Tik op de **deur**: ze gaat de tuin in |
 | 😈 Er zit een **evil cat** achter het glas en Milou springt boos tegen de deur | Tik op de **deur** om hem weg te jagen |
 | 🌙 's Avonds krijgt ze de **zoomies** en rent ze naar de **gordijnen** (⚠️) | Tik snel op **Milou**, anders klimt ze erin en scheurt ze de gordijnen |
 | 🆘 Ze hangt in het gordijn | Tik op Milou om haar eruit te halen |
 | 🐭 Er loopt een muis door de kamer | Tik op de **muis** om hem te vangen |
 | 💤 Milou slaapt (op de grond of in haar mandje) | Laat haar met rust! Wakker maken kost punten; uitgeslapen geeft punten |
+| 💭 Milou droomt | Ze vliegt op kleine vleugeltjes. Tik op een **vlinder** (+15), **vogel** (+20) of **gouden vlinder** (+40) en ze vangt hem; tik ergens anders en ze vliegt erheen |
 
 ## In de tuin
 
@@ -92,6 +93,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.4.0** — Droomwereld: slaapt Milou, dan vliegt ze in haar droom op kleine vleugeltjes en vang je vlinders en vogels voor punten. Ze gaat minder vaak naar de kattenbak, maar alleen op een schone bak; schoonmaken geeft +35. Meer punten voor goede zorg, zodat je in ongeveer 5 minuten 1000 punten kunt halen.
 - **3.3.0** — Glijbaan in de speeltuin: Milou en O'Malley gaan om de beurt naar beneden.
 - **3.2.1** — Tik in de speeltuin op het gras voor tikkertje, ook als ze op de schommels of de wip zitten.
 - **3.2.0** — Schilderijtje van O'Malley en een klok aan de muur die de tijd in het spel aanwijst. Milou valt niet meer twee keer achter elkaar in slaap. Er komt vaker een muis in de tuin.
