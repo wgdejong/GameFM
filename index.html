@@ -132,7 +132,7 @@
       <stop id="sky0" offset="0" stop-color="#bfe0f5"/><stop id="sky1" offset="1" stop-color="#eaf5fb"/>
     </linearGradient>
     <linearGradient id="skyPark" x1="0" y1=".72" x2="0" y2="1">
-      <stop offset="0" stop-color="#4fb0ee"/><stop offset="1" stop-color="#c9ecff"/>
+      <stop id="pk0" offset="0" stop-color="#4fb0ee"/><stop id="pk1" offset="1" stop-color="#c9ecff"/>
     </linearGradient>
     <radialGradient id="omG" cx="45%" cy="30%" r="80%">
       <stop offset="0" stop-color="#eda04c"/><stop offset=".6" stop-color="#db8431"/><stop offset="1" stop-color="#bd6820"/>
@@ -493,7 +493,7 @@
     <g id="birdsFly"></g>
   </g>
 
-  <!-- ===================== PLAYGROUND (always sunny) ===================== -->
+  <!-- ===================== PLAYGROUND (follows day and night) ===================== -->
   <g id="park" display="none">
     <rect x="-800" y="-1500" width="2000" height="2000" fill="url(#skyPark)"/>
     <g id="parkSun" transform="translate(-20 -14)">
@@ -501,7 +501,12 @@
       <path id="sunRays" d="M326 26 V8 M326 158 V176 M260 92 H242 M392 92 H410 M279 45 L267 33 M373 139 L385 151 M279 139 L267 151 M373 45 L385 33" stroke="#ffd45e" stroke-width="6" stroke-linecap="round"/>
       <circle cx="326" cy="92" r="34" fill="#ffd45e"/>
     </g>
-    <g fill="#fff">
+    <use href="#starSet" class="stars" x="-200" y="-110" fill="#fff"/>
+    <use href="#starSet" class="stars" x="40" y="-70" fill="#fff"/>
+    <use href="#starSet" class="stars" x="260" y="-140" fill="#fff"/>
+    <use href="#starSet" class="stars" x="420" y="-40" fill="#fff"/>
+    <g id="parkMoon" display="none"><circle cx="300" cy="86" r="34" fill="#f3f0d8" opacity=".18"/><circle cx="300" cy="86" r="24" fill="#f3f0d8"/><circle cx="312" cy="77" r="21" fill="#1a2550" class="moonCut"/></g>
+    <g id="parkClouds" fill="#fff">
       <g class="cloud"><ellipse cx="90" cy="96" rx="42" ry="15"/><circle cx="76" cy="84" r="17"/><circle cx="101" cy="80" r="21"/></g>
       <g class="cloud slow" opacity=".85"><ellipse cx="200" cy="176" rx="34" ry="11"/><circle cx="190" cy="168" r="13"/><circle cx="209" cy="165" r="16"/></g>
       <g class="cloud" opacity=".8"><ellipse cx="-130" cy="140" rx="40" ry="13"/><circle cx="-142" cy="130" r="15"/><circle cx="-120" cy="127" r="19"/></g>
@@ -844,7 +849,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.7.0";
+const VERSION = "3.7.1";
 const TEST_SCENE = new URLSearchParams(location.search).get('scene');   // set by the test page (test/)
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
@@ -1099,8 +1104,20 @@ function clockText() {
   const icon = { dag: '☀️', avond: '🌇', nacht: '🌙', ochtend: '🌅' }[phaseOf(f)];
   return icon + ' ' + String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(Math.floor(mins / 15) * 15 % 60).padStart(2, '0');
 }
+// how high the sun and the moon stand (0 = gone behind the house or the hills, 1 = up): they set and rise slowly
+const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+function skyBodies(f) {
+  const sun = f < 0.48 ? 1 : f < 0.64 ? 1 - (f - 0.48) / 0.16 : f > 0.93 ? (f - 0.93) / 0.07 : 0;
+  const moon = f < 0.62 ? 0 : f < 0.72 ? (f - 0.62) / 0.1 : f < 0.88 ? 1 : f < 0.95 ? 1 - (f - 0.88) / 0.07 : 0;
+  return { sun: smooth(sun), moon: smooth(moon) };
+}
+function placeBody(id, up, drop, x) {
+  const el = $(id);
+  el.setAttribute('display', up > 0.002 ? 'inline' : 'none');
+  el.setAttribute('transform', `translate(${x || 0} ${((1 - up) * drop).toFixed(1)})`);
+}
 function renderDayNight() {
-  if (G.scene === 'park' || G.scene === 'dream' || G.scene === 'nightmare') {  // always sunny in the playground, and a dream has its own sky
+  if (G.scene === 'dream' || G.scene === 'nightmare') {  // a dream has its own sky
     for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
     return;
   }
@@ -1112,11 +1129,16 @@ function renderDayNight() {
   if (w > 0.04 && k < 0.8) { top = mixHex('#f08a5d', '#0d1736', k); bot = mixHex('#f9d29d', '#2a3560', k); }
   else { top = mixHex('#bfe0f5', '#0d1736', k); bot = mixHex('#eaf5fb', '#2a3560', k); }
   $('sky0').setAttribute('stop-color', top); $('sky1').setAttribute('stop-color', bot);
-  document.querySelector('.moonCut').setAttribute('fill', top);
+  // the playground has a brighter blue by day, going the same way at dusk and at night
+  const pk = clamp(Math.max(k, w * 4), 0, 1);
+  $('pk0').setAttribute('stop-color', mixHex('#4fb0ee', top, pk)); $('pk1').setAttribute('stop-color', mixHex('#c9ecff', bot, pk));
+  for (const m of document.querySelectorAll('.moonCut')) m.setAttribute('fill', mixHex(top, '#000000', 0.05));
   const starsOn = k > 0.6;
   for (const s of document.querySelectorAll('.stars')) s.setAttribute('display', starsOn ? 'inline' : 'none');
-  $('sun').setAttribute('display', k < 0.5 ? 'inline' : 'none');
-  $('moon').setAttribute('display', k >= 0.5 ? 'inline' : 'none');
+  const b = skyBodies(f);
+  placeBody('sun', b.sun, 160); placeBody('moon', b.moon, 160);              // garden: behind the roof
+  placeBody('parkSun', b.sun, 330, -20); placeBody('parkMoon', b.moon, 330); // playground: behind the hills
+  $('parkClouds').setAttribute('opacity', (1 - k * 0.75).toFixed(2));
   renderClock();
   // lights
   const lampOn = k > 0.35;
@@ -1228,7 +1250,7 @@ function updateHud() {
   $('gritStock').classList.toggle('empty', G.stock.grit === 0);
   const inPark = G.scene === 'park';
   $('timer').textContent = (inPark ? '⏸ ' : '⏱ ') + fmtTime(G.t);
-  $('clock').textContent = inPark ? '☀️ pauze' : clockText();
+  $('clock').textContent = inPark ? clockText().split(' ')[0] + ' pauze' : clockText();
   // nudge towards the shop when you have run out of something you need
   $('shopBtn').classList.toggle('pulse', running && (G.stock.food === 0 || G.stock.grit === 0));
   const f = $('moodFill');

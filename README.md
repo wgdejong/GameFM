@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.7.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.7.1** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -94,6 +94,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.7.1** — De speeltuin gaat mee met dag en nacht (avondlucht, sterren, maan). In de tuin en de speeltuin gaan zon en maan langzaam onder achter het huis of de heuvels en komt de ander op.
 - **3.7.0** — Ranglijst op de server: na het winnen zet je je tijd met een bijnaam op de ranglijst (top 10, beste tijd per naam). Op het startscherm staat een knop 🏆 Ranglijst. Werkt alleen op de eigen hosting (PHP en SQLite), niet op GitHub Pages. De testpagina heeft een eigen lijst.
 - **3.6.2** — Herstel: de evil cat in de nachtmerrie was op de iPhone onzichtbaar (je zag alleen de rode gloed en het uitroepteken).
 - **3.6.1** — Herstel: in 3.6.0 startte het spel niet door een fout in de terugknop van de testpagina. Kleine waarschuwing bij de enge muis opgelost.
