@@ -47,11 +47,21 @@ function dataDir(): array {
   return [null, 'none'];
 }
 
+// The visitor's address for the spam limit. Behind the hosting's proxy REMOTE_ADDR is the proxy, which changes;
+// the proxy adds the real address as the LAST entry of X-Forwarded-For (earlier entries can be made up by the sender).
+function client(): string {
+  $xff = array_values(array_filter(array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')))));
+  $last = $xff ? end($xff) : '';
+  return filter_var($last, FILTER_VALIDATE_IP) ? $last : (string)($_SERVER['REMOTE_ADDR'] ?? '');
+}
+
 $hasSqlite = extension_loaded('pdo_sqlite');
 [$dir, $where] = dataDir();
 
 if (isset($_GET['health'])) {
-  out(200, ['ok' => $hasSqlite && $dir !== null, 'php' => PHP_VERSION, 'sqlite' => $hasSqlite, 'data' => $where, 'env' => $env]);
+  $xff = array_filter(array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))));
+  out(200, ['ok' => $hasSqlite && $dir !== null, 'php' => PHP_VERSION, 'sqlite' => $hasSqlite, 'data' => $where, 'env' => $env,
+            'proxy' => count($xff), 'realip' => isset($_SERVER['HTTP_X_REAL_IP']), 'clientip' => client() !== ($_SERVER['REMOTE_ADDR'] ?? '')]);
 }
 if (!$hasSqlite || $dir === null) out(503, ['ok' => false, 'error' => 'scorelijst niet beschikbaar']);
 
@@ -108,7 +118,7 @@ $version = substr(preg_replace('/[^0-9.]/', '', (string)($in['version'] ?? '')),
 $saltFile = $dir . '/salt.txt';
 if (!file_exists($saltFile)) @file_put_contents($saltFile, bin2hex(random_bytes(16)));
 $salt = (string)@file_get_contents($saltFile);
-$who = hash('sha256', $salt . ($_SERVER['REMOTE_ADDR'] ?? '') . $env);
+$who = hash('sha256', $salt . client() . $env);
 $now = time();
 $db->prepare('DELETE FROM submits WHERE at < ?')->execute([$now - 86400]);
 $q = $db->prepare('SELECT COUNT(*) FROM submits WHERE who = ? AND at > ?');
