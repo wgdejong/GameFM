@@ -1,0 +1,93 @@
+# Zet de testpagina op https://www.miloudekat.nl/test/ bij elke push naar main.
+#
+# In de map www/test komen:
+#   index.html  het overzicht van de scenes (test/index.html, met wachtwoord)
+#   game.html   het spel zoals het nu op main staat (dus de testversie, niet de live versie)
+#
+# Het live spel in www/game verandert hier niet: dat gebeurt alleen bij een release (deploy.yml).
+# Gebruikt dezelfde secrets als deploy.yml: MILOU_SFTP_HOST, MILOU_SFTP_USER, MILOU_SFTP_PASSWORD.
+
+name: Testpagina naar eigen hosting
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - test/**
+      - .github/workflows/deploy-test.yml
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-test
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_DIR: www/test
+      SITE_URL: https://www.miloudekat.nl/test/
+    steps:
+      - name: Controleer instellingen
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$SFTP_PASSWORD" ]; then
+            echo "::error::De secrets MILOU_SFTP_HOST, MILOU_SFTP_USER en MILOU_SFTP_PASSWORD zijn nodig"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Maak het pakket klaar
+        run: |
+          mkdir -p site
+          cp test/index.html site/index.html
+          # het spel, maar niet vindbaar in zoekmachines
+          sed 's|<head>|<head>\n<meta name="robots" content="noindex, nofollow">|' index.html > site/game.html
+          grep -o 'const VERSION = "[0-9.]*"' site/game.html | cut -d'"' -f2 > site/version.txt
+          ls -l site; cat site/version.txt
+
+      - name: Installeer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+        run: |
+          # Alleen in de map test; lukt het openen van die map niet, dan stoppen we.
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 20
+          mkdir -p -f "$SFTP_DIR"
+          cd "$SFTP_DIR" || exit 1
+          put site/game.html -o game.html.uploading
+          rm -f game.html
+          mv game.html.uploading game.html
+          put site/index.html -o index.html
+          put site/version.txt -o version.txt
+          ls
+          bye
+          EOF
+
+      - name: Controleer de testpagina
+        run: |
+          want=$(cat site/version.txt)
+          for i in 1 2 3 4 5; do
+            live=$(curl -fsSL "${SITE_URL}version.txt?nc=$RANDOM" || true)
+            page=nee; curl -fsSL "$SITE_URL?nc=$RANDOM" | grep -q 'Milou testpagina' && page=ja
+            echo "Testpagina: $page, spelversie: '$live' (verwacht '$want')"
+            [ "$page" = ja ] && [ "$live" = "$want" ] && exit 0
+            sleep 5
+          done
+          echo "::error::De testpagina staat niet goed op $SITE_URL"
+          exit 1

@@ -816,7 +816,8 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.5.1";
+const VERSION = "3.6.0";
+const TEST_SCENE = new URLSearchParams(location.search).get('scene');   // set by the test page (test/)
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
 const XMAS = (() => {
@@ -1044,7 +1045,7 @@ function newGame() {
   renderStatic(); renderCurtains();
   renderOwned();
   updateHud();
-  if (location.hash === '#debug') window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, nightTap, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug' || TEST_SCENE) window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, nightTap, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
 const diff = () => 1 + Math.min(G.t, 240) / 240;      // slowly gets harder, max x2 after 4 min
 const grace = () => Math.max(5, 10 - G.t / 45);       // seconds before penalties
@@ -2560,7 +2561,7 @@ function endScreen() {
 function win() {
   if (!running) return;
   const t = G.t, b = bestTime(), record = !b || t < b;
-  if (record) localStorage.setItem('milou-besttime', t.toFixed(1));
+  if (record && !TEST_SCENE) localStorage.setItem('milou-besttime', t.toFixed(1));   // test runs don't count
   $('overTitle').textContent = 'Gewonnen! 🎉';
   $('overText').textContent = 'Milou is helemaal blij met jou. Je haalde 1000 punten in:';
   $('finalScore').textContent = '⏱ ' + fmtTime(t);
@@ -2602,6 +2603,46 @@ fitScene();
 
 newGame(); showBest();
 requestAnimationFrame(frame);
+
+// ---------- test page: jump straight into a scene (index.html?scene=...) ----------
+if (TEST_SCENE) {
+  const badge = document.createElement('a');
+  badge.href = './test/';
+  try {                                            // only back to a page on this same site
+    const b = new URL(new URLSearchParams(location.search).get('back') || '', location.href);
+    if (b.origin === location.origin && /^https?: .test(b.protocol)) badge.href = b.href;
+  } catch (e) {}
+  badge.textContent = '🧪 test: ' + TEST_SCENE + ' · ↩ scenes';
+  badge.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9;background:#2b2530;color:#fff;font:600 13px system-ui;padding:6px 10px;border-radius:10px;opacity:.85;text-decoration:none';
+  document.body.appendChild(badge);
+  start();
+  const A = window.__milou.api, later = (ms, f) => setTimeout(() => running && f(), ms);
+  const garden = then => { cat.act = 'transit'; arriveGarden(); if (then) later(700, then); };
+  const dream = kind => { G.t = Math.max(G.t, 20); G.dreamNext = kind; startSleep(); cat.timer = 30; cat.dreamIn = 0; enterDream(); };
+  const jumps = {
+    'huis-dag': () => {},
+    'huis-avond': () => A.setTime(0.55),
+    'huis-nacht': () => A.setTime(0.75),
+    'winkel': () => { G.coins = 1000; updateHud(); openShop(); },
+    'alles-gekocht': () => { for (const k in G.owned) G.owned[k] = true; G.coins = 500; renderOwned(); updateHud(); },
+    'kattenbak': () => { G.litter = 1; renderStatic(); walkTo(SPOT.litter, () => request('clean')); },
+    'evil-cat': () => { G.t = 20; spawnEvil(); },
+    'zoomies': () => { A.setTime(0.55); later(300, startZoomies); },
+    'gordijn': () => { G.t = 20; goCurtain(); },
+    'muis-in-huis': () => spawnHouseMouse(),
+    'nachtmerrie-na': () => { cat.act = 'shaken'; cat.timer = 5; later(300, () => say('wat een nachtmerrie! 😿')); },
+    'tuin': () => garden(),
+    'tuin-nacht': () => { A.setTime(0.75); garden(); },
+    'tuin-vogel': () => garden(() => { G.birdT = 99; spawnBird(true); }),
+    'tuin-muis': () => garden(() => { G.gmT = 0.5; }),
+    'speeltuin': () => garden(() => { cat.backOutT = 12; cat.act = 'transit'; enterPark(); }),
+    'droom': () => dream('sweet'),
+    'nachtmerrie': () => dream('night'),
+    'gewonnen': () => { G.t = 245; win(); },
+    'game-over': () => { G.mood = 0; },
+  };
+  (jumps[TEST_SCENE] || (() => floatText(200, 400, 'onbekende scene: ' + TEST_SCENE, '#c0392b')))();
+}
 })();
 </script>
 </body>
