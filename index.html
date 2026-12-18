@@ -816,7 +816,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.6.1";
+const VERSION = "3.6.2";
 const TEST_SCENE = new URLSearchParams(location.search).get('scene');   // set by the test page (test/)
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
@@ -1993,10 +1993,24 @@ function makeThreat(kind) {
   mk('ellipse', { cx: 0, cy: kind === 'evil' ? -60 : -50, rx: kind === 'evil' ? 95 : 130, ry: kind === 'evil' ? 110 : 90, fill: 'url(#threatGlow)' }, g);   // so you can see it in the dark
   const inner = mk('g', {}, g);
   if (kind === 'evil') {
-    const e = $('evil').cloneNode(true);
-    for (const n of [e, ...e.querySelectorAll('[id]')]) { if (n.id === 'evilTail') n.setAttribute('class', 'evilTailC'); n.removeAttribute('id'); }
-    e.removeAttribute('display');
-    inner.appendChild(e);
+    // drawn here piece by piece (a copy of the house drawing did not show up on the iPhone)
+    const P = (d, a) => mk('path', Object.assign({ d }, a), inner), E = (cx, cy, rx, ry, a) => mk('ellipse', Object.assign({ cx, cy, rx, ry }, a), inner);
+    E(0, 0, 40, 8, { fill: '#000', opacity: 0.2 });
+    const tail = mk('g', { class: 'evilTailC' }, inner);
+    mk('path', { d: 'M24 -14 C64 -4 80 -50 66 -90', stroke: '#16161b', 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, tail);
+    mk('path', { d: 'M58 -96 L66 -122 L80 -92 Z', fill: '#c0202a' }, tail);
+    E(0, -44, 36, 44, { fill: '#16161b' });
+    E(-14, -4, 11, 6, { fill: '#0e0e12' }); E(14, -4, 11, 6, { fill: '#0e0e12' });
+    P('M-32 -104 L-30 -150 L-6 -124 Z', { fill: '#16161b' }); P('M32 -104 L30 -150 L6 -124 Z', { fill: '#16161b' });
+    E(0, -100, 35, 29, { fill: '#1b1b21' });
+    P('M-18 -126 Q-30 -150 -14 -162 Q-20 -146 -8 -130 Z', { fill: '#d62a35' }); P('M18 -126 Q30 -150 14 -162 Q20 -146 8 -130 Z', { fill: '#d62a35' });
+    P('M-24 -114 L-6 -106 M24 -114 L6 -106', { stroke: '#d62a35', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    for (const x of [-13, 13]) {
+      mk('circle', { cx: x, cy: -100, r: 13, fill: '#ff2a2a', opacity: 0.25 }, inner);
+      E(x, -100, 8, 5, { fill: '#ff2a2a' }); E(x, -100, 2, 4.5, { fill: '#300' });
+    }
+    P('M-14 -84 Q0 -72 14 -84', { stroke: '#eee', 'stroke-width': 2, fill: '#3a0d12' });
+    P('M-9 -82 L-7 -76 L-5 -81 M5 -81 L7 -76 L9 -82', { fill: '#fff' });
   } else {                                                   // a big scary mouse, drawn facing right
     mk('path', { d: 'M-56 -30 C-110 -20 -120 -80 -150 -60', stroke: '#c48a8e', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, inner);
     mk('ellipse', { cx: 0, cy: 0, rx: 46, ry: 8, fill: '#000', opacity: 0.25 }, inner);
