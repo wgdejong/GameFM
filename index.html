@@ -811,7 +811,7 @@
     <div class="overlay" id="overScreen" hidden>
       <div class="card">
         <h2 id="overTitle">Game over</h2>
-        <p id="overText">Milou is niet meer tevreden en gaat mopperend in de hoek liggen. 😾</p>
+        <p id="overText">Milou is niet meer tevreden en loopt boos weg. 😾</p>
         <p class="big" id="finalScore">⭐ 0</p>
         <p id="finalTime"></p>
         <p id="finalBest"></p>
@@ -849,7 +849,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.7.1";
+const VERSION = "3.8.0";
 const TEST_SCENE = new URLSearchParams(location.search).get('scene');   // set by the test page (test/)
 const GOAL = 1000;              // points needed to finish; your time is your score
 // Christmas decorations: automatically from 1 Dec to 6 Jan (override with ?xmas=1 or ?xmas=0)
@@ -1078,7 +1078,7 @@ function newGame() {
   renderStatic(); renderCurtains();
   renderOwned();
   updateHud();
-  if (location.hash === '#debug' || TEST_SCENE) window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, nightTap, setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
+  if (location.hash === '#debug' || TEST_SCENE) window.__milou = { G, cat, api: { spawnEvil, startZoomies, goCurtain, spawnBird, spawnGardenMouse, buy, openShop, closeShop, tap: tapAt, step: update, parkTap, park: () => P, om, dream: () => G.dream, dreamTarget, enterDream, nightTap, end: won => won ? win() : gameOver(), setTime: f => { G.t = (f - 0.04) * DAY_LEN; } } };
 }
 const diff = () => 1 + Math.min(G.t, 240) / 240;      // slowly gets harder, max x2 after 4 min
 const grace = () => Math.max(5, 10 - G.t / 45);       // seconds before penalties
@@ -2478,9 +2478,11 @@ function render(now) {
   }
   $('catWings').setAttribute('display', dr && !nm ? 'inline' : 'none');
   if (a === 'shaken') { rot = Math.sin(t * 38) * 2.2; sx = 1.04; bob = 0; }
+  if (a === 'dance') { bob = -Math.abs(Math.sin(t * 8)) * 24; rot = Math.sin(t * 4) * 14; sy = 1 + Math.sin(t * 16) * 0.05; }
+  if (a === 'sulk') { if (fin.walk) bob = -Math.abs(Math.sin(t * 11)) * 5; else { rot = Math.sin(t * 30) * 2; sy = 0.94; } }
   catEl.setAttribute('transform', `translate(${x.toFixed(1)} ${(y + bob).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(s * sx).toFixed(3)} ${(s * sy).toFixed(3)})`);
   catEl.setAttribute('opacity', cat.opacity.toFixed(2));
-  catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase'].includes(a) || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)));
+  catEl.classList.toggle('wagging', ['play', 'zoomies', 'angry', 'stalk', 'chase', 'dance', 'sulk'].includes(a) || !!(pk && ['run', 'joy', 'on', 'slide'].includes(cat.st)));
   catEl.dataset.y = (a === 'climb' || a === 'hang' || a === 'drop') ? CURTAIN[cat.curtain].base.y : (pk && cat.z != null) ? cat.z : y;
   const shadow = $('catShadow');
   shadow.setAttribute("display", ["climb", "hang", "drop"].includes(a) || (dr && !nm) || (pk && cat.z != null) ? "none" : "inline");
@@ -2507,6 +2509,8 @@ function render(now) {
   else if (a === 'play') headT = `rotate(${Math.sin(t * 7) * 8} 0 -100)`;
   else if (a === 'wait') headT = `rotate(${Math.sin(t * 2) * 4} 0 -100)`;
   else if (a === 'stalk') headT = 'translate(0 10)';
+  else if (a === 'dance') headT = `rotate(${(Math.sin(t * 4 + 1) * 12).toFixed(1)} 0 -100)`;
+  else if (a === 'sulk') headT = `rotate(${fin.walk ? fin.dir * 10 : -8} 0 -100)`;
   head.setAttribute('transform', headT);
 
   // eyes
@@ -2515,6 +2519,8 @@ function render(now) {
   if (cat.blinkT < 0) { eyeS = 0.1; if (cat.blinkT < -0.12) cat.blinkT = rnd(2, 5); }
   if (a === 'eat' || a === 'drink' || a === 'litter') eyeS = 0.12;
   if (a === 'angry' || a === 'stalk' || a === 'chase') eyeS = Math.min(eyeS, 0.75);
+  if (a === 'dance') eyeS = 0.3;          // happy squint
+  if (a === 'sulk') eyeS = Math.min(eyeS, 0.55);
   eyeL.setAttribute('transform', `translate(-14 -104) scale(1 ${eyeS})`);
   eyeR.setAttribute('transform', `translate(14 -104) scale(1 ${eyeS})`);
   // pupils: big when hunting/playing, follow birds / evil cat
@@ -2529,7 +2535,7 @@ function render(now) {
   else if (pk && P.omHere) px = clamp((om.x - cat.x) / 30, -3.5, 3.5);
   else if (G.evil && G.scene === 'house') { px = clamp((G.evil.x - cat.x) / 30, -3.5, 3.5); py = -1; }
   for (const p of catEl.querySelectorAll('.pupil')) { p.setAttribute('rx', big ? 4.5 : 2.3); p.setAttribute('cx', px.toFixed(1)); p.setAttribute('cy', py.toFixed(1)); }
-  $('brows').setAttribute('display', a === 'angry' ? 'inline' : 'none');
+  $('brows').setAttribute('display', a === 'angry' || a === 'sulk' ? 'inline' : 'none');
 
   // mouth / mouse in mouth
   cat.mouthT -= 1 / 60;
@@ -2546,7 +2552,9 @@ function render(now) {
   if (a === 'angry') { icon = '💢'; alarm = true; }
   if (a === 'hang') { icon = '🆘'; alarm = true; }
   if (a === 'shaken') icon = '😨';
-  if (icon && running) {
+  if (a === 'dance') icon = '🎶';
+  if (a === 'sulk') { icon = '😾'; alarm = true; }
+  if (icon && (running || fin)) {
     bub.setAttribute('display', 'inline');
     $('bubbleText').textContent = icon;
     bub.firstElementChild.setAttribute('stroke', alarm ? '#d9534f' : '#2b2530');
@@ -2599,6 +2607,7 @@ function frame(now) {
       update(dt);
       hudT += dt; if (hudT > 0.2) { hudT = 0; updateHud(); }
     }
+    if (fin && !paused) stepFinale(dt);
     render(now);
   } catch (err) { console.error(err); }
 }
@@ -2672,7 +2681,7 @@ function showBest() {
 }
 showBest();
 function start() {
-  audio(); newGame();
+  audio(); newGame(); fin = null;
   $('startScreen').hidden = true; $('overScreen').hidden = true; $('pauseScreen').hidden = true; $('shopScreen').hidden = true;
   running = true; paused = false; shopOpen = false; lastT = performance.now();
   meowSound(1.05);
@@ -2683,6 +2692,48 @@ function endScreen() {
   updateHud();
   $('overScreen').hidden = false;
 }
+// ---------- the ending: Milou dances when you win, and walks off in a huff when you lose ----------
+let fin = null;
+function finale(kind, done) {
+  running = false; shopOpen = false; $('shopScreen').hidden = true;
+  cat.req = null; cat.warn = false; cat.hasMouse = false; cat.path = null;
+  if (G.evil) { G.evil = null; $('evil').setAttribute('display', 'none'); }
+  fin = { kind, t: 0, done, walk: false, dir: 1, beat: 0 };
+  const act = kind === 'win' ? 'dance' : 'sulk';
+  const place = () => {
+    (G.scene === 'garden' ? gardenLayer : room).appendChild(catEl);
+    if (G.scene === 'garden') Object.assign(cat, { loc: 'garden', x: clamp(cat.x, 90, 310), y: clamp(cat.y, 600, 660) });
+    else Object.assign(cat, { loc: 'in', x: clamp(cat.loc === 'in' ? cat.x : 200, 90, 310), y: 620 });
+    cat.opacity = 1; cat.act = act; fin.x0 = cat.x;
+    fin.dir = cat.x < 200 ? -1 : 1;
+  };
+  if (G.scene === 'house' || G.scene === 'garden') place();
+  else {                                  // from a dream or the playground: back home first
+    if (G.dream) { for (const it of G.dream.items) it.g.remove(); if (G.dream.threat) G.dream.threat.el.g.remove(); G.dream = null; }
+    switchScene('house', () => { room.appendChild(catEl); resetPark(); place(); });
+    fin.t = -0.35;
+  }
+  if (kind === 'win') { setTimeout(() => meowSound(1.25), 150); blip([523, 659, 784, 1047, 784, 1047], 'triangle', 0.12, 0.12); }
+  else { setTimeout(() => { hiss(); cat.mouthT = 0.7; }, 200); }
+  updateHud();
+}
+function stepFinale(dt) {
+  const f = fin; f.t += dt;
+  if (f.t < 0) return;
+  if (f.kind === 'win') {
+    cat.x = f.x0 + Math.sin(f.t * 2.2) * 26;
+    f.beat -= dt;
+    if (f.beat <= 0) { f.beat = 0.55; say(['💖', '🎵', '✨', '🎶'][Math.floor(f.t / 0.55) % 4], '#d14d84'); }
+    if (f.done && f.t > 3) { const d = f.done; f.done = null; d(); }
+  } else {
+    if (!f.walk && f.t > 1.5) { f.walk = true; meowSound(0.75); }
+    if (f.walk) {
+      cat.x += f.dir * 150 * dt;
+      if (cat.x < -40 || cat.x > 440) cat.opacity = Math.max(0, cat.opacity - dt * 3);
+    }
+    if (f.done && f.t > 3.8) { const d = f.done; f.done = null; d(); }
+  }
+}
 function win() {
   if (!running) return;
   const t = G.t, b = bestTime(), record = !b || t < b;
@@ -2692,17 +2743,17 @@ function win() {
   $('finalScore').textContent = '⏱ ' + fmtTime(t);
   $('finalTime').textContent = '';
   $('finalBest').textContent = record ? '🏆 Nieuwe snelste tijd!' : 'Snelste tijd: ' + fmtTime(b);
-  endScreen(); showBest(); sGood(); setTimeout(() => meowSound(1.2), 300);
-  offerRank(t);
+  showBest();
+  finale('win', () => { endScreen(); sGood(); offerRank(t); });
 }
 function gameOver() {
   $('overTitle').textContent = 'Game over';
-  $('overText').textContent = 'Milou is niet meer tevreden en gaat mopperend in de hoek liggen. 😾';
+  $('overText').textContent = 'Milou is niet meer tevreden en loopt boos weg. 😾';
   $('finalScore').textContent = '⭐ ' + G.score;
   $('finalTime').textContent = 'Nog ' + Math.max(0, GOAL - G.score) + ' punten te gaan, na ' + fmtTime(G.t);
   $('finalBest').textContent = bestTime() ? 'Snelste tijd: ' + fmtTime(bestTime()) : '';
   $('rankBox').hidden = true;
-  endScreen(); sBad();
+  finale('lose', () => { endScreen(); sBad(); });
 }
 $('startBtn').addEventListener('click', start);
 $('againBtn').addEventListener('click', start);
