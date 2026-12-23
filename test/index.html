@@ -25,6 +25,9 @@
   #lock input { font:inherit; font-size:18px; width:100%; padding:10px 12px; border-radius:10px; border:1px solid #cfc6bd; margin:12px 0 4px; }
   #lock button { font:inherit; font-size:18px; font-weight:700; border:0; border-radius:12px; padding:10px 26px; background:var(--accent); color:#fff; margin-top:8px; }
   #err { color:#c0392b; min-height:1.3em; font-size:14px; margin:4px 0 0; }
+  #lang { margin-left:auto; font-size:14px; }
+  #lang button { font:inherit; border:1px solid #5a5060; background:none; color:var(--cream); border-radius:8px; padding:3px 8px; margin-left:6px; cursor:pointer; }
+  #lang button.on { background:var(--cream); color:var(--ink); font-weight:700; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -39,7 +42,7 @@
 </div>
 
 <div id="page" hidden>
-  <header><h1>🧪 Milou: scenes testen</h1><small id="ver"></small></header>
+  <header><h1>🧪 Milou: scenes testen</h1><small id="ver"></small><span id="lang">Taal: <button data-l="nl">🇳🇱 NL</button><button data-l="en">🇬🇧 EN</button></span></header>
   <main id="list"></main>
 </div>
 
@@ -95,17 +98,28 @@
       for (const [id, ico, name, desc] of items) {
         const a = document.createElement('a');
         a.className = 'scene';
-        a.href = GAME + '?scene=' + id + '&back=' + encodeURIComponent(back);
+        a.dataset.base = GAME + '?scene=' + id + '&back=' + encodeURIComponent(back);
         a.innerHTML = '<div class="ico"></div><b></b><span></span>';
         a.children[0].textContent = ico; a.children[1].textContent = name; a.children[2].textContent = desc;
         grid.appendChild(a);
       }
     }
+    setLang(lang);
     fetch(GAME + '?nc=' + Date.now()).then(r => r.text()).then(t => {
       const m = t.match(/const VERSION = "([\d.]+)"/);
       if (m) document.getElementById('ver').textContent = 'spelversie ' + m[1];
     }).catch(() => {});
   }
+  // language of the game to test (only for these links; it doesn't change the language of the live game)
+  let lang = 'nl';
+  try { if (localStorage.getItem('milou-test-taal') === 'en') lang = 'en'; } catch (e) {}
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('milou-test-taal', l); } catch (e) {}
+    for (const b of document.querySelectorAll('#lang button')) b.classList.toggle('on', b.dataset.l === l);
+    for (const a of document.querySelectorAll('a.scene')) a.href = a.dataset.base + '&taal=' + l;
+  }
+  for (const b of document.querySelectorAll('#lang button')) b.addEventListener('click', () => setLang(b.dataset.l));
   async function sha(s) {
     const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
     return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
