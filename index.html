@@ -183,6 +183,7 @@
       <path d="M0 4H24M4 0V24" stroke="#fff3d6" stroke-width="1" opacity=".6"/>
     </pattern>
     <clipPath id="portraitClip"><rect x="-29" y="-30" width="58" height="60"/></clipPath>
+    <clipPath id="glassClip"><path d="M153 194 H180 V476 H153 Z M201 194 H264 V468 H201 Z M288 194 H351 V468 H288 Z M372 194 H399 V476 H372 Z M-154 261 H-80 V366 H-154 Z M-71 261 H1 V366 H-71 Z M11 261 H92 V366 H11 Z"/></clipPath>
     <clipPath id="doorClip"><rect x="153" y="180" width="246" height="321"/></clipPath>
 
     <linearGradient id="dreamG" x1="0" y1="0" x2="0" y2="1">
@@ -223,7 +224,7 @@
       <rect x="-162" y="186" width="262" height="188" fill="#f7f5f0"/>
       <rect x="-154" y="194" width="246" height="172" fill="url(#sky)"/>
       <rect x="-154" y="288" width="246" height="78" fill="url(#wallB)"/>
-      <rect x="-154" y="283" width="246" height="7" fill="#8b7f63"/>
+      <rect x="-154" y="283" width="246" height="7" fill="#8b7f63"/><rect class="snowCover" x="-154" y="279" width="246" height="6" fill="#fff"/>
       <circle cx="24" cy="286" r="11" fill="#6f9a57"/><circle cx="-40" cy="284" r="13" fill="#6f9a57"/><circle cx="-112" cy="286" r="12" fill="#5f8b4c"/>
       <path d="M74 366 C66 330 82 316 70 286 M70 330 C54 320 56 304 40 300 M72 312 C84 304 82 292 90 288" stroke="#8a5a44" stroke-width="2.4" fill="none"/>
       <g fill="#d9503f"><circle cx="42" cy="299" r="2.6"/><circle cx="50" cy="306" r="2.4"/><circle cx="64" cy="290" r="2.6"/><circle cx="82" cy="296" r="2.6"/><circle cx="60" cy="320" r="2.4"/><circle cx="78" cy="318" r="2.4"/></g>
@@ -302,14 +303,14 @@
         <rect x="150" y="230" width="154" height="110" fill="url(#facadeB)"/>
         <rect x="222" y="238" width="32" height="42" fill="#f7f5f0"/><rect x="226" y="242" width="24" height="34" class="nbWin" fill="#e6eef0"/>
         <path d="M238 242 V276 M226 253 H250 M226 264 H250" stroke="#f7f5f0" stroke-width="2"/>
-        <path d="M292 300 V262 L330 226 H402 V306 Z" fill="url(#tiles)"/><path d="M290 264 L330 226" stroke="#f4f1ea" stroke-width="4"/>
+        <path d="M292 300 V262 L330 226 H402 V306 Z" fill="url(#tiles)"/><path class="snowCover" d="M150 212 L164 199 H306 V214 Q230 220 150 214 Z M294 262 L330 225 H402 V262 Q350 272 294 266 Z" fill="#fff"/><path d="M290 264 L330 226" stroke="#f4f1ea" stroke-width="4"/>
         <g fill="#5d8a4c"><ellipse cx="190" cy="318" rx="44" ry="20"/><ellipse cx="262" cy="312" rx="44" ry="17"/></g>
         <path d="M312 318 L402 288 V470 L312 432 Z" fill="url(#wallB)"/>
         <g fill="#4f7d43"><ellipse cx="346" cy="300" rx="26" ry="17"/><ellipse cx="380" cy="288" rx="28" ry="24"/></g><g fill="#6b9a58"><circle cx="336" cy="296" r="9"/><circle cx="366" cy="284" r="11"/><circle cx="390" cy="300" r="10"/></g>
         <rect x="238" y="326" width="34" height="98" fill="#8f8577"/><path d="M245 326 V424 M252 326 V424 M259 326 V424 M266 326 V424" stroke="#6d6458" stroke-width="1.4"/>
         <rect x="150" y="326" width="88" height="104" rx="8" fill="#4f7d43"/><rect x="272" y="322" width="42" height="106" rx="8" fill="#56864a"/>
         <g fill="#6b9a58"><circle cx="172" cy="350" r="9"/><circle cx="208" cy="342" r="10"/><circle cx="222" cy="384" r="9"/><circle cx="186" cy="400" r="10"/><circle cx="290" cy="350" r="9"/><circle cx="300" cy="392" r="9"/></g>
-        <rect x="150" y="420" width="252" height="84" fill="url(#paveB)"/>
+        <rect x="150" y="420" width="252" height="84" fill="url(#paveB)"/><rect class="wetCover" x="150" y="420" width="252" height="84" fill="#1d2733"/><rect class="snowCover" x="150" y="420" width="252" height="84" fill="#f4f8fd"/>
         <path d="M212 430 C206 390 216 350 210 300" stroke="#a58a68" stroke-width="5" fill="none"/>
         <path d="M200 300 Q250 292 320 296" stroke="#8d7454" stroke-width="7" fill="none" stroke-linecap="round"/>
         <path d="M318 430 C322 380 314 330 322 246 M320 300 L296 270 M320 288 L346 256 M320 330 L300 312" stroke="#7a6048" stroke-width="3" fill="none"/>
@@ -367,6 +368,8 @@
         <rect x="279.5" y="336" width="5.5" height="30" rx="2.7" fill="#a9adb1"/><path d="M282 345 H296" stroke="#8b9094" stroke-width="3" stroke-linecap="round"/><circle cx="282.2" cy="359" r="1.5" fill="#5f6468"/>
       </g>
     </g>
+
+    <g id="wxIn" class="nopt" clip-path="url(#glassClip)" display="none"><path fill="none" stroke-linecap="round"/></g>
 
     <!-- CURTAINS: sheer linen, from a dark rail along the ceiling down to the floor -->
     <rect x="118" y="46" width="306" height="5" fill="#3d302a"/>
@@ -475,30 +478,38 @@
     <g id="moon" display="none"><circle cx="58" cy="70" r="20" fill="#f3f0d8"/><circle cx="68" cy="62" r="18" fill="#1a2550" class="moonCut"/></g>
 
     <!-- the back of the house: chimney, tiled roof with dormers and solar panels -->
-    <rect x="344" y="44" width="28" height="80" fill="url(#facadeB)"/><rect x="341" y="40" width="34" height="7" fill="#6b5a4b"/>
     <rect x="-800" y="108" width="2000" height="62" fill="url(#tiles)"/><rect x="-800" y="105" width="2000" height="5" fill="#4b4146"/>
+    <rect x="-800" y="160" width="2000" height="10" fill="#fbfaf6"/><rect x="-800" y="169" width="2000" height="3" fill="#c9c3b8"/>
+    <rect x="-800" y="172" width="2000" height="54" fill="url(#facadeB)"/><rect x="-800" y="172" width="2000" height="9" fill="#000" opacity=".22"/>
+    <path class="snowCover" d="M-800 104 H1200 V150 Q1100 160 1000 152 T800 154 T600 152 T400 155 T200 152 T0 155 T-200 152 T-400 155 T-600 152 T-800 154 Z" fill="#fff"/>
+    <g id="houseUp">
+    <rect x="344" y="44" width="28" height="70" fill="url(#facadeB)"/><rect x="341" y="40" width="34" height="7" fill="#6b5a4b"/>
+
+    <path class="snowCover" d="M340 41 Q358 32 376 41 Z" fill="#fff"/>
     <g id="dormerG">
-      <rect x="104" y="82" width="118" height="54" fill="#f4f1ea"/><rect x="96" y="76" width="134" height="9" fill="#fbfaf6"/><rect x="96" y="74" width="134" height="3" fill="#4a4a50"/>
+      <rect x="104" y="82" width="118" height="54" fill="#f4f1ea"/><rect x="96" y="76" width="134" height="9" fill="#fbfaf6"/><rect x="96" y="74" width="134" height="3" fill="#4a4a50"/><path class="snowCover" d="M95 75 Q98 67 112 68 H214 Q228 67 231 75 Z" fill="#fff"/>
       <rect x="110" y="92" width="24" height="32" class="hWin"/><rect x="137" y="92" width="24" height="32" class="hWin"/><rect x="166" y="92" width="24" height="32" class="hWin"/><rect x="193" y="92" width="24" height="32" class="hWin"/>
       <path d="M118 92 V124 M126 92 V124 M145 92 V124 M153 92 V124 M174 92 V124 M182 92 V124 M201 92 V124 M209 92 V124" stroke="#fbfaf6" stroke-width="1.8"/>
     </g>
-    <use href="#dormerG" x="296"/><use href="#dormerG" x="-296"/>
     <g fill="url(#panelG)" stroke="#2e323b" stroke-width="1.6"><path d="M62 160 L78 134 H124 L112 160 Z"/><path d="M114 160 L126 134 H172 L164 160 Z"/><path d="M166 160 L174 134 H220 L216 160 Z"/><path d="M218 160 L222 134 H268 V160 Z"/><path d="M270 160 V134 H316 L320 160 Z"/></g>
-    <rect x="-800" y="160" width="2000" height="10" fill="#fbfaf6"/><rect x="-800" y="169" width="2000" height="3" fill="#c9c3b8"/>
     <!-- first floor, set back behind the balcony wall -->
-    <rect x="-800" y="172" width="2000" height="54" fill="url(#facadeB)"/><rect x="-800" y="172" width="2000" height="9" fill="#000" opacity=".22"/>
     <rect x="100" y="178" width="142" height="48" fill="#f4f1ea"/><rect x="104" y="182" width="134" height="44" fill="#24423e"/>
     <g><rect x="109" y="187" width="21" height="39" class="hWin"/><rect x="138" y="187" width="29" height="39" class="hWin"/><rect x="175" y="187" width="29" height="39" class="hWin"/><rect x="212" y="187" width="21" height="39" class="hWin"/></g>
     <rect x="268" y="186" width="46" height="26" fill="#f4f1ea"/><rect x="272" y="190" width="38" height="18" class="hWin"/>
     <path d="M334 172 V182 Q334 188 330 190 V226" stroke="#a4abae" stroke-width="5" fill="none"/>
     <path d="M346 226 V192 Q350 178 372 178 V226 Z" fill="url(#facadeB)"/><path d="M345 226 V192 Q350 177 373 177" stroke="#6b5a4b" stroke-width="4" fill="none"/>
     <path d="M48 226 V192 Q44 178 24 178 V226 Z" fill="url(#facadeB)"/><path d="M49 226 V192 Q44 177 23 177" stroke="#6b5a4b" stroke-width="4" fill="none"/>
+    </g>
+    <g id="nbUp"><use href="#houseUp" transform="translate(800 0) scale(-1 1)"/><use href="#houseUp" transform="scale(-1 1)"/><use href="#houseUp" x="800"/><use href="#houseUp" x="-800"/></g>
     <!-- balcony wall and ground floor -->
     <rect x="-800" y="224" width="2000" height="262" fill="url(#facadeB)"/>
     <rect x="-800" y="220" width="2000" height="8" fill="#76634f"/><path d="M-800 224 H1200" stroke="#4d4035" stroke-width="8" stroke-dasharray="1 6"/>
     <rect x="-800" y="446" width="2000" height="40" fill="#5a2f35" opacity=".28"/>
+    <path class="snowCover" d="M-800 221 V216 Q-700 213 -600 216 T-400 216 T-200 216 T0 216 T200 216 T400 216 T600 216 T800 216 T1000 216 T1200 216 V221 Z" fill="#fff"/>
+    <g id="houseLow">
     <!-- rolled-up awning -->
     <rect x="26" y="296" width="348" height="16" rx="3" fill="#555d68"/><path d="M26 301 H374 M26 306 H374" stroke="#3b424c" stroke-width="1.5"/><path d="M28 298 H372" stroke="#7b8490" stroke-width="1.5"/>
+    <path class="snowCover" d="M26 298 Q28 289 44 291 H356 Q372 289 374 298 Z" fill="#fff"/>
     <rect x="30" y="312" width="340" height="5" fill="#000" opacity=".25"/>
     <!-- drain pipes -->
     <path d="M20 284 V484 M380 272 V484" stroke="#a4abae" stroke-width="6"/><rect x="13" y="280" width="14" height="11" fill="#8f979b"/><rect x="373" y="268" width="14" height="12" fill="#8f979b"/>
@@ -513,6 +524,19 @@
     </g>
     <!-- lantern -->
     <rect x="210" y="350" width="11" height="17" rx="1.5" fill="#24262a"/><rect x="207" y="347" width="17" height="4" rx="1" fill="#24262a"/><rect x="212.5" y="353" width="6" height="11" class="hWin"/>
+    </g>
+    <!-- the neighbours: the same house, mirrored (only drawn on a wide screen, see fitScene) -->
+    <g id="nbLow">
+      <g id="nbHouse" transform="translate(800 0) scale(-1 1)">
+        <use href="#houseLow"/>
+        <rect x="42" y="324" width="158" height="5" fill="#b9ab95"/><rect x="44" y="329" width="154" height="157" fill="#fbfaf6"/>
+        <g><rect x="49" y="334" width="19" height="134" class="hWin"/><rect x="80" y="341" width="34" height="125" class="hWin"/><rect x="128" y="341" width="34" height="125" class="hWin"/><rect x="174" y="334" width="19" height="134" class="hWin"/></g>
+        <path d="M73 333 V485 M121 333 V485 M169 333 V485" stroke="#d3cec4" stroke-width="1.2"/>
+        <path d="M49 336 H68 M174 336 H193" stroke="#fff" stroke-width="4"/><path d="M85 362 L104 350 M134 370 L156 356" stroke="#fff" stroke-width="2" opacity=".4"/>
+        <rect x="115.5" y="402" width="4" height="17" rx="2" fill="#a9adb1"/>
+      </g>
+      <use href="#nbHouse" x="-800"/><use href="#nbHouse" transform="translate(1600 0) scale(-1 1)"/><use href="#nbHouse" transform="scale(-1 1)"/><use href="#xmasHouse" x="400"/><use href="#xmasHouse" x="-400"/>
+    </g>
     <!-- garden doors (tap to let Milou in) -->
     <g id="gardenDoor" class="tap">
       <rect x="42" y="324" width="158" height="5" fill="#b9ab95"/>
@@ -529,23 +553,30 @@
       <path d="M26 312 Q69 330 113 312 Q156 330 200 312 Q244 330 287 312 Q331 330 374 312" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
       <g id="houseLights"></g>
     </g>
-    <!-- garden walls: ivy on the left, brick on the right -->
-    <rect x="-800" y="400" width="814" height="86" fill="url(#wallB)"/><rect x="386" y="400" width="814" height="86" fill="url(#wallB)"/>
-    <rect x="-800" y="394" width="814" height="7" fill="#8b7f63"/><rect x="386" y="394" width="814" height="7" fill="#8b7f63"/>
-
     <!-- paving: red-brown bricks, mossy slabs on the right -->
     <rect x="-800" y="484" width="2000" height="1100" fill="url(#paveB)"/>
     <path d="M222 484 H1200 V1584 H420 Z" fill="url(#slabs)"/>
+    <g fill="#7f9a5c" opacity=".45"><ellipse cx="60" cy="560" rx="20" ry="3"/><ellipse cx="180" cy="640" rx="26" ry="3.5"/><ellipse cx="300" cy="600" rx="28" ry="4"/><ellipse cx="110" cy="712" rx="24" ry="3.5"/><ellipse cx="330" cy="742" rx="30" ry="4"/></g>
+    <!-- the gardens of the neighbours, behind the walls -->
+    <path d="M-800 484 H-160 L-800 807 Z M1200 484 H560 L1200 807 Z" fill="url(#lawn)"/>
+    <path class="wetCover" d="M-800 484 H1200 V1584 H-800 Z" fill="#1d2733"/>
+    <path class="snowCover" d="M-800 485 H1200 V1584 H-800 Z" fill="#f4f8fd"/>
+    <g fill="#4f7d43"><ellipse cx="-190" cy="488" rx="34" ry="24"/><ellipse cx="-330" cy="492" rx="46" ry="30"/><ellipse cx="610" cy="488" rx="36" ry="24"/><ellipse cx="740" cy="492" rx="44" ry="30"/></g>
+    <g fill="#6b9a58"><circle cx="-200" cy="478" r="11"/><circle cx="-316" cy="478" r="14"/><circle cx="600" cy="478" r="11"/><circle cx="752" cy="478" r="14"/></g>
+    <!-- garden walls between the houses, running towards you -->
+    <path d="M14 394 V486 L-800 1300 V805 Z M386 394 V486 L1200 1300 V805 Z" fill="url(#wallB)"/>
+    <path d="M14 394 V486 L-800 1300 V805 Z" fill="#000" opacity=".1"/>
+    <path d="M14 394 L-800 805 M386 394 L1200 805" stroke="#8b7f63" stroke-width="9"/>
+    <path class="snowCover" d="M14 389 L-800 800 M386 389 L1200 800" stroke="#fff" stroke-width="7" fill="none"/>
     <rect x="-800" y="484" width="2000" height="5" fill="#000" opacity=".2"/>
     <rect x="72" y="488" width="64" height="11" rx="1" fill="#3a3532"/><path d="M76 491 H132 M76 495 H132" stroke="#6a5a4c" stroke-width="1.5"/>
-    <g fill="#7f9a5c" opacity=".45"><ellipse cx="60" cy="560" rx="20" ry="3"/><ellipse cx="180" cy="640" rx="26" ry="3.5"/><ellipse cx="300" cy="600" rx="28" ry="4"/><ellipse cx="110" cy="712" rx="24" ry="3.5"/><ellipse cx="330" cy="742" rx="30" ry="4"/></g>
     <!-- crab apple tree in front of the ivy wall -->
     <g fill="#4f7d43"><ellipse cx="-6" cy="410" rx="24" ry="28"/><ellipse cx="0" cy="452" rx="17" ry="26"/></g><g fill="#6b9a58"><circle cx="2" cy="398" r="9"/><circle cx="8" cy="426" r="8"/><circle cx="-2" cy="450" r="9"/></g>
     <path d="M2 496 C8 440 0 380 8 300 M7 330 C24 296 30 270 62 250 M8 310 C6 270 20 236 16 204 M34 284 C48 284 58 280 74 284 M14 250 C28 236 32 226 48 216" stroke="#7a6654" stroke-width="5" fill="none" stroke-linecap="round"/>
     <g id="berries" fill="#df4a3c"><circle cx="62" cy="250" r="4.5"/><circle cx="70" cy="258" r="4"/><circle cx="54" cy="262" r="4"/><circle cx="74" cy="284" r="4.5"/><circle cx="66" cy="292" r="4"/><circle cx="48" cy="216" r="4.5"/><circle cx="56" cy="224" r="4"/><circle cx="40" cy="228" r="4"/><circle cx="16" cy="204" r="4.5"/><circle cx="8" cy="214" r="4"/><circle cx="24" cy="216" r="4"/><circle cx="32" cy="272" r="4"/><circle cx="24" cy="284" r="4"/><circle cx="6" cy="266" r="4"/><circle cx="46" cy="294" r="4"/></g>
     <!-- bushes (mouse holes) -->
-    <g transform="translate(14 700)"><ellipse cx="18" cy="6" rx="10" ry="6" fill="#2a3a22"/><circle cx="-6" cy="-20" r="34" fill="#4f7d43"/><circle cx="20" cy="-8" r="24" fill="#5f9150"/></g>
-    <g transform="translate(392 660)"><ellipse cx="-20" cy="4" rx="10" ry="6" fill="#2a3a22"/><circle cx="6" cy="-22" r="34" fill="#4f7d43"/><circle cx="-20" cy="-8" r="22" fill="#5f9150"/></g>
+    <g transform="translate(14 700)"><ellipse cx="18" cy="6" rx="10" ry="6" fill="#2a3a22"/><circle cx="-6" cy="-20" r="34" fill="#4f7d43"/><circle cx="20" cy="-8" r="24" fill="#5f9150"/><path class="snowCover" d="M-39 -28 Q-34 -56 -6 -55 Q20 -56 28 -29 Q42 -26 43 -14 Q30 -22 18 -16 Q4 -34 -12 -28 Q-26 -36 -39 -28 Z" fill="#fff"/></g>
+    <g transform="translate(392 660)"><ellipse cx="-20" cy="4" rx="10" ry="6" fill="#2a3a22"/><circle cx="6" cy="-22" r="34" fill="#4f7d43"/><circle cx="-20" cy="-8" r="22" fill="#5f9150"/><path class="snowCover" d="M39 -30 Q34 -58 6 -57 Q-20 -58 -28 -29 Q-41 -24 -41 -14 Q-30 -20 -18 -16 Q-4 -34 12 -30 Q26 -38 39 -30 Z" fill="#fff"/></g>
 
     <g id="gardenLayer">
       <!-- sign to the playground -->
@@ -553,7 +584,7 @@
         <rect x="280" y="488" width="104" height="86" fill="#000" opacity="0"/>
         <ellipse cx="332" cy="566" rx="16" ry="4" fill="#000" opacity=".15"/>
         <rect x="328" y="508" width="8" height="58" rx="2" fill="#8a5a2a"/>
-        <path d="M288 498 H364 L380 513 L364 528 H288 Z" fill="#f2c94c" stroke="#8a5a2a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M288 498 H364 L380 513 L364 528 H288 Z" fill="#f2c94c" stroke="#8a5a2a" stroke-width="3" stroke-linejoin="round"/><path class="snowCover" d="M286 499 Q288 491 300 493 H356 Q366 491 367 500 Z" fill="#fff"/>
         <text x="328" y="518.5" text-anchor="middle" class="signTxt" data-en="Playground">Speeltuin</text>
       </g>
     </g>
@@ -593,7 +624,7 @@
     </g>
     <!-- grass, with soft sand under the swings -->
     <g id="parkGrass" class="tap">
-    <rect x="-800" y="400" width="2000" height="1170" fill="url(#lawn)"/>
+    <rect x="-800" y="400" width="2000" height="1170" fill="url(#lawn)"/><rect class="wetCover" x="-800" y="400" width="2000" height="1170" fill="#1d2733"/><rect class="snowCover" x="-800" y="400" width="2000" height="1170" fill="#f4f8fd"/>
     <ellipse cx="200" cy="442" rx="164" ry="24" fill="#ecd9a4"/>
     <ellipse cx="138" cy="628" rx="126" ry="20" fill="#ecd9a4"/>
     <ellipse cx="250" cy="726" rx="140" ry="20" fill="#ecd9a4"/>
@@ -832,6 +863,9 @@
     </g>
   </g>
 
+  <!-- rain or snow over the garden and the playground -->
+  <g id="wxOut" class="nopt" display="none" fill="none" stroke-linecap="round"><path/><path/></g>
+
   <!-- day / night -->
   <rect id="dusk" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#ff7a3c" opacity="0"/>
   <rect id="night" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#0b1238" opacity="0"/>
@@ -947,7 +981,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.10.0";
+const VERSION = "3.11.0";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -1161,6 +1195,59 @@ function buildPatterns() {
 }
 buildPatterns();
 
+// ---------- weather: now and then rain, or snow around Christmas (decoration only) ----------
+const WX_TILE = 400;             // the drops repeat every 400 units, so moving one path is enough
+const wxPaths = [...$('wxOut').children, $('wxIn').firstElementChild];
+let wxKey = '', wxView = [0, 400];
+function buildWeather(kind) {
+  const key = kind + wxView; if (key === wxKey) return; wxKey = key;
+  const snow = kind === 'snow';
+  wxPaths.forEach((p, layer) => {
+    const inside = layer === 2, n = inside ? 60 : snow ? [34, 46][layer] : [26, 40][layer];
+    const x0 = inside ? -200 : wxView[0] - 40, x1 = inside ? 420 : wxView[1] + 40, len = [26, 16, 11][layer];
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const dx = (i * 157 + layer * 61) % WX_TILE, dy = (i * 263 + (i % 7) * 31 + layer * 97) % WX_TILE;
+      for (let x = Math.floor(x0 / WX_TILE) * WX_TILE + dx; x < x1; x += WX_TILE) {
+        if (x < x0) continue;
+        for (let y = (inside ? -400 : -800) + dy; y < (inside ? 480 : 800); y += WX_TILE) d += `M${x} ${y}` + (snow ? 'h.1' : `l${(-len * 0.16).toFixed(1)} ${len}`);
+      }
+    }
+    p.setAttribute('d', d);
+    p.setAttribute('stroke', snow ? '#fff' : '#dbe9f6');
+    p.setAttribute('stroke-width', snow ? [6.5, 4, 3.2][layer] : [2, 1.4, 1.2][layer]);
+  });
+}
+function updateWeather(dt) {
+  const w = G.wx;
+  w.t -= dt;
+  if (w.t <= 0) {
+    w.on = !w.on; w.t = w.on ? rnd(22, 38) : rnd(30, 60);
+    if (w.on && G.scene === 'garden') floatText(200, 400, w.kind === 'snow' ? L('Het sneeuwt! ❄️', "It's snowing! ❄️") : L('Het regent! 🌧️', "It's raining! 🌧️"), '#4a6a8a');
+  }
+  w.amt = clamp(w.amt + (w.on ? dt : -dt) / 4, 0, 1);
+  if (w.kind === 'snow') w.cover = clamp(w.cover + (w.on ? dt / 14 : -dt / 70), 0, 1);     // snow stays on the ground for a while
+  else w.wet = clamp(w.wet + (w.on ? dt / 6 : -dt / 25), 0, 1);
+}
+let wxShown = '';
+function renderWeather(t) {
+  const w = G.wx, snow = w.kind === 'snow', out = G.scene === 'garden' || G.scene === 'park', on = w.amt > 0.01;
+  $('wxOut').setAttribute('display', on && out ? 'inline' : 'none');
+  $('wxIn').setAttribute('display', on && G.scene === 'house' ? 'inline' : 'none');
+  if (on) {
+    buildWeather(w.kind);
+    wxPaths.forEach((p, i) => {
+      const y = (t * (snow ? [62, 42, 34] : [760, 600, 460])[i]) % WX_TILE, x = snow ? Math.sin(t * 0.8 + i * 2) * 14 : -y * 0.16;
+      p.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      p.setAttribute('opacity', (w.amt * (snow ? 0.92 : [0.6, 0.45, 0.6][i])).toFixed(2));
+    });
+  }
+  const key = w.cover.toFixed(2) + '|' + w.wet.toFixed(2);
+  if (key === wxShown) return; wxShown = key;
+  for (const e of document.querySelectorAll('.snowCover')) { e.setAttribute('opacity', (w.cover * 0.93).toFixed(2)); e.setAttribute('display', w.cover > 0.01 ? 'inline' : 'none'); }
+  for (const e of document.querySelectorAll('.wetCover')) { e.setAttribute('opacity', (w.wet * 0.3).toFixed(2)); e.setAttribute('display', w.wet > 0.01 ? 'inline' : 'none'); }
+}
+
 // ---------- christmas (decoration only) ----------
 function buildXmas() {
   if (!XMAS) return;
@@ -1219,7 +1306,8 @@ function newGame() {
         evil: null, evilT: rnd(35, 60),
         birds: [], birdT: 2, gm: null, gmT: 0,
         houseMouse: null, curtainDmg: [0, 0],
-        phase: 'dag', zoomAt: null, shadeAt: 0, dream: null, dreamNext: 'sweet' };
+        phase: 'dag', zoomAt: null, shadeAt: 0, dream: null, dreamNext: 'sweet',
+        wx: { kind: XMAS ? 'snow' : 'rain', on: false, t: rnd(12, 35), amt: 0, cover: 0, wet: 0 } };
   cat = {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
@@ -1284,12 +1372,15 @@ function renderDayNight() {
   let top, bot;
   if (w > 0.04 && k < 0.8) { top = mixHex('#f08a5d', '#0d1736', k); bot = mixHex('#f9d29d', '#2a3560', k); }
   else { top = mixHex('#bfe0f5', '#0d1736', k); bot = mixHex('#eaf5fb', '#2a3560', k); }
+  // clouds make the sky grey; the playground has a brighter blue by day, going the same way at dusk and at night
+  const wx = G.wx, grey = wx.amt * 0.75;
+  if (grey) { const c = wx.kind === 'snow' ? '#c5cdd8' : '#8d99a6'; top = mixHex(top, mixHex(c, '#1a2138', k), grey); bot = mixHex(bot, mixHex(c, '#2c3450', k), grey); }
   $('sky0').setAttribute('stop-color', top); $('sky1').setAttribute('stop-color', bot);
-  // the playground has a brighter blue by day, going the same way at dusk and at night
-  const pk = clamp(Math.max(k, w * 4), 0, 1);
+  const pk = clamp(Math.max(k, w * 4, grey), 0, 1);
   $('pk0').setAttribute('stop-color', mixHex('#4fb0ee', top, pk)); $('pk1').setAttribute('stop-color', mixHex('#c9ecff', bot, pk));
   for (const m of document.querySelectorAll('.moonCut')) m.setAttribute('fill', mixHex(top, '#000000', 0.05));
-  const starsOn = k > 0.6;
+  const starsOn = k > 0.6 && wx.amt < 0.5;
+  for (const id of ['sun', 'moon', 'parkSun', 'parkMoon']) $(id).setAttribute('opacity', (1 - wx.amt).toFixed(2));
   for (const s of document.querySelectorAll('.stars')) s.setAttribute('display', starsOn ? 'inline' : 'none');
   const b = skyBodies(f);
   placeBody('sun', b.sun, 160); placeBody('moon', b.moon, 160);              // garden: behind the roof
@@ -2417,6 +2508,7 @@ function update(dt) {
     if (ph === 'dag') floatText(200, 440, L('Goedemorgen! ☀️', 'Good morning! ☀️'), '#6b4f7a');
   }
   const night = (ph === 'nacht') ? 0.75 : 1;
+  updateWeather(dt);
 
   // needs
   const n = cat.need;
@@ -2739,7 +2831,7 @@ function render(now) {
 
   if (P) renderPark(t);
   if (G && G.dream) renderDream(t);
-  if (G) renderDayNight();
+  if (G) { renderDayNight(); renderWeather(t); }
 
   // depth sort the active layer
   for (const layer of [room, gardenLayer, $('parkLayer'), $('nightLayer')]) {
@@ -2927,6 +3019,8 @@ function fitScene() {
   let vx = 0, vy = 0, vw = W, vh = H;
   if (a > W / H) { vw = H * a; vx = (W - vw) / 2; }
   else { vh = W / a; vy = -(vh - H) * 0.7; }
+  wxView = [Math.floor(vx), Math.ceil(vx + vw)];
+  for (const id of ['nbUp', 'nbLow']) $(id).setAttribute('display', vw > 402 ? 'inline' : 'none');   // the neighbours only show on a wide screen
   svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
 }
 window.addEventListener('resize', fitScene);
@@ -2952,6 +3046,7 @@ if (TEST_SCENE) {
   const A = window.__milou.api, later = (ms, f) => setTimeout(() => running && f(), ms);
   const garden = then => { cat.act = 'transit'; arriveGarden(); if (then) later(700, then); };
   const dream = kind => { G.t = Math.max(G.t, 20); G.dreamNext = kind; startSleep(); cat.timer = 30; cat.dreamIn = 0; enterDream(); };
+  const weather = kind => Object.assign(G.wx, { kind, on: true, t: 60, amt: 1, cover: kind === 'snow' ? 1 : 0, wet: kind === 'rain' ? 1 : 0 });
   const jumps = {
     'huis-dag': () => {},
     'huis-avond': () => A.setTime(0.55),
@@ -2966,6 +3061,8 @@ if (TEST_SCENE) {
     'nachtmerrie-na': () => { cat.act = 'shaken'; cat.timer = 5; later(300, () => say(L('wat een nachtmerrie! 😿', 'what a nightmare! 😿'))); },
     'tuin': () => garden(),
     'tuin-nacht': () => { A.setTime(0.75); garden(); },
+    'tuin-regen': () => { weather('rain'); garden(); },
+    'tuin-sneeuw': () => { weather('snow'); garden(); },
     'tuin-vogel': () => garden(() => { G.birdT = 99; spawnBird(true); }),
     'tuin-muis': () => garden(() => { G.gmT = 0.5; }),
     'speeltuin': () => garden(() => { cat.backOutT = 12; cat.act = 'transit'; enterPark(); }),
