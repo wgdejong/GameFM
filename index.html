@@ -151,22 +151,26 @@
     <linearGradient id="curtainG" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat">
       <stop offset="0" stop-color="#9c6b78"/><stop offset=".5" stop-color="#c3909c"/><stop offset="1" stop-color="#9c6b78"/>
     </linearGradient>
-    <pattern id="bricks" width="40" height="20" patternUnits="userSpaceOnUse">
-      <rect width="40" height="20" fill="#a99b86"/>
-      <path d="M0 0H40M0 10H40M10 0V10M30 10V20" stroke="#8c7f6c" stroke-width="1.5"/>
+    <!-- filled by script (buildPatterns): brick, paving and herringbone patterns -->
+    <pattern id="facadeB" width="56" height="30" patternUnits="userSpaceOnUse"></pattern>
+    <pattern id="wallB" width="56" height="30" patternUnits="userSpaceOnUse"></pattern>
+    <pattern id="paveB" width="80" height="40" patternUnits="userSpaceOnUse"></pattern>
+    <pattern id="herring" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="translate(200 500) scale(1.25 .72) rotate(45)"></pattern>
+    <pattern id="slabs" width="58" height="34" patternUnits="userSpaceOnUse">
+      <rect width="58" height="34" fill="#9aa08c"/><rect x="29" width="29" height="17" fill="#a2a794"/><rect y="17" width="29" height="17" fill="#93997f"/>
+      <path d="M0 .5H58M0 17.5H58M.5 0V34M29.5 0V34" stroke="#7b8268" stroke-width="1.6"/>
     </pattern>
-    <pattern id="houseBricks" width="30" height="14" patternUnits="userSpaceOnUse">
-      <rect width="30" height="14" fill="#a89a84"/>
-      <path d="M0 0H30M0 7H30M8 0V7M23 7V14" stroke="#958771" stroke-width="1"/>
+    <pattern id="tiles" width="22" height="16" patternUnits="userSpaceOnUse">
+      <rect width="22" height="16" fill="#6b5a5c"/><rect width="11" height="8" fill="#7d5a54"/><rect x="11" y="8" width="11" height="8" fill="#5f5f6b"/>
+      <path d="M0 6 Q5.5 11 11 6 T22 6 M0 14 Q5.5 19 11 14 T22 14" stroke="#40383d" stroke-width="1.8" fill="none"/>
+      <path d="M11 0V16M0 0V16" stroke="#4b4146" stroke-width="1"/>
     </pattern>
-    <pattern id="planks" width="80" height="34" patternUnits="userSpaceOnUse">
-      <rect width="80" height="34" fill="#c9996a"/>
-      <path d="M0 33.5H80M60 0V34" stroke="#a97c52" stroke-width="2"/>
-    </pattern>
-    <pattern id="paper" width="28" height="28" patternUnits="userSpaceOnUse">
-      <rect width="28" height="28" fill="#efe3cf"/>
-      <circle cx="14" cy="14" r="2" fill="#e3d2b8"/>
-    </pattern>
+    <linearGradient id="linenG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="15" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#8d8576"/><stop offset=".5" stop-color="#b9b1a1"/><stop offset="1" stop-color="#8d8576"/>
+    </linearGradient>
+    <linearGradient id="panelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c6474"/><stop offset=".5" stop-color="#8d97aa"/><stop offset="1" stop-color="#474d5a"/></linearGradient>
+    <radialGradient id="globeG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b08d72" stop-opacity=".75"/><stop offset=".6" stop-color="#76543f" stop-opacity=".82"/><stop offset="1" stop-color="#4a3428" stop-opacity=".92"/></radialGradient>
+    <linearGradient id="amberG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9771c"/><stop offset="1" stop-color="#ffae3b"/></linearGradient>
     <pattern id="lawn" width="60" height="60" patternUnits="userSpaceOnUse">
       <rect width="60" height="60" fill="#8fbf6f"/>
       <rect width="30" height="60" fill="#97c777"/>
@@ -179,7 +183,7 @@
       <path d="M0 4H24M4 0V24" stroke="#fff3d6" stroke-width="1" opacity=".6"/>
     </pattern>
     <clipPath id="portraitClip"><rect x="-29" y="-30" width="58" height="60"/></clipPath>
-    <clipPath id="doorClip"><rect x="190" y="184" width="172" height="316"/></clipPath>
+    <clipPath id="doorClip"><rect x="153" y="180" width="246" height="321"/></clipPath>
 
     <linearGradient id="dreamG" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2c2463"/><stop offset=".45" stop-color="#7b5bb4"/><stop offset=".8" stop-color="#e8a6cf"/><stop offset="1" stop-color="#fbd9e8"/>
@@ -204,24 +208,45 @@
 
   <!-- ===================== HOUSE (inside) ===================== -->
   <g id="house">
-    <rect x="-800" y="-1500" width="2000" height="2000" fill="url(#paper)"/>
-    <rect x="-800" y="500" width="2000" height="1000" fill="url(#planks)"/>
-    <rect x="-800" y="490" width="2000" height="14" fill="#fbf6ee"/>
-    <rect x="-800" y="503" width="2000" height="3" fill="#d8c8ae"/>
+    <!-- the real living room: greige walls, white ceiling with spots, herringbone floor -->
+    <rect x="-800" y="-1500" width="2000" height="2000" fill="#d3ccc1"/>
+    <rect x="-800" y="-1500" width="2000" height="1546" fill="#efebe4"/>
+    <path d="M-800 38 H1200" stroke="#d9d3c9" stroke-width="1.5"/>
+    <rect x="-800" y="46" width="2000" height="7" fill="#000" opacity=".06"/>
+    <g fill="#4a3a33"><ellipse cx="-160" cy="20" rx="9" ry="3.4"/><ellipse cx="-50" cy="20" rx="9" ry="3.4"/><ellipse cx="42" cy="20" rx="9" ry="3.4"/><ellipse cx="150" cy="20" rx="9" ry="3.4"/><ellipse cx="258" cy="20" rx="9" ry="3.4"/><ellipse cx="366" cy="20" rx="9" ry="3.4"/><ellipse cx="480" cy="20" rx="9" ry="3.4"/><ellipse cx="590" cy="20" rx="9" ry="3.4"/></g>
+    <rect x="-800" y="500" width="2000" height="1000" fill="url(#herring)"/>
+    <rect x="-800" y="492" width="2000" height="8" fill="#e6e1d8"/>
+    <rect x="-800" y="500" width="2000" height="5" fill="#000" opacity=".13"/>
 
-    <!-- plant -->
-    <g id="plant" transform="translate(52 500)">
-      <path d="M0 -60 C-30 -110 -50 -120 -46 -150 M0 -60 C10 -120 30 -140 22 -175 M0 -60 C20 -100 50 -110 52 -135" stroke="#4f7d43" stroke-width="5" fill="none"/>
-      <ellipse cx="-46" cy="-150" rx="16" ry="9" fill="#6e9e5a" transform="rotate(-40 -46 -150)"/>
-      <ellipse cx="22" cy="-175" rx="16" ry="9" fill="#7fae67" transform="rotate(-70 22 -175)"/>
-      <ellipse cx="52" cy="-135" rx="16" ry="9" fill="#6e9e5a" transform="rotate(-20 52 -135)"/>
-      <ellipse cx="-20" cy="-110" rx="14" ry="8" fill="#7fae67" transform="rotate(30 -20 -110)"/>
-      <path d="M-24 -60 H24 L18 0 H-18 Z" fill="#c8735a"/>
-      <rect x="-27" y="-66" width="54" height="10" rx="3" fill="#b5634c"/>
+    <!-- kitchen window with roman blinds, looking out on the garden wall -->
+    <g id="kitchenWin">
+      <rect x="-162" y="186" width="262" height="188" fill="#f7f5f0"/>
+      <rect x="-154" y="194" width="246" height="172" fill="url(#sky)"/>
+      <rect x="-154" y="288" width="246" height="78" fill="url(#wallB)"/>
+      <rect x="-154" y="283" width="246" height="7" fill="#8b7f63"/>
+      <circle cx="24" cy="286" r="11" fill="#6f9a57"/><circle cx="-40" cy="284" r="13" fill="#6f9a57"/><circle cx="-112" cy="286" r="12" fill="#5f8b4c"/>
+      <path d="M74 366 C66 330 82 316 70 286 M70 330 C54 320 56 304 40 300 M72 312 C84 304 82 292 90 288" stroke="#8a5a44" stroke-width="2.4" fill="none"/>
+      <g fill="#d9503f"><circle cx="42" cy="299" r="2.6"/><circle cx="50" cy="306" r="2.4"/><circle cx="64" cy="290" r="2.6"/><circle cx="82" cy="296" r="2.6"/><circle cx="60" cy="320" r="2.4"/><circle cx="78" cy="318" r="2.4"/></g>
+      <path d="M-76 194 V366 M6 194 V366" stroke="#f7f5f0" stroke-width="9"/>
+      <g fill="#c2bbab" opacity=".88"><rect x="-154" y="194" width="74" height="66"/><rect x="-71" y="194" width="72" height="66"/><rect x="11" y="194" width="81" height="66"/></g>
+      <g fill="#a59d8c"><rect x="-154" y="248" width="74" height="13"/><rect x="-71" y="248" width="72" height="13"/><rect x="11" y="248" width="81" height="13"/></g>
+      <path d="M-154 220 H92" stroke="#a59d8c" stroke-width="1"/>
+      <rect x="-166" y="368" width="270" height="8" rx="2" fill="#fff"/>
+    </g>
+    <!-- kitchen units with a marble worktop -->
+    <g id="kitchen">
+      <path d="M108 396 L118 386 V502 L108 516 Z" fill="#aaa295"/>
+      <rect x="-800" y="396" width="908" height="108" fill="#bdb5a8"/>
+      <rect x="-800" y="396" width="908" height="5" fill="#7d766b"/>
+      <rect x="-800" y="504" width="908" height="12" fill="#857d72"/>
+      <path d="M36 401 V504 M-46 401 V504 M-128 401 V504 M-210 401 V504 M-292 401 V504" stroke="#968e81" stroke-width="1.6"/>
+      <path d="M-800 380 H120 L110 390 H-800 Z" fill="#fbfaf7"/><path d="M-800 390 H110 V397 H-800 Z" fill="#e6e2db"/><path d="M110 390 L120 380 V387 L110 397 Z" fill="#d6d1c8"/>
+      <path d="M-30 389 Q0 383 18 385 T70 382 M60 389 Q84 386 96 381" stroke="#cfc9bf" stroke-width="1.2" fill="none"/>
+      <path d="M-800 516 H108 L118 502 V508 L110 522 H-800 Z" fill="#000" opacity=".12"/>
     </g>
 
     <!-- 🎄 christmas tree (only shown around Christmas, see XMAS) -->
-    <g id="xmasTree" transform="translate(54 500) scale(.8)" display="none">
+    <g id="xmasTree" transform="translate(48 540) scale(.7)" display="none">
       <rect x="56" y="-26" width="28" height="22" rx="2" fill="#c0392b"/><path d="M70 -26 V-4 M56 -15 H84" stroke="#f2c94c" stroke-width="3"/>
       <rect x="26" y="-20" width="24" height="18" rx="2" fill="#2e7d5b"/><path d="M38 -20 V-2 M26 -11 H50" stroke="#e9806e" stroke-width="3"/>
       <rect x="-7" y="-58" width="14" height="14" fill="#7a4b33"/>
@@ -233,15 +258,8 @@
       <path d="M0 -268 L5 -257 L17 -257 L7 -250 L11 -238 L0 -245 L-11 -238 L-7 -250 L-17 -257 L-5 -257 Z" fill="#f2c94c" stroke="#e0a83a" stroke-width="1"/>
       <g id="treeLights"></g>
     </g>
-    <!-- picture -->
-    <g transform="translate(80 250)">
-      <rect x="-28" y="-22" width="56" height="44" rx="3" fill="#7b5a3e"/>
-      <rect x="-22" y="-16" width="44" height="32" fill="#f6efe1"/>
-      <text x="0" y="8" text-anchor="middle" font-size="20">🐟</text>
-    </g>
-
     <!-- portrait of O'Malley (his head is copied in by script) -->
-    <g id="omPortrait" transform="translate(206 92)">
+    <g id="omPortrait" transform="translate(212 123)">
       <path d="M-18 -37 L0 -54 L18 -37" stroke="#8a7560" stroke-width="1.5" fill="none"/><circle cx="0" cy="-54" r="2.5" fill="#6f4f3a"/>
       <rect x="-36" y="-37" width="72" height="74" rx="3" fill="#b98a3c" stroke="#8f6726" stroke-width="2"/>
       <rect x="-29" y="-30" width="58" height="60" fill="#a9cfd0"/>
@@ -251,7 +269,7 @@
       </g></g>
     </g>
     <!-- clock: shows the time in the game -->
-    <g id="wallClock" transform="translate(326 92)">
+    <g id="wallClock" transform="translate(330 120)">
       <circle r="34" fill="#7b5a3e"/><circle r="28.5" fill="#fffaf0"/>
       <g id="clockTicks"></g>
       <g font-size="10" font-weight="700" fill="#4a3a30" text-anchor="middle"><text y="-15.5">12</text><text x="19.5" y="3.6">3</text><text y="22.8">6</text><text x="-19.5" y="3.6">9</text></g>
@@ -260,29 +278,42 @@
       <circle r="3" fill="#e0574a"/>
     </g>
 
-    <!-- pendant lamp -->
+    <!-- pendant lamp: smoked glass globe with an amber light -->
     <g id="lamp">
-      <path d="M80 -1500 V64" stroke="#5a4a3e" stroke-width="2"/>
-      <path d="M58 92 L66 64 H94 L102 92 Z" fill="#e8c77a"/>
-      <ellipse id="bulb" cx="80" cy="94" rx="10" ry="4" fill="#fff3c4"/>
+      <path d="M74 -1500 V74" stroke="#2f2723" stroke-width="1.6"/>
+      <rect x="71" y="62" width="6" height="28" rx="1.5" fill="#6d4330"/><path d="M66 92 Q72 90 71 84 H77 Q76 90 82 92 Z" fill="#6d4330"/>
+      <path d="M57 142 V116 Q57 100 74 100 Q91 100 91 116 V142 Q74 147 57 142 Z" fill="url(#amberG)"/>
+      <ellipse cx="74" cy="124" rx="37" ry="33" fill="url(#globeG)" opacity=".62"/>
+      <path d="M59 143 V120 Q59 114 65 114 H83 Q89 114 89 120 V143 Q74 147 59 143 Z" fill="#ffa52e" opacity=".85"/>
+      <circle id="bulb" cx="74" cy="131" r="6" fill="#ffe14a"/>
+      <path d="M47 112 Q52 100 63 96" stroke="#fff" stroke-width="2.4" opacity=".55" fill="none" stroke-linecap="round"/>
     </g>
 
-    <!-- DOUBLE GLASS DOOR -->
+    <!-- FRENCH DOORS with a narrow window on each side -->
     <g id="door" class="tap">
-      <rect x="180" y="174" width="192" height="332" rx="3" fill="#fbf6ee"/>
-      <rect x="184" y="178" width="184" height="326" fill="#e4d6bf"/>
+      <rect x="146" y="170" width="260" height="332" rx="2" fill="#fbfaf6"/>
+      <path d="M146 170 H406 V176 H146 Z" fill="#e4dfd6"/>
       <g clip-path="url(#doorClip)">
-        <rect x="190" y="184" width="172" height="320" fill="url(#sky)"/>
-        <use href="#starSet" class="stars" x="200" y="186" fill="#fff"/>
-        <rect x="200" y="250" width="62" height="120" fill="#b8a690"/>
-        <rect x="208" y="262" width="20" height="24" class="nbWin" fill="#e6eef0" stroke="#fff" stroke-width="2"/>
-        <rect x="236" y="262" width="20" height="24" class="nbWin" fill="#e6eef0" stroke="#fff" stroke-width="2"/>
-        <path d="M282 250 L316 226 L362 250 V370 H282 Z" fill="#c7674b"/>
-        <circle cx="336" cy="300" r="34" fill="#6e9e5a"/><circle cx="304" cy="322" r="26" fill="#7fae67"/>
-        <rect x="190" y="360" width="172" height="80" fill="#8fbf73"/>
-        <rect x="190" y="398" width="172" height="62" fill="url(#bricks)"/>
-        <rect x="190" y="396" width="172" height="5" fill="#9b8d78"/>
-        <rect x="190" y="460" width="172" height="44" fill="#b9b1a4"/>
+        <!-- the garden: neighbours, shed roof, ivy wall, gate and paving -->
+        <rect x="150" y="180" width="250" height="322" fill="url(#sky)"/>
+        <use href="#starSet" class="stars" x="170" y="168" fill="#fff"/><use href="#starSet" class="stars" x="290" y="160" fill="#fff"/>
+        <path d="M150 226 V212 L164 200 H306 V226 Z" fill="url(#tiles)"/>
+        <rect x="150" y="224" width="160" height="6" fill="#f4f1ea"/>
+        <rect x="150" y="230" width="154" height="110" fill="url(#facadeB)"/>
+        <rect x="222" y="238" width="32" height="42" fill="#f7f5f0"/><rect x="226" y="242" width="24" height="34" class="nbWin" fill="#e6eef0"/>
+        <path d="M238 242 V276 M226 253 H250 M226 264 H250" stroke="#f7f5f0" stroke-width="2"/>
+        <path d="M292 300 V262 L330 226 H402 V306 Z" fill="url(#tiles)"/><path d="M290 264 L330 226" stroke="#f4f1ea" stroke-width="4"/>
+        <g fill="#5d8a4c"><ellipse cx="190" cy="318" rx="44" ry="20"/><ellipse cx="262" cy="312" rx="44" ry="17"/></g>
+        <path d="M312 318 L402 288 V470 L312 432 Z" fill="url(#wallB)"/>
+        <g fill="#4f7d43"><ellipse cx="346" cy="300" rx="26" ry="17"/><ellipse cx="380" cy="288" rx="28" ry="24"/></g><g fill="#6b9a58"><circle cx="336" cy="296" r="9"/><circle cx="366" cy="284" r="11"/><circle cx="390" cy="300" r="10"/></g>
+        <rect x="238" y="326" width="34" height="98" fill="#8f8577"/><path d="M245 326 V424 M252 326 V424 M259 326 V424 M266 326 V424" stroke="#6d6458" stroke-width="1.4"/>
+        <rect x="150" y="326" width="88" height="104" rx="8" fill="#4f7d43"/><rect x="272" y="322" width="42" height="106" rx="8" fill="#56864a"/>
+        <g fill="#6b9a58"><circle cx="172" cy="350" r="9"/><circle cx="208" cy="342" r="10"/><circle cx="222" cy="384" r="9"/><circle cx="186" cy="400" r="10"/><circle cx="290" cy="350" r="9"/><circle cx="300" cy="392" r="9"/></g>
+        <rect x="150" y="420" width="252" height="84" fill="url(#paveB)"/>
+        <path d="M212 430 C206 390 216 350 210 300" stroke="#a58a68" stroke-width="5" fill="none"/>
+        <path d="M200 300 Q250 292 320 296" stroke="#8d7454" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M318 430 C322 380 314 330 322 246 M320 300 L296 270 M320 288 L346 256 M320 330 L300 312" stroke="#7a6048" stroke-width="3" fill="none"/>
+        <g fill="#df5040"><circle cx="296" cy="268" r="3.4"/><circle cx="304" cy="278" r="3"/><circle cx="288" cy="278" r="3"/><circle cx="322" cy="248" r="3.4"/><circle cx="332" cy="256" r="3"/><circle cx="346" cy="254" r="3.4"/><circle cx="340" cy="266" r="3"/><circle cx="312" cy="258" r="3"/><circle cx="300" cy="310" r="3.2"/><circle cx="308" cy="320" r="3"/><circle cx="332" cy="282" r="3"/><circle cx="276" cy="300" r="3"/></g>
         <!-- EVIL CAT (behind the glass) -->
         <g id="evil" display="none">
           <ellipse cx="0" cy="0" rx="40" ry="8" fill="#000" opacity=".2"/>
@@ -313,40 +344,49 @@
           <path d="M-9 -82 L-7 -76 L-5 -81 M5 -81 L7 -76 L9 -82" fill="#fff"/>
         </g>
       </g>
+      <!-- the narrow side windows, with a ventilation grille on top -->
+      <g>
+        <rect x="153" y="182" width="27" height="294" fill="#cfe9f7" opacity=".2"/><rect x="372" y="182" width="27" height="294" fill="#cfe9f7" opacity=".2"/>
+        <rect x="153" y="182" width="27" height="11" fill="#e3e0d9"/><rect x="372" y="182" width="27" height="11" fill="#e3e0d9"/>
+        <path d="M153 186 H180 M153 190 H180 M372 186 H399 M372 190 H399" stroke="#a9a59c" stroke-width="1.4"/>
+        <rect x="146" y="176" width="7" height="326" fill="#fbfaf6"/><rect x="180" y="176" width="8" height="326" fill="#fbfaf6"/><rect x="364" y="176" width="8" height="326" fill="#fbfaf6"/><rect x="399" y="176" width="7" height="326" fill="#fbfaf6"/>
+        <rect x="150" y="476" width="34" height="26" fill="#fbfaf6"/><rect x="368" y="476" width="34" height="26" fill="#fbfaf6"/>
+        <path d="M188 176 V500 M364 176 V500" stroke="#d3cec4" stroke-width="1.4"/>
+      </g>
       <g id="leafL">
-        <rect x="190" y="184" width="86" height="316" fill="#cfe9f7" opacity=".28"/>
-        <path d="M198 200 L226 190 M198 230 L248 196" stroke="#fff" stroke-width="3" opacity=".55"/>
-        <rect x="190" y="184" width="86" height="316" fill="none" stroke="#f4efe6" stroke-width="10"/>
-        <path d="M190 290 H276 M190 396 H276" stroke="#f4efe6" stroke-width="6"/>
-        <rect x="266" y="330" width="5" height="26" rx="2" fill="#c9a24e"/>
+        <rect x="188" y="180" width="88" height="320" fill="#cfe9f7" opacity=".2"/>
+        <path d="M206 214 L238 200 M206 246 L252 210" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <path d="M188 180 H276 V500 H188 Z M201 194 V468 H264 V194 Z" fill="#fbfaf6" fill-rule="evenodd"/>
+        <path d="M201 194 H264 V468 H201 Z M200 476 H265 V492 H200 Z M275.5 180 V500" fill="none" stroke="#d3cec4" stroke-width="1.4"/>
       </g>
       <g id="leafR">
-        <rect x="276" y="184" width="86" height="316" fill="#cfe9f7" opacity=".28"/>
-        <path d="M284 214 L312 204 M284 244 L334 210" stroke="#fff" stroke-width="3" opacity=".55"/>
-        <rect x="276" y="184" width="86" height="316" fill="none" stroke="#f4efe6" stroke-width="10"/>
-        <path d="M276 290 H362 M276 396 H362" stroke="#f4efe6" stroke-width="6"/>
-        <rect x="281" y="330" width="5" height="26" rx="2" fill="#c9a24e"/>
+        <rect x="276" y="180" width="88" height="320" fill="#cfe9f7" opacity=".2"/>
+        <path d="M296 226 L328 212 M296 258 L342 222" stroke="#fff" stroke-width="3" opacity=".5"/>
+        <path d="M276 180 H364 V500 H276 Z M288 194 V468 H351 V194 Z" fill="#fbfaf6" fill-rule="evenodd"/>
+        <path d="M288 194 H351 V468 H288 Z M287 476 H352 V492 H287 Z M276.5 180 V500" fill="none" stroke="#d3cec4" stroke-width="1.4"/>
+        <rect x="279.5" y="336" width="5.5" height="30" rx="2.7" fill="#a9adb1"/><path d="M282 345 H296" stroke="#8b9094" stroke-width="3" stroke-linecap="round"/><circle cx="282.2" cy="359" r="1.5" fill="#5f6468"/>
       </g>
     </g>
 
-    <!-- CURTAINS -->
-    <rect x="122" y="156" width="296" height="6" rx="3" fill="#6f4f3a"/>
-    <circle cx="122" cy="159" r="6" fill="#6f4f3a"/><circle cx="418" cy="159" r="6" fill="#6f4f3a"/>
+    <!-- CURTAINS: sheer linen, from a dark rail along the ceiling down to the floor -->
+    <rect x="118" y="46" width="306" height="5" fill="#3d302a"/>
     <g id="curtainL" class="tap">
-      <path d="M132 160 H190 L194 496 Q178 504 163 496 Q148 504 134 496 Z" fill="url(#curtainG)"/>
-      <path d="M148 162 V494 M163 162 V494 M178 162 V494" stroke="#8a5c69" stroke-width="1.2" opacity=".6"/>
+      <path d="M126 50 H172 L178 498 Q166 504 154 498 Q142 504 128 498 Z" fill="url(#linenG)" opacity=".86"/>
+      <path d="M126 50 H172 V64 H126 Z" fill="#9b9383"/>
+      <path d="M133 52 V496 M141 52 V498 M149 52 V497 M157 52 V498 M165 52 V498" stroke="#7a7264" stroke-width="1.1" opacity=".5"/>
       <g id="dmgL"></g>
     </g>
     <g id="curtainR" class="tap">
-      <path d="M362 160 H414 L416 496 Q402 504 389 496 Q376 504 360 496 Z" fill="url(#curtainG)"/>
-      <path d="M375 162 V494 M389 162 V494 M403 162 V494" stroke="#8a5c69" stroke-width="1.2" opacity=".6"/>
+      <path d="M376 50 H424 L426 498 Q412 504 398 498 Q386 504 370 498 Z" fill="url(#linenG)" opacity=".86"/>
+      <path d="M376 50 H424 V64 H376 Z" fill="#9b9383"/>
+      <path d="M383 52 V498 M391 52 V498 M399 52 V498 M407 52 V498 M415 52 V498" stroke="#7a7264" stroke-width="1.1" opacity=".5"/>
       <g id="dmgR"></g>
     </g>
 
     <!-- ROOM LAYER (sorted by y) -->
-    <!-- 🎄 christmas lights along the curtain rod -->
+    <!-- 🎄 christmas lights along the curtain rail -->
     <g id="xmasRod" class="nopt" display="none">
-      <path d="M122 162 Q159 186 196 162 Q233 186 270 162 Q307 186 344 162 Q381 186 418 162" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
+      <path d="M122 51 Q159 75 196 51 Q233 75 270 51 Q307 75 344 51 Q381 75 418 51" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
       <g id="rodLights"></g>
     </g>
     <g id="room">
@@ -434,49 +474,75 @@
     <g id="sun"><circle cx="58" cy="70" r="26" fill="#ffd45e"/><circle cx="58" cy="70" r="36" fill="#ffd45e" opacity=".25"/></g>
     <g id="moon" display="none"><circle cx="58" cy="70" r="20" fill="#f3f0d8"/><circle cx="68" cy="62" r="18" fill="#1a2550" class="moonCut"/></g>
 
-    <!-- trees behind the wall -->
-    <rect x="388" y="300" width="14" height="150" fill="#6b4d36"/>
-    <circle cx="395" cy="270" r="62" fill="#5f9150"/><circle cx="360" cy="300" r="40" fill="#6ea15c"/>
-    <rect x="-10" y="320" width="12" height="130" fill="#6b4d36"/>
-    <circle cx="-4" cy="300" r="50" fill="#6ea15c"/>
-
-    <!-- the house you just left -->
-    <path d="M18 176 L200 66 L382 176 Z" fill="#b65a40"/>
-    <path d="M18 176 L200 66 L382 176" stroke="#8f4430" stroke-width="5" fill="none"/>
-    <rect x="30" y="172" width="340" height="310" fill="url(#houseBricks)"/>
-    <rect x="26" y="168" width="348" height="8" fill="#e9e2d6"/>
-    <g fill="#d9e6ea" stroke="#f6f2ea" stroke-width="5">
-      <rect x="70" y="210" width="74" height="70" class="hWin"/><rect x="256" y="210" width="74" height="70" class="hWin"/>
+    <!-- the back of the house: chimney, tiled roof with dormers and solar panels -->
+    <rect x="344" y="44" width="28" height="80" fill="url(#facadeB)"/><rect x="341" y="40" width="34" height="7" fill="#6b5a4b"/>
+    <rect x="-800" y="108" width="2000" height="62" fill="url(#tiles)"/><rect x="-800" y="105" width="2000" height="5" fill="#4b4146"/>
+    <g id="dormerG">
+      <rect x="104" y="82" width="118" height="54" fill="#f4f1ea"/><rect x="96" y="76" width="134" height="9" fill="#fbfaf6"/><rect x="96" y="74" width="134" height="3" fill="#4a4a50"/>
+      <rect x="110" y="92" width="24" height="32" class="hWin"/><rect x="137" y="92" width="24" height="32" class="hWin"/><rect x="166" y="92" width="24" height="32" class="hWin"/><rect x="193" y="92" width="24" height="32" class="hWin"/>
+      <path d="M118 92 V124 M126 92 V124 M145 92 V124 M153 92 V124 M174 92 V124 M182 92 V124 M201 92 V124 M209 92 V124" stroke="#fbfaf6" stroke-width="1.8"/>
     </g>
-    <path d="M107 210 V280 M293 210 V280" stroke="#f6f2ea" stroke-width="4"/>
+    <use href="#dormerG" x="296"/><use href="#dormerG" x="-296"/>
+    <g fill="url(#panelG)" stroke="#2e323b" stroke-width="1.6"><path d="M62 160 L78 134 H124 L112 160 Z"/><path d="M114 160 L126 134 H172 L164 160 Z"/><path d="M166 160 L174 134 H220 L216 160 Z"/><path d="M218 160 L222 134 H268 V160 Z"/><path d="M270 160 V134 H316 L320 160 Z"/></g>
+    <rect x="-800" y="160" width="2000" height="10" fill="#fbfaf6"/><rect x="-800" y="169" width="2000" height="3" fill="#c9c3b8"/>
+    <!-- first floor, set back behind the balcony wall -->
+    <rect x="-800" y="172" width="2000" height="54" fill="url(#facadeB)"/><rect x="-800" y="172" width="2000" height="9" fill="#000" opacity=".22"/>
+    <rect x="100" y="178" width="142" height="48" fill="#f4f1ea"/><rect x="104" y="182" width="134" height="44" fill="#24423e"/>
+    <g><rect x="109" y="187" width="21" height="39" class="hWin"/><rect x="138" y="187" width="29" height="39" class="hWin"/><rect x="175" y="187" width="29" height="39" class="hWin"/><rect x="212" y="187" width="21" height="39" class="hWin"/></g>
+    <rect x="268" y="186" width="46" height="26" fill="#f4f1ea"/><rect x="272" y="190" width="38" height="18" class="hWin"/>
+    <path d="M334 172 V182 Q334 188 330 190 V226" stroke="#a4abae" stroke-width="5" fill="none"/>
+    <path d="M346 226 V192 Q350 178 372 178 V226 Z" fill="url(#facadeB)"/><path d="M345 226 V192 Q350 177 373 177" stroke="#6b5a4b" stroke-width="4" fill="none"/>
+    <path d="M48 226 V192 Q44 178 24 178 V226 Z" fill="url(#facadeB)"/><path d="M49 226 V192 Q44 177 23 177" stroke="#6b5a4b" stroke-width="4" fill="none"/>
+    <!-- balcony wall and ground floor -->
+    <rect x="-800" y="224" width="2000" height="262" fill="url(#facadeB)"/>
+    <rect x="-800" y="220" width="2000" height="8" fill="#76634f"/><path d="M-800 224 H1200" stroke="#4d4035" stroke-width="8" stroke-dasharray="1 6"/>
+    <rect x="-800" y="446" width="2000" height="40" fill="#5a2f35" opacity=".28"/>
+    <!-- rolled-up awning -->
+    <rect x="26" y="296" width="348" height="16" rx="3" fill="#555d68"/><path d="M26 301 H374 M26 306 H374" stroke="#3b424c" stroke-width="1.5"/><path d="M28 298 H372" stroke="#7b8490" stroke-width="1.5"/>
+    <rect x="30" y="312" width="340" height="5" fill="#000" opacity=".25"/>
+    <!-- drain pipes -->
+    <path d="M20 284 V484 M380 272 V484" stroke="#a4abae" stroke-width="6"/><rect x="13" y="280" width="14" height="11" fill="#8f979b"/><rect x="373" y="268" width="14" height="12" fill="#8f979b"/>
+    <!-- kitchen window with blinds -->
+    <g>
+      <rect x="236" y="334" width="124" height="86" fill="#fbfaf6"/>
+      <rect x="241" y="339" width="35" height="76" class="hWin"/><rect x="281" y="339" width="35" height="76" class="hWin"/><rect x="321" y="339" width="34" height="76" class="hWin"/>
+      <g fill="#aeb09c" opacity=".9"><rect x="241" y="342" width="35" height="31"/><rect x="281" y="339" width="35" height="34"/><rect x="321" y="342" width="34" height="31"/></g>
+      <path d="M241 363 H276 M281 363 H316 M321 363 H355" stroke="#8f917d" stroke-width="1.2"/>
+      <path d="M241 341 H276 M321 341 H355" stroke="#fff" stroke-width="4"/>
+      <rect x="232" y="420" width="132" height="6" fill="#2d3135"/><path d="M232 423 H364" stroke="#59616a" stroke-width="5" stroke-dasharray="1 8"/>
+    </g>
+    <!-- lantern -->
+    <rect x="210" y="350" width="11" height="17" rx="1.5" fill="#24262a"/><rect x="207" y="347" width="17" height="4" rx="1" fill="#24262a"/><rect x="212.5" y="353" width="6" height="11" class="hWin"/>
     <!-- garden doors (tap to let Milou in) -->
     <g id="gardenDoor" class="tap">
-      <rect x="150" y="340" width="100" height="144" fill="#f6f2ea"/>
-      <rect x="157" y="347" width="43" height="132" class="gdGlass" fill="#a9c3cf"/>
-      <rect x="200" y="347" width="43" height="132" class="gdGlass" fill="#a9c3cf"/>
-      <path d="M157 391 H243 M157 435 H243 M200 347 V479" stroke="#f6f2ea" stroke-width="4"/>
-      <path d="M164 360 L182 352 M208 366 L230 354" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <rect x="42" y="324" width="158" height="5" fill="#b9ab95"/>
+      <rect x="44" y="329" width="154" height="157" fill="#fbfaf6"/>
+      <rect x="49" y="334" width="19" height="134" class="hWin"/><rect x="174" y="334" width="19" height="134" class="hWin"/>
+      <g fill="#b5b09d" opacity=".9"><path d="M55 338 H66 V468 H53 Z"/><path d="M176 338 H187 L189 468 H176 Z"/></g><path d="M59 340 V468 M181 340 V468" stroke="#918c7a" stroke-width="1.2"/>
+      <path d="M49 336 H68 M174 336 H193" stroke="#fff" stroke-width="4"/>
+      <rect x="73" y="333" width="96" height="152" fill="#3b312b"/>
+      <g id="gdL"><path d="M73 333 H121 V485 H73 Z M80 341 V466 H114 V341 Z" fill="#fbfaf6" fill-rule="evenodd"/><rect x="80" y="341" width="34" height="125" class="gdGlass"/><path d="M85 362 L104 350 M85 380 L108 362" stroke="#fff" stroke-width="2" opacity=".4"/><path d="M80 471 H114 V480 H80 Z M120.500 333 V485" stroke="#d3cec4" stroke-width="1" fill="none"/><rect x="115.5" y="402" width="4" height="17" rx="2" fill="#a9adb1"/><path d="M117 408 H109" stroke="#8b9094" stroke-width="2.2" stroke-linecap="round"/></g>
+      <g id="gdR"><path d="M121 333 H169 V485 H121 Z M128 341 V466 H162 V341 Z" fill="#fbfaf6" fill-rule="evenodd"/><rect x="128" y="341" width="34" height="125" class="gdGlass"/><path d="M134 370 L156 356" stroke="#fff" stroke-width="2" opacity=".4"/><path d="M128 471 H162 V480 H128 Z" stroke="#d3cec4" stroke-width="1" fill="none"/><g id="xmasWreath" display="none"><circle cx="145" cy="368" r="11" fill="none" stroke="#2f7a46" stroke-width="6"/><path d="M140 379 L145 374 L150 379" stroke="#c0392b" stroke-width="3" fill="none"/></g></g>
     </g>
-    <!-- 🎄 christmas lights along the gutter -->
+    <!-- 🎄 christmas lights along the awning -->
     <g id="xmasHouse" class="nopt" display="none">
-      <path d="M26 176 Q69 194 113 176 Q156 194 200 176 Q244 194 287 176 Q331 194 374 176" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
+      <path d="M26 312 Q69 330 113 312 Q156 330 200 312 Q244 330 287 312 Q331 330 374 312" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
       <g id="houseLights"></g>
-      <circle cx="200" cy="330" r="15" fill="none" stroke="#2f7a46" stroke-width="7"/>
-      <path d="M194 344 L200 338 L206 344" stroke="#c0392b" stroke-width="3" fill="none"/>
     </g>
-    <!-- low garden walls (like the photo) -->
-    <rect x="-800" y="436" width="830" height="48" fill="url(#bricks)"/>
-    <rect x="370" y="436" width="830" height="48" fill="url(#bricks)"/>
-    <rect x="-800" y="430" width="830" height="8" fill="#9b8d78"/><rect x="370" y="430" width="830" height="8" fill="#9b8d78"/>
-    <!-- hydrangea -->
-    <g transform="translate(18 440)"><circle r="26" fill="#5d8f4e"/><circle cx="-12" cy="-10" r="9" fill="#a7b8e8"/><circle cx="10" cy="-16" r="8" fill="#b9a7e0"/><circle cx="14" cy="4" r="7" fill="#a7b8e8"/></g>
+    <!-- garden walls: ivy on the left, brick on the right -->
+    <rect x="-800" y="400" width="814" height="86" fill="url(#wallB)"/><rect x="386" y="400" width="814" height="86" fill="url(#wallB)"/>
+    <rect x="-800" y="394" width="814" height="7" fill="#8b7f63"/><rect x="386" y="394" width="814" height="7" fill="#8b7f63"/>
 
-    <!-- lawn + path -->
-    <rect x="-800" y="482" width="2000" height="1100" fill="url(#lawn)"/>
-    <path d="M176 484 H224 L262 1500 H138 Z" fill="#d8cfc0"/>
-    <path d="M178 520 H226 M174 570 H232 M168 630 H238 M162 700 H246" stroke="#bfb4a2" stroke-width="2"/>
-    <!-- flowers -->
-    <g><circle cx="60" cy="560" r="4" fill="#f2c94c"/><circle cx="76" cy="590" r="4" fill="#eb7d9a"/><circle cx="330" cy="560" r="4" fill="#fff"/><circle cx="300" cy="600" r="4" fill="#f2c94c"/><circle cx="110" cy="640" r="4" fill="#fff"/></g>
+    <!-- paving: red-brown bricks, mossy slabs on the right -->
+    <rect x="-800" y="484" width="2000" height="1100" fill="url(#paveB)"/>
+    <path d="M222 484 H1200 V1584 H420 Z" fill="url(#slabs)"/>
+    <rect x="-800" y="484" width="2000" height="5" fill="#000" opacity=".2"/>
+    <rect x="72" y="488" width="64" height="11" rx="1" fill="#3a3532"/><path d="M76 491 H132 M76 495 H132" stroke="#6a5a4c" stroke-width="1.5"/>
+    <g fill="#7f9a5c" opacity=".45"><ellipse cx="60" cy="560" rx="20" ry="3"/><ellipse cx="180" cy="640" rx="26" ry="3.5"/><ellipse cx="300" cy="600" rx="28" ry="4"/><ellipse cx="110" cy="712" rx="24" ry="3.5"/><ellipse cx="330" cy="742" rx="30" ry="4"/></g>
+    <!-- crab apple tree in front of the ivy wall -->
+    <g fill="#4f7d43"><ellipse cx="-6" cy="410" rx="24" ry="28"/><ellipse cx="0" cy="452" rx="17" ry="26"/></g><g fill="#6b9a58"><circle cx="2" cy="398" r="9"/><circle cx="8" cy="426" r="8"/><circle cx="-2" cy="450" r="9"/></g>
+    <path d="M2 496 C8 440 0 380 8 300 M7 330 C24 296 30 270 62 250 M8 310 C6 270 20 236 16 204 M34 284 C48 284 58 280 74 284 M14 250 C28 236 32 226 48 216" stroke="#7a6654" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="berries" fill="#df4a3c"><circle cx="62" cy="250" r="4.5"/><circle cx="70" cy="258" r="4"/><circle cx="54" cy="262" r="4"/><circle cx="74" cy="284" r="4.5"/><circle cx="66" cy="292" r="4"/><circle cx="48" cy="216" r="4.5"/><circle cx="56" cy="224" r="4"/><circle cx="40" cy="228" r="4"/><circle cx="16" cy="204" r="4.5"/><circle cx="8" cy="214" r="4"/><circle cx="24" cy="216" r="4"/><circle cx="32" cy="272" r="4"/><circle cx="24" cy="284" r="4"/><circle cx="6" cy="266" r="4"/><circle cx="46" cy="294" r="4"/></g>
     <!-- bushes (mouse holes) -->
     <g transform="translate(14 700)"><ellipse cx="18" cy="6" rx="10" ry="6" fill="#2a3a22"/><circle cx="-6" cy="-20" r="34" fill="#4f7d43"/><circle cx="20" cy="-8" r="24" fill="#5f9150"/></g>
     <g transform="translate(392 660)"><ellipse cx="-20" cy="4" rx="10" ry="6" fill="#2a3a22"/><circle cx="6" cy="-22" r="34" fill="#4f7d43"/><circle cx="-20" cy="-8" r="22" fill="#5f9150"/></g>
@@ -769,7 +835,7 @@
   <!-- day / night -->
   <rect id="dusk" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#ff7a3c" opacity="0"/>
   <rect id="night" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#0b1238" opacity="0"/>
-  <circle id="lampGlow" class="nopt" cx="80" cy="110" r="230" fill="url(#glowG)" opacity="0"/>
+  <circle id="lampGlow" class="nopt" cx="74" cy="128" r="230" fill="url(#glowG)" opacity="0"/>
   <g id="fx"></g>
 </svg>
     <div id="fade"></div>
@@ -881,7 +947,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.9.0";
+const VERSION = "3.10.0";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -960,12 +1026,12 @@ const SPOT = {
   glass:  { x: 276, y: 496 },   // just behind the glass
 };
 const FLOOR = { x0: 60, x1: 340, y0: 560, y1: 650 };
-const GSPOT = { door: { x: 200, y: 506 } };
+const GSPOT = { door: { x: 121, y: 506 } };
 const LAWN = { x0: 70, x1: 330, y0: 560, y1: 700 };
 const BUSH = [{ x: 30, y: 704 }, { x: 374, y: 664 }];
 const CURTAIN = [
-  { base: { x: 160, y: 540 }, top: 330, el: 'curtainL', dmg: 'dmgL', x0: 134, x1: 192 },
-  { base: { x: 380, y: 540 }, top: 330, el: 'curtainR', dmg: 'dmgR', x0: 362, x1: 414 },
+  { base: { x: 152, y: 540 }, top: 330, el: 'curtainL', dmg: 'dmgL', x0: 127, x1: 176 },
+  { base: { x: 380, y: 540 }, top: 330, el: 'curtainR', dmg: 'dmgR', x0: 371, x1: 424 },
 ];
 const DAY_LEN = 170;            // seconds for a full day
 const EVIL_X = 230;             // where the evil cat sits behind the glass
@@ -1071,6 +1137,30 @@ function mk(tag, attrs, parent) {
   return e;
 }
 
+// ---------- bricks and floor (patterns, drawn once) ----------
+function buildPatterns() {
+  const bricks = (id, cols, rows, colors, mortar, gap) => {
+    const p = $(id), w = +p.getAttribute('width') / cols, h = +p.getAttribute('height') / rows;
+    mk('rect', { width: w * cols, height: h * rows, fill: mortar }, p);
+    for (let j = 0; j < rows; j++) for (let i = 0; i <= cols; i++) {   // one extra per row: odd rows are shifted half a brick
+      const c = colors[(i % cols * 7 + j * 5 + (i % cols) * j) % colors.length];
+      mk('rect', { x: (i - (j % 2) / 2) * w + gap / 2, y: j * h + gap / 2, width: w - gap, height: h - gap, fill: c }, p);
+    }
+  };
+  bricks('facadeB', 4, 6, ['#9a7f5e', '#8a6e54', '#a98b62', '#7d6350', '#94785a', '#b0935f', '#86694f'], '#6a5a4b', 1);
+  bricks('wallB', 4, 6, ['#a89a6c', '#9c8e66', '#b3a676', '#94885f', '#a39a68'], '#837a58', 1);
+  bricks('paveB', 4, 5, ['#a78a7b', '#9b7d70', '#b09485', '#a08575', '#957a6c'], '#83705f', 1.2);
+  // herringbone: planks of 3 x 1, in a tile of 6 x 6 (drawn with copies around it, so the tile repeats without seams)
+  const u = 12, wood = ['#c9beb0', '#bfb3a4', '#d0c6b9', '#b9ad9e', '#c4b8a8'], p = $('herring');
+  mk('rect', { width: 72, height: 72, fill: '#c4b9ab' }, p);
+  for (let j = 0; j < 6; j++) for (const ox of [-72, 0, 72]) for (const oy of [-72, 0, 72]) {
+    const st = { stroke: '#a3988a', 'stroke-width': 0.9 };
+    mk('rect', { x: j * u + ox, y: j * u + oy, width: 3 * u, height: u, fill: wood[j % 5], ...st }, p);
+    mk('rect', { x: (j + 3) * u + ox, y: (j - 2) * u + oy, width: u, height: 3 * u, fill: wood[(j + 2) % 5], ...st }, p);
+  }
+}
+buildPatterns();
+
 // ---------- christmas (decoration only) ----------
 function buildXmas() {
   if (!XMAS) return;
@@ -1090,13 +1180,13 @@ function buildXmas() {
       bulb(parent, x, yy + 2);
     }
   };
-  swoops($('rodLights'), 122, 418, 162, 24, 4, 5);
-  swoops($('houseLights'), 26, 374, 176, 18, 4, 5);
+  swoops($('rodLights'), 122, 418, 51, 24, 4, 5);
+  swoops($('houseLights'), 26, 374, 312, 18, 4, 5);
   // tree lights: a few rows on each tier
   const rows = [[-230, 6], [-200, 20], [-162, 24], [-138, 36], [-100, 30], [-68, 48]];
   for (const [y, hw] of rows) for (let x = -hw; x <= hw + 0.1; x += hw > 10 ? 12 : 6) bulb($('treeLights'), x + (Math.random() * 4 - 2), y + Math.random() * 6, 3);
-  $('xmasTree').setAttribute('display', 'inline'); $('plant').setAttribute('display', 'none');
-  $('xmasRod').setAttribute('display', 'inline'); $('xmasHouse').setAttribute('display', 'inline');
+  $('xmasTree').setAttribute('display', 'inline');
+  $('xmasRod').setAttribute('display', 'inline'); $('xmasHouse').setAttribute('display', 'inline'); $('xmasWreath').setAttribute('display', 'inline');
   document.title = 'Milou 🎄';
 }
 buildXmas();
@@ -1209,9 +1299,9 @@ function renderDayNight() {
   // lights
   const lampOn = k > 0.35;
   $('lampGlow').setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
-  $('bulb').setAttribute('fill', lampOn ? '#fff7b0' : '#e9e2c8');
-  for (const g of document.querySelectorAll('.gdGlass')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#a9c3cf');
-  for (const g of document.querySelectorAll('.hWin')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#d9e6ea');
+  $('bulb').setAttribute('fill', lampOn ? '#fff3a0' : '#ffd23c');
+  for (const g of document.querySelectorAll('.gdGlass')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#6f838c');
+  for (const g of document.querySelectorAll('.hWin')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#7f949d');
   for (const g of document.querySelectorAll('.nbWin')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#e6eef0');
 }
 
@@ -1223,7 +1313,7 @@ function showScene(name) {
   $('park').setAttribute('display', name === 'park' ? 'inline' : 'none');
   $('dream').setAttribute('display', name === 'dream' ? 'inline' : 'none');
   $('nightmare').setAttribute('display', name === 'nightmare' ? 'inline' : 'none');
-  $('stage').style.background = name === 'house' ? '#efe3cf' : name === 'dream' ? '#7b5bb4' : name === 'nightmare' ? '#1d1528' : '#8fbf6f';
+  $('stage').style.background = name === 'house' ? '#efebe4' : name === 'garden' ? '#8f7a6c' : name === 'dream' ? '#7b5bb4' : name === 'nightmare' ? '#1d1528' : '#8fbf6f';
 }
 let fading = false;
 function switchScene(name, mid) {
@@ -1289,9 +1379,9 @@ function renderCurtains() {
     const n = G.curtainDmg[i];
     for (let j = 0; j < n * 3; j++) {
       const x = c.x0 + 8 + ((j * 17) % (c.x1 - c.x0 - 16)), y = 300 + ((j * 53) % 170);
-      mk('path', { d: `M${x} ${y} l4 22 M${x + 6} ${y - 2} l4 24 M${x + 12} ${y} l3 20`, stroke: '#5a3340', 'stroke-width': 1.6, fill: 'none', opacity: .8 }, g);
+      mk('path', { d: `M${x} ${y} l4 22 M${x + 6} ${y - 2} l4 24 M${x + 12} ${y} l3 20`, stroke: '#4d463a', 'stroke-width': 1.6, fill: 'none', opacity: .8 }, g);
     }
-    if (n >= 2) mk('path', { d: `M${c.x0 + 4} 496 l8 -16 l6 12 l7 -18 l6 14 l8 -12 l5 20 Z`, fill: '#efe3cf' }, g);
+    if (n >= 2) mk('path', { d: `M${c.x0 + 4} 496 l8 -16 l6 12 l7 -18 l6 14 l8 -12 l5 20 Z`, fill: '#d3ccc1' }, g);
   });
 }
 function drawMouse(g) {
@@ -2260,13 +2350,13 @@ function tapAt(id) {
     if (cat.req === 'in') {
       if (cat.hasMouse) {
         clearRequest(); cat.hasMouse = false;
-        addScore(-20, 200, 320, L('muis mee naar binnen! 🐭', 'mouse brought inside! 🐭'));
+        addScore(-20, GSPOT.door.x, 320, L('muis mee naar binnen! 🐭', 'mouse brought inside! 🐭'));
         addMood(-5);
         goInside(true);
       } else {
-        const b = clearRequest(); addScore(PTS.door + b, 200, 320, '🏠'); addMood(5); goInside(false);
+        const b = clearRequest(); addScore(PTS.door + b, GSPOT.door.x, 320, '🏠'); addMood(5); goInside(false);
       }
-    } else { G.gdOpen = 1; sDoor(); floatText(200, 320, L('Milou speelt nog buiten 🌳', 'Milou is still playing outside 🌳'), '#fff8ee'); }
+    } else { G.gdOpen = 1; sDoor(); floatText(GSPOT.door.x, 320, L('Milou speelt nog buiten 🌳', 'Milou is still playing outside 🌳'), '#fff8ee'); }
   } else if (id === "basket") {
     if (cat.act === "sleep") floatText(80, 545, L("sst, ze slaapt 💤", "shh, she's asleep 💤"), "#6d5a4a");
     else floatText(80, 545, L("het mandje van Milou 🧺", "Milou's bed 🧺"), "#6d5a4a");
@@ -2634,17 +2724,16 @@ function render(now) {
 
   // doors
   const openD = G.doorOpen > 0;
-  $('leafL').setAttribute('transform', openD ? 'translate(190 0) skewY(10) scale(0.2 1) translate(-190 0)' : '');
-  $('leafR').setAttribute('transform', openD ? 'translate(362 0) skewY(-10) scale(0.2 1) translate(-362 0)' : '');
+  $('leafL').setAttribute('transform', openD ? 'translate(188 0) skewY(10) scale(0.2 1) translate(-188 0)' : '');
+  $('leafR').setAttribute('transform', openD ? 'translate(364 0) skewY(-10) scale(0.2 1) translate(-364 0)' : '');
   const gd = G.gdOpen > 0;
-  const gl = document.querySelectorAll('.gdGlass');
-  gl[0].setAttribute('transform', gd ? 'translate(157 0) scale(0.25 1) translate(-157 0)' : '');
-  gl[1].setAttribute('transform', gd ? 'translate(243 0) scale(0.25 1) translate(-243 0)' : '');
+  $('gdL').setAttribute('transform', gd ? 'translate(73 0) scale(0.25 1) translate(-73 0)' : '');
+  $('gdR').setAttribute('transform', gd ? 'translate(169 0) scale(0.25 1) translate(-169 0)' : '');
 
   // evil cat
   if (G.evil) {
     const e = G.evil;
-    $('evil').setAttribute('transform', `translate(${e.x.toFixed(1)} 494) scale(0.55)`);
+    $('evil').setAttribute('transform', `translate(${e.x.toFixed(1)} 478) scale(0.55)`);
     $('evilEyes').setAttribute('opacity', (Math.sin(t * 9) > -0.2 ? 1 : 0.15));
   }
 
