@@ -28,8 +28,13 @@
   #hud button { background:none; border:0; color:var(--cream); font-size:21px; padding:0 2px; cursor:pointer; line-height:1; }
   #shopBtn { background:#e9806e !important; border-radius:10px !important; padding:3px 8px !important; font-size:18px !important; }
   @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.18); box-shadow:0 0 0 4px rgba(242,201,76,.6); } }
+  #shopArrow { position:absolute; top:4px; right:8px; z-index:2; border:0; background:none; padding:0; font:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:flex-end; animation:blink 1s ease-in-out infinite; }
+  #shopArrow[hidden] { display:none; }
+  #shopArrow svg { width:40px; height:44px; display:block; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+  #shopArrow span { background:#d3281e; color:#fff; font-weight:700; font-size:14px; line-height:1.25; padding:5px 10px; border-radius:10px; border:2px solid #fff; margin-top:2px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  @keyframes blink { 0%,100% { opacity:1; transform:translateY(0); } 50% { opacity:.35; transform:translateY(5px); } }
   #shopBtn.pulse { animation:pulse .9s ease-in-out infinite; }
-  .stat.empty { color:#ff8f7a; }
+  .stat.empty { background:#d3281e; color:#fff; border-radius:7px; padding:1px 6px; }
   .shopList { display:flex; flex-direction:column; gap:8px; margin:10px 0 4px; text-align:left; }
   .shopItem { display:flex; align-items:center; gap:10px; background:#fff; border-radius:14px; padding:8px 10px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
   .shopItem .ico { font-size:30px; width:40px; text-align:center; }
@@ -150,6 +155,7 @@
       <path d="M0 18 H26 M0 40 H26" stroke="#e9e2d6" stroke-width="5"/>
       <path d="M6 56 V9 L13 1 L20 9 V56 Z" fill="#fbf8f1" stroke="#ddd4c4" stroke-width="1"/>
     </pattern>
+    <linearGradient id="spotG" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="300"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".6"/><stop offset=".4" stop-color="#ffdf98" stop-opacity=".2"/><stop offset="1" stop-color="#ffdf98" stop-opacity="0"/></linearGradient>
     <radialGradient id="glowG">
       <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffcf70" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/>
     </radialGradient>
@@ -161,10 +167,6 @@
     <pattern id="wallB" width="56" height="30" patternUnits="userSpaceOnUse"></pattern>
     <pattern id="paveB" width="80" height="40" patternUnits="userSpaceOnUse"></pattern>
     <pattern id="herring" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="translate(200 500) scale(1.25 .72) rotate(45)"></pattern>
-    <pattern id="slabs" width="58" height="34" patternUnits="userSpaceOnUse">
-      <rect width="58" height="34" fill="#9aa08c"/><rect x="29" width="29" height="17" fill="#a2a794"/><rect y="17" width="29" height="17" fill="#93997f"/>
-      <path d="M0 .5H58M0 17.5H58M.5 0V34M29.5 0V34" stroke="#7b8268" stroke-width="1.6"/>
-    </pattern>
     <pattern id="tiles" width="22" height="16" patternUnits="userSpaceOnUse">
       <rect width="22" height="16" fill="#6b5a5c"/><rect width="11" height="8" fill="#7d5a54"/><rect x="11" y="8" width="11" height="8" fill="#5f5f6b"/>
       <path d="M0 6 Q5.5 11 11 6 T22 6 M0 14 Q5.5 19 11 14 T22 14" stroke="#40383d" stroke-width="1.8" fill="none"/>
@@ -558,10 +560,8 @@
       <path d="M26 312 Q69 330 113 312 Q156 330 200 312 Q244 330 287 312 Q331 330 374 312" stroke="#2f5a34" stroke-width="1.5" fill="none"/>
       <g id="houseLights"></g>
     </g>
-    <!-- paving: red-brown bricks, mossy slabs on the right -->
+    <!-- paving: the same red-brown bricks everywhere -->
     <rect x="-800" y="484" width="2000" height="1100" fill="url(#paveB)"/>
-    <path d="M222 484 H1200 V1584 H420 Z" fill="url(#slabs)"/>
-    <g fill="#7f9a5c" opacity=".45"><ellipse cx="60" cy="560" rx="20" ry="3"/><ellipse cx="180" cy="640" rx="26" ry="3.5"/><ellipse cx="300" cy="600" rx="28" ry="4"/><ellipse cx="110" cy="712" rx="24" ry="3.5"/><ellipse cx="330" cy="742" rx="30" ry="4"/></g>
     <!-- the gardens of the neighbours, behind the walls -->
     <path d="M-800 484 H-160 L-800 807 Z M1200 484 H560 L1200 807 Z" fill="url(#lawn)"/>
     <path class="wetCover" d="M-800 484 H1200 V1584 H-800 Z" fill="#1d2733"/>
@@ -875,9 +875,15 @@
   <rect id="dusk" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#ff7a3c" opacity="0"/>
   <rect id="night" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#0b1238" opacity="0"/>
   <circle id="lampGlow" class="nopt" cx="74" cy="128" r="230" fill="url(#glowG)" opacity="0"/>
+  <!-- light of the ceiling spots, on together with the lamp -->
+  <g id="spotGlow" class="nopt" opacity="0">
+    <path fill="url(#spotG)" d="M-167 21 L-212 300 H-108 L-153 21 Z M-57 21 L-102 300 H2 L-43 21 Z M35 21 L-10 300 H94 L49 21 Z M143 21 L98 300 H202 L157 21 Z M251 21 L206 300 H310 L265 21 Z M359 21 L314 300 H418 L373 21 Z M473 21 L428 300 H532 L487 21 Z M583 21 L538 300 H642 L597 21 Z"/>
+    <g fill="#fff6d2"><ellipse cx="-160" cy="20" rx="8" ry="3"/><ellipse cx="-50" cy="20" rx="8" ry="3"/><ellipse cx="42" cy="20" rx="8" ry="3"/><ellipse cx="150" cy="20" rx="8" ry="3"/><ellipse cx="258" cy="20" rx="8" ry="3"/><ellipse cx="366" cy="20" rx="8" ry="3"/><ellipse cx="480" cy="20" rx="8" ry="3"/><ellipse cx="590" cy="20" rx="8" ry="3"/></g>
+  </g>
   <g id="fx"></g>
 </svg>
     <div id="fade"></div>
+    <button id="shopArrow" hidden><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 L38 22 H28 V42 H12 V22 H2 Z" fill="#e3271c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><span id="shopArrowTxt"></span></button>
 
     <div class="overlay" id="startScreen">
       <div class="card">
@@ -897,7 +903,7 @@
         <ul>
           <li>🐟 Tik op het <b>etensbakje</b> (kost 1 🥫), 💧 op het <b>waterbakje</b></li>
           <li>🧹 Ze gaat alleen op een <b>schone kattenbak</b>: tik er na elke keer op om hem schoon te maken (kost 1 🪨)</li>
-          <li>🧶 Heb je speeltjes gekocht? Wil ze spelen, tik dan op het <b>speeltje</b> in haar ballon</li>
+          <li>🧶 Heb je speeltjes gekocht? Wil ze spelen, tik dan op het <b>speeltje</b> in haar ballon. Je mag ook zelf op een speeltje tikken; na het spelen rust ze 30 seconden</li>
           <li>🚪 Miauwt ze bij de glazen deur? <b>Doe de deur open</b></li>
           <li>😈 Zit er een <b>evil cat</b> achter het glas? <b>Tik op de deur</b> om hem weg te jagen</li>
           <li>🌙 's Avonds krijgt ze soms de <b>zoomies</b>. Rent ze naar de <b>gordijnen</b> (⚠️)? <b>Tik snel op Milou</b></li>
@@ -925,7 +931,7 @@
         <ul>
           <li>🐟 Tap the <b>food bowl</b> (costs 1 🥫), 💧 the <b>water bowl</b></li>
           <li>🧹 She only uses a <b>clean litter box</b>: tap it after every visit to clean it (costs 1 🪨)</li>
-          <li>🧶 Bought toys? When she wants to play, tap the <b>toy</b> in her speech bubble</li>
+          <li>🧶 Bought toys? When she wants to play, tap the <b>toy</b> in her speech bubble. You can also tap a toy yourself; after playing she rests for 30 seconds</li>
           <li>🚪 Meowing at the glass door? <b>Open the door</b></li>
           <li>😈 An <b>evil cat</b> behind the glass? <b>Tap the door</b> to chase him off</li>
           <li>🌙 In the evening she sometimes gets the <b>zoomies</b>. Running for the <b>curtains</b> (⚠️)? <b>Tap Milou quickly</b></li>
@@ -996,7 +1002,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.12.0";
+const VERSION = "3.13.0";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -1327,7 +1333,7 @@ function newGame() {
     x: 200, y: 610, s: 1, loc: 'in', act: 'idle', path: null, onArrive: null, speed: 120,
     timer: 1.5, req: null, reqT: 0, meowT: 0, mouthT: 0, blinkT: 2, jump: 0, opacity: 1,
     need: { hunger: rnd(35, 55), thirst: rnd(10, 35), play: 0, pee: rnd(10, 40), out: rnd(25, 45) },
-    outT: 0, napped: false, napT: -99, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0,
+    outT: 0, napped: false, napT: -99, hasMouse: false, holdT: 0, warn: false, curtain: 0, zoomT: 0, curtainAt: -1, angryT: 0, restT: 0,
   };
   resetPark();
   showScene('house');
@@ -1377,7 +1383,7 @@ function placeBody(id, up, drop, x) {
 }
 function renderDayNight() {
   if (G.scene === 'dream' || G.scene === 'nightmare') {  // a dream has its own sky
-    for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
+    for (const id of ['night', 'dusk', 'lampGlow', 'spotGlow']) $(id).setAttribute('opacity', 0);
     return;
   }
   const f = dayF(), d = darkness(f), w = warmth(f), k = d / 0.55;
@@ -1404,7 +1410,7 @@ function renderDayNight() {
   renderClock();
   // lights
   const lampOn = k > 0.35;
-  $('lampGlow').setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
+  for (const id of ['lampGlow', 'spotGlow']) $(id).setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
   $('bulb').setAttribute('fill', lampOn ? '#fff3a0' : '#ffd23c');
   for (const g of document.querySelectorAll('.gdGlass')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#6f838c');
   for (const g of document.querySelectorAll('.hWin')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#7f949d');
@@ -1421,6 +1427,7 @@ function showScene(name) {
   $('nightmare').setAttribute('display', name === 'nightmare' ? 'inline' : 'none');
   $('stage').style.background = name === 'house' ? '#efebe4' : name === 'garden' ? '#8f7a6c' : name === 'dream' ? '#7b5bb4' : name === 'nightmare' ? '#1d1528' : '#8fbf6f';
 }
+let viewBottom = 760;            // lowest visible y in the drawing (see fitScene)
 let fading = false;
 function switchScene(name, mid) {
   fading = true;
@@ -1501,6 +1508,19 @@ function drawMouse(g) {
 drawMouse($('houseMouse').querySelector('.mouseG'));
 
 function fmtTime(sec) { const s = Math.floor(sec); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+// a red blinking arrow to the shop button when food or litter has run out
+function showShopArrow() {
+  const out = SHOP.filter(it => G.stock[it.id] === 0), el = $('shopArrow');
+  el.hidden = !(running && !shopOpen && out.length && (G.scene === 'house' || G.scene === 'garden'));
+  if (el.hidden) return;
+  const names = { food: L('Voer', 'Food'), grit: L('Grit', 'Litter') };
+  const what = out.length > 1 ? L('Voer en grit zijn op!', 'Out of food and litter!') : L(names[out[0].id] + ' is op!', 'Out of ' + names[out[0].id].toLowerCase() + '!');
+  const short = Math.min(...out.map(it => it.price)) - G.coins;
+  const txt = what + (short > 0 ? L(` Nog ${short} 🪙 nodig`, ` ${short} 🪙 to go`) : L(' Koop bij 🛒', ' Buy at 🛒'));
+  if ($('shopArrowTxt').textContent !== txt) $('shopArrowTxt').textContent = txt;
+  const b = $('shopBtn').getBoundingClientRect(), s = $('stage').getBoundingClientRect();     // the arrow points at the middle of the button
+  el.firstElementChild.style.marginRight = Math.max(0, s.right - 8 - (b.left + b.width / 2) - 20) + 'px';
+}
 function updateHud() {
   const left = Math.max(0, GOAL - G.score);
   $('goal').textContent = left > 0 ? L('⭐ nog ' + left, '⭐ ' + left + ' left') : L('⭐ klaar!', '⭐ done!');
@@ -1515,6 +1535,7 @@ function updateHud() {
   $('clock').textContent = inPark ? clockText().split(' ')[0] + L(' pauze', ' pause') : clockText();
   // nudge towards the shop when you have run out of something you need
   $('shopBtn').classList.toggle('pulse', running && (G.stock.food === 0 || G.stock.grit === 0));
+  showShopArrow();
   const f = $('moodFill');
   f.style.width = G.mood + '%';
   f.style.backgroundColor = G.mood > 60 ? '#5aa469' : G.mood > 30 ? '#e0a83a' : '#d9534f';
@@ -1555,17 +1576,20 @@ function buy(id) {
 function openShop() {
   if (!running) return;
   audio();
-  shopOpen = true; renderShop();
+  shopOpen = true; renderShop(); showShopArrow();
   $('shopScreen').hidden = false;
 }
 function closeShop() { shopOpen = false; $('shopScreen').hidden = true; lastT = performance.now(); }
 $('shopBtn').addEventListener('click', e => { e.stopPropagation(); openShop(); });
+$('shopArrow').addEventListener('click', e => { e.stopPropagation(); openShop(); });
 $('shopClose').addEventListener('click', closeShop);
 
 // ---------- cat basics ----------
 const REQ_ICON = { food: '🐟', water: '💧', play: '🧶', out: '🚪', in: '🏠', clean: '🧹' };
+const PLAY_REST = 30;           // seconds of rest after playing
 const ownedToys = () => Object.keys(TOYS).filter(k => G.owned[k]);
 function walkTo(spot, onArrive, speed) {
+  cat.toPlay = false;
   cat.act = 'walk'; cat.path = { x: spot.x, y: spot.y }; cat.onArrive = onArrive; cat.speed = speed || 120;
 }
 function request(kind) { cat.act = 'wait'; cat.req = kind; cat.reqT = 0; cat.meowT = 0.2; }
@@ -1587,7 +1611,7 @@ function decide() {
   const night = G.phase === 'avond' || G.phase === 'nacht';
   if (Math.random() < (night ? 0.06 : 0.025) && G.t > 20) { goCurtain(); return; }
   const cand = [
-    ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', ownedToys().length ? n.play : 0],
+    ['pee', n.pee], ['thirst', n.thirst], ['hunger', n.hunger], ['out', n.out], ['play', ownedToys().length && G.t >= cat.restT ? n.play : 0],
   ].filter(([, v]) => v >= 70).sort((a, b) => b[1] - a[1]);
   if (!cand.length) {
     const napChance = ((G.phase === "nacht") ? 0.6 : (G.phase === "avond" ? 0.45 : 0.3)) * (G.owned.basket ? 1.5 : 1);
@@ -1633,7 +1657,7 @@ function finishAct() {
   if (a === 'eat') { G.food = Math.max(0, G.food - 1); cat.need.hunger = 0; addScore(PTS.eat, null, null, '😋'); addMood(6); }
   else if (a === 'drink') { G.water = Math.max(0, G.water - 1); cat.need.thirst = 0; addScore(PTS.drink, null, null, '💧'); addMood(6); }
   else if (a === 'litter') { G.litter++; cat.need.pee = 0; addMood(3); }
-  else if (a === 'play') { cat.need.play = 0; addMood(10); }
+  else if (a === 'play') { cat.need.play = 0; cat.restT = G.t + PLAY_REST; addMood(10); }
   renderStatic(); idle();
 }
 
@@ -1641,7 +1665,7 @@ function finishAct() {
 function startZoomies() {
   cat.napped = false;
   cat.req = null; cat.warn = false;
-  cat.act = "zoomies"; cat.zoomT = rnd(6, 8.5); cat.zoomE = 0; cat.path = null;
+  cat.toPlay = false; cat.act = "zoomies"; cat.zoomT = rnd(6, 8.5); cat.zoomE = 0; cat.path = null;
   cat.curtainAt = Math.random() < 0.8 ? rnd(2, 4.5) : -1;
   meow(false, true); setTimeout(() => running && meow(false, true), 700);
   floatText(200, 470, 'ZOOMIES! 💨', '#e9806e');
@@ -1709,7 +1733,7 @@ function arriveHouse() {
 }
 
 // ---------- playground (bonus: no points, the clock and Milou's needs stand still) ----------
-const PK = { pivots: [135, 265], pivotY: 256, rope: 200, up: -70, see: { x: 240, y: 631, arm: 94, dx: 10, dy: 54 }, sign: { x: 116, y: 742 }, gardenSign: { x: 312, y: 582 },
+const PK = { pivots: [135, 265], pivotY: 256, rope: 200, up: -70, see: { x: 240, y: 631, arm: 94, dx: 10, dy: 54 }, sign: { x: 116, y: 742 },
   rest: [{ x: 245, y: 585 }, { x: 335, y: 585 }], land: { 443: 476, 626: 648, 723: 742 } };   // land: where they step down (by depth of what they sit on)
 const om = { x: 450, y: 600, st: 'idle', ps: 0.65, rot: 0, mouthT: 0, blinkT: 3 };   // O'Malley
 let P = null;                                                                       // playground state
@@ -1719,6 +1743,8 @@ function omSay(txt) {
   om.mouthT = 0.7; omalleySound();
   floatText(om.x, om.y - 150 * om.ps, txt || 'Mauw!', '#b5601c');
 }
+// just below the edge of the screen, so that all of her is out of sight
+const belowView = () => viewBottom + 190;
 function goPark() {
   if (cat.loc !== 'garden' || !['gIdle', 'walk', 'wait', 'stalk', 'pounce', 'chase'].includes(cat.act)) return;
   const no = txt => floatText(200, 470, txt, '#6d5a4a');
@@ -1727,7 +1753,7 @@ function goPark() {
   if (G.gm) { no(L('eerst de muis! 🐭', 'the mouse first! 🐭')); return; }
   cat.backOutT = cat.req === 'in' ? 2 : Math.max(cat.outT, 2);     // afterwards she still wants to go in
   cat.req = null; cat.reqT = 0; cat.onArrive = null;
-  cat.act = 'toPark'; cat.path = { ...PK.gardenSign }; cat.speed = 150;
+  cat.act = 'toPark'; cat.path = { x: clamp(cat.x, 150, 250), y: belowView() }; cat.speed = 210;    // out of the garden, towards you
   blip([520, 660, 880], 'triangle', 0.08, 0.12);
 }
 function clearGardenAnimals() {
@@ -1740,10 +1766,10 @@ function enterPark() {
     clearGardenAnimals();
     $('parkLayer').appendChild(catEl);
     P = { t: 0, mode: 'free', left: 7, last: '', amp: [0, 0], ang: [0, 0], ph: 0, tilt: -11, sph: 0, boost: 0, omHere: false, leaving: 0 };
-    Object.assign(cat, { loc: 'park', act: 'park', opacity: 1, x: -20, y: 650, rot: 0, z: null, ps: parkScale(650) });
+    Object.assign(cat, { loc: 'park', act: 'park', opacity: 1, x: 200, y: belowView(), rot: 0, z: null, ps: parkScale(760) });
     Object.assign(om, { x: 450, y: 585, st: 'away', rot: 0, z: null, ps: parkScale(585) });
     $('omalley').setAttribute('display', 'none');
-    go(cat, PK.rest[0], 140);
+    go(cat, PK.rest[0], 200);
     updateHud();
   });
 }
@@ -1845,9 +1871,9 @@ function backToGarden() {
   switchScene('garden', () => {
     gardenLayer.appendChild(catEl);
     resetPark();
-    Object.assign(cat, { loc: 'garden', act: 'gIdle', opacity: 1, x: PK.gardenSign.x, y: PK.gardenSign.y, outT: cat.backOutT, path: null });
+    Object.assign(cat, { loc: 'garden', act: 'gIdle', opacity: 1, x: 200, y: belowView(), outT: cat.backOutT, path: null });
     G.birdT = rnd(2, 4);
-    walkTo({ x: rnd(130, 230), y: rnd(600, 660) }, () => idle(1), 110);
+    walkTo({ x: rnd(130, 230), y: rnd(600, 660) }, () => idle(1), 190);
     updateHud();
   });
 }
@@ -1880,7 +1906,7 @@ function updatePark(dt) {
   if (!P) return;
   P.t += dt;
   if (!P.omHere && !P.leaving && P.t > 1.6) omArrives();
-  if (P.leaving === 2) { P.byeT -= dt; if (P.byeT <= 0) { P.leaving = 3; backToGarden(); } }
+  if (P.leaving === 2) { P.byeT -= dt; if (P.byeT <= 0) { P.leaving = 3; go(cat, { x: cat.x, y: belowView() }, 210, backToGarden); } }
   P.boost = Math.max(0, P.boost - dt * 0.3);
   const both = pals().every(a => a.st === 'on');
 
@@ -2440,11 +2466,19 @@ function tapAt(id) {
     if (cat.act === "sleep") { floatText(T.fx.x, T.fx.y, L("ze slaapt 💤", "she's asleep 💤"), "#6d5a4a"); return; }
     if (cat.req === 'play') {
       const b = clearRequest(); addScore(T.pts + b, T.fx.x, T.fx.y, T.icon); addMood(4);
-      cat.toy = id; walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 3; }, 160);
-    } else if (cat.loc === 'in' && (cat.act === 'idle' || cat.act === 'walk') && !cat.warn && cat.need.play > 35) {
-      cat.toy = id; walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 2.5; });
+      cat.toy = id; walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 3; }, 160); cat.toPlay = true;
+    } else if (cat.act === 'play' || cat.toPlay) {
+      floatText(T.fx.x, T.fx.y, L('ze speelt al 😺', "she's already playing 😺"), '#6d5a4a');
+    } else if (G.t < cat.restT) {            // she always answers, but needs a rest after playing
+      const s = Math.ceil(cat.restT - G.t);
+      floatText(T.fx.x, T.fx.y, L(`nog ${s} sec. uitrusten 😽`, `resting, ${s} more sec 😽`), '#6d5a4a');
+    } else if (cat.act === 'wait' && cat.req) {
+      floatText(T.fx.x, T.fx.y, L('eerst ', 'first ') + REQ_ICON[cat.req], '#6d5a4a');
+    } else if (cat.loc === 'in' && (cat.act === 'idle' || cat.act === 'walk') && !cat.warn && !G.evil) {
+      cat.napped = false; cat.toy = id;
+      walkTo(T.spot, () => { cat.act = 'play'; cat.timer = 2.5; }, 180); cat.toPlay = true;
       addScore(PTS.clump, T.fx.x, T.fx.y, T.icon);
-    } else floatText(T.fx.x, T.fx.y, L('geen zin 😼', 'not in the mood 😼'), '#6d5a4a');
+    } else floatText(T.fx.x, T.fx.y, L('nu even niet 😼', 'not right now 😼'), '#6d5a4a');
   } else if (id === 'door') {
     if (G.evil && G.evil.state !== 'out') { chaseEvil(); return; }
     G.doorOpen = 1.6; sDoor();
@@ -2559,7 +2593,7 @@ function update(dt) {
       if (cat.timer <= 0) decide();
       break;
     case 'walk':
-      if (stepWalk(dt)) { const f = cat.onArrive; cat.onArrive = null; idle(0.5); if (f) f(); }
+      if (stepWalk(dt)) { cat.toPlay = false; const f = cat.onArrive; cat.onArrive = null; idle(0.5); if (f) f(); }
       break;
     case 'eat': case 'drink': case 'litter': case 'play':
       cat.timer -= dt; if (cat.timer <= 0) finishAct();
@@ -2995,7 +3029,7 @@ function endScreen() {
 // ---------- the ending: Milou dances when you win, and walks off in a huff when you lose ----------
 let fin = null;
 function finale(kind, done) {
-  running = false; shopOpen = false; $('shopScreen').hidden = true;
+  running = false; shopOpen = false; $('shopScreen').hidden = true; $('shopArrow').hidden = true;
   cat.req = null; cat.warn = false; cat.hasMouse = false; cat.path = null;
   if (G.evil) { G.evil = null; $('evil').setAttribute('display', 'none'); }
   fin = { kind, t: 0, done, walk: false, dir: 1, beat: 0 };
@@ -3071,6 +3105,7 @@ function fitScene() {
   let vx = 0, vy = 0, vw = W, vh = H;
   if (a > W / H) { vw = H * a; vx = (W - vw) / 2; }
   else { vh = W / a; vy = -(vh - H) * 0.7; }
+  viewBottom = vy + vh;
   wxView = [Math.floor(vx), Math.ceil(vx + vw)];
   for (const id of ['nbUp', 'nbLow']) $(id).setAttribute('display', vw > 402 ? 'inline' : 'none');   // the neighbours only show on a wide screen
   svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
@@ -3105,6 +3140,8 @@ if (TEST_SCENE) {
     'huis-nacht': () => A.setTime(0.75),
     'winkel': () => { G.coins = 1000; updateHud(); openShop(); },
     'alles-gekocht': () => { for (const k in G.owned) G.owned[k] = true; G.coins = 500; renderOwned(); updateHud(); },
+    'spelen': () => { for (const k in TOYS) G.owned[k] = true; renderOwned(); },
+    'voer-op': () => { G.stock.food = 0; G.coins = 60; updateHud(); },
     'kattenbak': () => { G.litter = 1; renderStatic(); walkTo(SPOT.litter, () => request('clean')); },
     'evil-cat': () => { G.t = 20; spawnEvil(); },
     'zoomies': () => { A.setTime(0.55); later(300, startZoomies); },

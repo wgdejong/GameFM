@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.12.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.13.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -30,7 +30,7 @@ Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je
 |---|---|
 | 🐟 Milou miauwt bij het etensbakje | Tik op het **etensbakje** (kost 1 🥫) |
 | 💧 Milou miauwt bij het waterbakje | Tik op het **waterbakje** |
-| 🧶 Ze wil spelen (alleen als je speeltjes hebt) | Tik op het **speeltje** uit haar ballon |
+| 🧶 Ze wil spelen (alleen als je speeltjes hebt) | Tik op het **speeltje** uit haar ballon. Je mag ook zelf op een speeltje tikken (+5); na het spelen rust ze 30 seconden |
 | 🧹 Milou is op de kattenbak geweest | Tik op de **kattenbak** (kost 1 🪨, +35). Ze gaat alleen op een schone bak |
 | 🚪 Ze miauwt voor de glazen tuindeur | Tik op de **deur**: ze gaat de tuin in |
 | 😈 Er zit een **evil cat** achter het glas en Milou springt boos tegen de deur | Tik op de **deur** om hem weg te jagen |
@@ -100,6 +100,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.13.0** — De hele tuin heeft dezelfde rode klinkers. Tik zelf op een speeltje en Milou komt spelen; daarna rust ze minstens 30 seconden. De spotjes in het plafond gaan 's avonds aan, samen met de lamp. Naar de speeltuin loopt ze aan de onderkant de tuin uit, en zo komt ze ook terug. Is het voer of grit op, dan wijst een rode knipperende pijl naar de winkel.
 - **3.12.0** — Het spel vraagt aan het begin je naam; win je, dan staat je tijd meteen op de ranglijst. Je kunt ook anoniem spelen, dan kom je er niet op. Nieuwe beheerpagina (`/game/beheer/`) om namen op de ranglijst aan te passen, te verwijderen of te blokkeren.
 - **3.11.0** — Op een groot scherm zie je de huizen en tuinen van de buren. Buiten regent het af en toe; rond kerst sneeuwt het en blijft de sneeuw liggen. Je ziet het weer ook door de ramen en in de speeltuin.
 - **3.10.0** — Huiskamer en tuin opnieuw getekend naar het echte huis: openslaande deuren met zijramen, linnen gordijnen, bollamp, keukenblok en visgraatvloer; buiten de bakstenen achtergevel met zonnescherm, balkonmuur, dakkapellen en zonnepanelen, en bestrating in plaats van gras.
