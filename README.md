@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.13.1** (staat ook op het startscherm van het spel).
+Huidige versie: **3.14.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -54,14 +54,14 @@ Gaat Milou naar buiten, dan wisselt het beeld naar de tuin. Achter haar zie je h
 
 ## In de speeltuin 🛝
 
-Tik in de tuin op het bordje **Speeltuin**. Kater **O'Malley** komt er dan ook aanlopen. Dit is een extraatje: je krijgt er geen punten, en de stopwatch en de behoeften van Milou staan stil. Het is er altijd zonnig.
+Tik in de tuin op het bordje **Speeltuin**. Kater **O'Malley** komt er dan ook aanlopen. Dit is een extraatje: de stopwatch en de behoeften van Milou staan stil, en je verdient er hooguit **25 punten per spel** (ook als je vaker teruggaat). Alleen spelletjes die je zelf kiest geven punten. Het is er altijd zonnig.
 
 | Wat je doet | Wat er gebeurt |
 |---|---|
-| Tik op de **schommels** | Ze gaan samen schommelen; nog eens tikken is een duwtje |
-| Tik op de **wip** | Ze gaan samen op de wip; nog eens tikken en het gaat sneller |
-| Tik op de **glijbaan** | Ze gaan om de beurt naar beneden; nog eens tikken geeft extra beurten |
-| Tik op het **gras** | Ze spelen tikkertje, ook als ze op de schommels of de wip zitten |
+| Tik op de **schommels** | Ze gaan samen schommelen (+5); nog eens tikken is een duwtje (+1) |
+| Tik op de **wip** | Ze gaan samen op de wip (+5); nog eens tikken en het gaat sneller (+1) |
+| Tik op de **glijbaan** | Ze gaan om de beurt naar beneden (+2 als Milou glijdt); nog eens tikken geeft extra beurten |
+| Tik op het **gras** | Ze spelen tikkertje (+2 per tikkie), ook als ze op de schommels of de wip zitten |
 | Tik op het bordje **Naar huis** | Milou gaat terug naar de tuin |
 
 Doe je niets, dan kiezen ze zelf iets. Is Milou bezig met een vogel of muis, dan moet dat eerst klaar zijn.
@@ -100,6 +100,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.14.0** — Spelen in de speeltuin levert punten op, met een maximum van 25 per spel.
 - **3.13.1** — De spotjes in het plafond blijven toch uit; alleen de lamp gaat 's avonds aan.
 - **3.13.0** — De hele tuin heeft dezelfde rode klinkers. Tik zelf op een speeltje en Milou komt spelen; daarna rust ze minstens 30 seconden. De spotjes in het plafond gaan 's avonds aan, samen met de lamp. Naar de speeltuin loopt ze aan de onderkant de tuin uit, en zo komt ze ook terug. Is het voer of grit op, dan wijst een rode knipperende pijl naar de winkel.
 - **3.12.0** — Het spel vraagt aan het begin je naam; win je, dan staat je tijd meteen op de ranglijst. Je kunt ook anoniem spelen, dan kom je er niet op. Nieuwe beheerpagina (`/game/beheer/`) om namen op de ranglijst aan te passen, te verwijderen of te blokkeren.

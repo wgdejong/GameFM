@@ -908,7 +908,7 @@
           <li>🐦 Landt er een <b>vogeltje</b>? Tik er binnen <b>5 seconden</b> op</li>
           <li>🐭 Heeft Milou een <b>muis</b>? <b>Laat haar niet binnen</b> tot ze hem loslaat!</li>
           <li>🏠 Zit ze voor de tuindeur te miauwen? Tik op de <b>deur</b></li>
-          <li>🛝 Tik op het bordje <b>Speeltuin</b> en speel met kater <b>O'Malley</b>: schommelen, wippen, glijden en tikkertje (tik op het gras). Je tijd staat daar stil en je krijgt er geen punten</li>
+          <li>🛝 Tik op het bordje <b>Speeltuin</b> en speel met kater <b>O'Malley</b>: schommelen, wippen, glijden en tikkertje (tik op het gras). Je tijd staat daar stil en je verdient er samen hooguit <b>25 punten</b> per spel</li>
         </ul>
         <p style="font-size:14.5px">Laat je haar te lang wachten, dan krijg je minpunten en wordt ze ontevreden. Is ze helemaal ontevreden, dan is het <b>game over</b>.</p>
         </div>
@@ -936,7 +936,7 @@
           <li>🐦 A <b>bird</b> lands? Tap it within <b>5 seconds</b></li>
           <li>🐭 Has Milou caught a <b>mouse</b>? <b>Don't let her in</b> until she drops it!</li>
           <li>🏠 Meowing at the garden door? Tap the <b>door</b></li>
-          <li>🛝 Tap the <b>Playground</b> sign and play with tomcat <b>O'Malley</b>: swing, see-saw, slide and tag (tap the grass). The clock stops there and you don't score points</li>
+          <li>🛝 Tap the <b>Playground</b> sign and play with tomcat <b>O'Malley</b>: swing, see-saw, slide and tag (tap the grass). The clock stops there and you can earn up to <b>25 points</b> per game</li>
         </ul>
         <p style="font-size:14.5px">Keep her waiting too long and you lose points and she gets unhappy. Once she's completely unhappy, it's <b>game over</b>.</p>
         </template>
@@ -996,7 +996,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.13.1";
+const VERSION = "3.14.0";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -1037,7 +1037,9 @@ const XMAS = (() => {
 })();
 // points for good care
 const PTS = { request: 30, eat: 15, drink: 15, door: 30, bird: 18, evil: 18, curtain: 12, clump: 5, clean: 35,
-              sleepFloor: 10, sleepBasket: 22, mouseDrop: 22, houseMouse: 12, mouseRun: 8 };
+              sleepFloor: 10, sleepBasket: 22, mouseDrop: 22, houseMouse: 12, mouseRun: 8,
+              ride: 5, push: 1, slide: 2, tag: 2 };
+const PARK_MAX = 25;            // the clock stands still in the playground, so there is only this much to earn per game
 // toys you can buy; she only wants to play once she has at least one
 const TOYS = {
   yarn:  { el: 'toyYarn',  icon: '🧶', spot: { x: 122, y: 598 }, pts: 30, fx: { x: 170, y: 545 } },
@@ -1315,7 +1317,7 @@ function newGame() {
   for (const b of (G ? G.birds : [])) b.el.g.remove();
   if (G && G.gm) G.gm.el.remove();
   if (G && G.dream) { for (const it of G.dream.items) it.g.remove(); if (G.dream.threat) G.dream.threat.el.g.remove(); }
-  G = { score: 0, coins: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
+  G = { score: 0, coins: 0, parkPts: 0, mood: 100, t: 0, food: 0, water: 2, litter: 0, puddle: false,
         stock: { food: 3, grit: 2 }, owned: { yarn: false, mouse: false, wand: false, basket: false },
         doorOpen: 0, gdOpen: 0, minusTick: 0, petCd: 0, scene: 'house',
         evil: null, evilT: rnd(35, 60),
@@ -1726,13 +1728,22 @@ function arriveHouse() {
   });
 }
 
-// ---------- playground (bonus: no points, the clock and Milou's needs stand still) ----------
+// ---------- playground (bonus: at most PARK_MAX points per game, the clock and Milou's needs stand still) ----------
 const PK = { pivots: [135, 265], pivotY: 256, rope: 200, up: -70, see: { x: 240, y: 631, arm: 94, dx: 10, dy: 54 }, sign: { x: 116, y: 742 },
   rest: [{ x: 245, y: 585 }, { x: 335, y: 585 }], land: { 443: 476, 626: 648, 723: 742 } };   // land: where they step down (by depth of what they sit on)
 const om = { x: 450, y: 600, st: 'idle', ps: 0.65, rot: 0, mouthT: 0, blinkT: 3 };   // O'Malley
 let P = null;                                                                       // playground state
 const parkScale = y => 0.52 + clamp((y - 430) / 270, 0, 1) * 0.26;
 const pals = () => [cat, om];
+// points for a game that you started yourself, until the maximum of this game is reached
+function parkScore(n, x, y) {
+  if (!P || P.leaving || !P.mine || !running) return;
+  n = Math.min(n, PARK_MAX - G.parkPts);
+  if (n <= 0) return;
+  G.parkPts += n;
+  addScore(n, x, y, `🛝 ${G.parkPts}/${PARK_MAX}`);
+  if (G.parkPts >= PARK_MAX) setTimeout(() => P && floatText(200, 380, L('Alle speelpunten binnen! 🏅', 'All play points earned! 🏅'), '#b5601c'), 700);
+}
 function omSay(txt) {
   om.mouthT = 0.7; omalleySound();
   floatText(om.x, om.y - 150 * om.ps, txt || 'Mauw!', '#b5601c');
@@ -1759,7 +1770,7 @@ function enterPark() {
   switchScene('park', () => {
     clearGardenAnimals();
     $('parkLayer').appendChild(catEl);
-    P = { t: 0, mode: 'free', left: 7, last: '', amp: [0, 0], ang: [0, 0], ph: 0, tilt: -11, sph: 0, boost: 0, omHere: false, leaving: 0 };
+    P = { t: 0, mode: 'free', left: 7, last: '', amp: [0, 0], ang: [0, 0], ph: 0, tilt: -11, sph: 0, boost: 0, omHere: false, leaving: 0, mine: false };
     Object.assign(cat, { loc: 'park', act: 'park', opacity: 1, x: 200, y: belowView(), rot: 0, z: null, ps: parkScale(760) });
     Object.assign(om, { x: 450, y: 585, st: 'away', rot: 0, z: null, ps: parkScale(585) });
     $('omalley').setAttribute('display', 'none');
@@ -1825,11 +1836,15 @@ function updateSlider(a, i, dt) {
   } else {
     a.k = Math.min(1, a.k + dt * (0.45 + a.k * 1.5));                 // slowly at first, then whoosh
     const s = slideAt(a.k); a.x = s.x; a.y = s.y; a.rot = s.r; a.ps = lerp(0.58, 0.68, a.k);
-    if (a.k >= 1) hop(a, () => ({ x: 250, y: 640, r: 0, s: parkScale(640) }), 626, () => slideDone(a, i));
+    if (a.k >= 1) {
+      if (a === cat) parkScore(PTS.slide);
+      hop(a, () => ({ x: 250, y: 640, r: 0, s: parkScale(640) }), 626, () => slideDone(a, i));
+    }
   }
 }
 
-function setMode(mode) {
+function setMode(mode, mine = false) {                // mine: you picked this game, so it can earn points
+  P.mine = mine;
   if (!P.omHere) omArrives();
   P.last = mode; P.mode = mode; P.boost = 0;
   P.left = mode === 'tag' ? 12 : 13;
@@ -1839,7 +1854,7 @@ function setMode(mode) {
     if (mode === 'tag') { a.st = 'run'; a.path = null; a.rot = 0; return; }
     if (mode === 'slide') { if (i === 0) slideTurn(0); else go(a, SLIDE.queue, 170); return; }
     const spot = mode === 'swing' ? { x: PK.pivots[i], y: 476 } : { x: PK.see.x + PK.see.dx + (i ? 1 : -1) * 104, y: 742 };
-    go(a, spot, 170, () => hop(a, () => seat(i, mode), mode === 'swing' ? 443 : 723, () => { a.st = 'on'; }));
+    go(a, spot, 170, () => hop(a, () => seat(i, mode), mode === 'swing' ? 443 : 723, () => { a.st = 'on'; if (i === 0) parkScore(PTS.ride); }));
   }));
 }
 function endMode() {
@@ -1877,19 +1892,21 @@ function parkTap(id) {
   if (id === 'signPark') { goPark(); return; }
   if (!P || P.leaving) return;
   if (id === 'signHome') leavePark();
-  else if (id === "parkGrass") { if (P.mode !== "tag") setMode("tag"); }       // always works, also from the swings or seesaw
+  else if (id === "parkGrass") { if (P.mode !== "tag") setMode("tag", true); else P.mine = true; }       // always works, also from the swings or seesaw
   else if (id === 'slide') {
-    if (P.mode !== 'slide') setMode('slide');
-    else if (P.rides < 8) { P.rides += 2; floatText(150, 450, L('Nog een keer! 🎉', 'One more time! 🎉'), '#e0574a'); sGood(); }
+    if (P.mode !== 'slide') setMode('slide', true);
+    else if (P.rides < 8) { P.rides += 2; P.mine = true; floatText(150, 450, L('Nog een keer! 🎉', 'One more time! 🎉'), '#e0574a'); sGood(); }
   } else if (id === 'swings' || id === 'seesaw') {
     const mode = id === 'swings' ? 'swing' : 'seesaw';
-    if (P.mode !== mode) { setMode(mode); return; }
+    if (P.mode !== mode) { setMode(mode, true); return; }
     if (!pals().some(a => a.st === 'on')) return;
+    P.mine = true;
+    if (P.boost < 0.5) parkScore(PTS.push);                        // wild tapping doesn't help
     P.boost = 1; P.left = Math.max(P.left, 5);                    // a push!
     floatText(mode === 'swing' ? 200 : 240, mode === 'swing' ? 250 : 600, mode === 'swing' ? L('Hoger! 🎉', 'Higher! 🎉') : L('Wip wap! 🎉', 'See-saw! 🎉'), '#e0574a');
     if (Math.random() < 0.5) meow(false); else omSay();
   } else {                                                         // tapped one of the cats
-    if (P.mode === 'free') setMode('tag');
+    if (P.mode === 'free') setMode('tag', true);
     else if (id === 'cat') meow(false); else omSay();
   }
 }
@@ -1947,6 +1964,7 @@ function updatePark(dt) {
         if (Math.hypot(c.x - r.x, (c.y - r.y) * 1.5) < 38) {
           floatText((c.x + r.x) / 2, c.y - 110, L('Tikkie! 🐾', 'Tag! 🐾'), '#6b4f7a');
           if (c === om) omSay(''); else meow(false);
+          parkScore(PTS.tag, clamp((c.x + r.x) / 2, 80, 320), c.y - 140);
           P.chaser = 1 - P.chaser; P.wait = 0.9; c.path = null; r.path = null;
         }
       }
