@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.13.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.13.1** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -100,6 +100,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.13.1** — De spotjes in het plafond blijven toch uit; alleen de lamp gaat 's avonds aan.
 - **3.13.0** — De hele tuin heeft dezelfde rode klinkers. Tik zelf op een speeltje en Milou komt spelen; daarna rust ze minstens 30 seconden. De spotjes in het plafond gaan 's avonds aan, samen met de lamp. Naar de speeltuin loopt ze aan de onderkant de tuin uit, en zo komt ze ook terug. Is het voer of grit op, dan wijst een rode knipperende pijl naar de winkel.
 - **3.12.0** — Het spel vraagt aan het begin je naam; win je, dan staat je tijd meteen op de ranglijst. Je kunt ook anoniem spelen, dan kom je er niet op. Nieuwe beheerpagina (`/game/beheer/`) om namen op de ranglijst aan te passen, te verwijderen of te blokkeren.
 - **3.11.0** — Op een groot scherm zie je de huizen en tuinen van de buren. Buiten regent het af en toe; rond kerst sneeuwt het en blijft de sneeuw liggen. Je ziet het weer ook door de ramen en in de speeltuin.

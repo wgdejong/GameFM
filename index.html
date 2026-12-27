@@ -155,7 +155,6 @@
       <path d="M0 18 H26 M0 40 H26" stroke="#e9e2d6" stroke-width="5"/>
       <path d="M6 56 V9 L13 1 L20 9 V56 Z" fill="#fbf8f1" stroke="#ddd4c4" stroke-width="1"/>
     </pattern>
-    <linearGradient id="spotG" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="300"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".6"/><stop offset=".4" stop-color="#ffdf98" stop-opacity=".2"/><stop offset="1" stop-color="#ffdf98" stop-opacity="0"/></linearGradient>
     <radialGradient id="glowG">
       <stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffcf70" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/>
     </radialGradient>
@@ -875,11 +874,6 @@
   <rect id="dusk" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#ff7a3c" opacity="0"/>
   <rect id="night" class="nopt" x="-800" y="-1500" width="2000" height="3000" fill="#0b1238" opacity="0"/>
   <circle id="lampGlow" class="nopt" cx="74" cy="128" r="230" fill="url(#glowG)" opacity="0"/>
-  <!-- light of the ceiling spots, on together with the lamp -->
-  <g id="spotGlow" class="nopt" opacity="0">
-    <path fill="url(#spotG)" d="M-167 21 L-212 300 H-108 L-153 21 Z M-57 21 L-102 300 H2 L-43 21 Z M35 21 L-10 300 H94 L49 21 Z M143 21 L98 300 H202 L157 21 Z M251 21 L206 300 H310 L265 21 Z M359 21 L314 300 H418 L373 21 Z M473 21 L428 300 H532 L487 21 Z M583 21 L538 300 H642 L597 21 Z"/>
-    <g fill="#fff6d2"><ellipse cx="-160" cy="20" rx="8" ry="3"/><ellipse cx="-50" cy="20" rx="8" ry="3"/><ellipse cx="42" cy="20" rx="8" ry="3"/><ellipse cx="150" cy="20" rx="8" ry="3"/><ellipse cx="258" cy="20" rx="8" ry="3"/><ellipse cx="366" cy="20" rx="8" ry="3"/><ellipse cx="480" cy="20" rx="8" ry="3"/><ellipse cx="590" cy="20" rx="8" ry="3"/></g>
-  </g>
   <g id="fx"></g>
 </svg>
     <div id="fade"></div>
@@ -1002,7 +996,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.13.0";
+const VERSION = "3.13.1";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -1383,7 +1377,7 @@ function placeBody(id, up, drop, x) {
 }
 function renderDayNight() {
   if (G.scene === 'dream' || G.scene === 'nightmare') {  // a dream has its own sky
-    for (const id of ['night', 'dusk', 'lampGlow', 'spotGlow']) $(id).setAttribute('opacity', 0);
+    for (const id of ['night', 'dusk', 'lampGlow']) $(id).setAttribute('opacity', 0);
     return;
   }
   const f = dayF(), d = darkness(f), w = warmth(f), k = d / 0.55;
@@ -1410,7 +1404,7 @@ function renderDayNight() {
   renderClock();
   // lights
   const lampOn = k > 0.35;
-  for (const id of ['lampGlow', 'spotGlow']) $(id).setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
+  $('lampGlow').setAttribute('opacity', G.scene === 'house' && lampOn ? Math.min(1, k * 1.2).toFixed(2) : 0);
   $('bulb').setAttribute('fill', lampOn ? '#fff3a0' : '#ffd23c');
   for (const g of document.querySelectorAll('.gdGlass')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#6f838c');
   for (const g of document.querySelectorAll('.hWin')) g.setAttribute('fill', lampOn ? '#f4cf7e' : '#7f949d');
