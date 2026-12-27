@@ -119,7 +119,7 @@
       <button id="soundBtn" aria-label="Geluid aan/uit" data-en-label="Sound on/off">🔊</button>
     </div>
     <div class="hudRow">
-      <span class="stat" id="foodStock" title="voer" data-en-title="food">🥫 3</span>
+      <span class="stat" id="foodStock" title="blikjes vis" data-en-title="tins of fish">🥫 3</span>
       <span class="stat" id="gritStock" title="kattenbakgrit" data-en-title="cat litter">🪨 2</span>
       <span class="stat" id="timer">⏱ 0:00</span>
       <span class="stat" id="clock">☀️ 07:00</span>
@@ -890,8 +890,8 @@
         <ul>
           <li>⭐ Bovenin zie je hoeveel punten je <b>nog</b> nodig hebt</li>
           <li>🪙 Met elke punt verdien je ook een <b>munt</b>. Uitgeven kost geen punten</li>
-          <li>🛒 In de <b>winkel</b> koop je voer, kattenbakgrit, speeltjes en een mandje</li>
-          <li>🥫 <b>Voer</b> en 🪨 <b>grit</b> raken op: let op je voorraad bovenin</li>
+          <li>🛒 In de <b>winkel</b> koop je blikjes vis, kattenbakgrit, speeltjes en een mandje</li>
+          <li>🥫 <b>Vis</b> en 🪨 <b>grit</b> raken op: let op je voorraad bovenin</li>
         </ul>
         <h3>🏠 Binnen</h3>
         <ul>
@@ -918,8 +918,8 @@
         <ul>
           <li>⭐ At the top you see how many points you <b>still</b> need</li>
           <li>🪙 Every point also earns you a <b>coin</b>. Spending coins doesn't cost points</li>
-          <li>🛒 In the <b>shop</b> you buy food, cat litter, toys and a cat bed</li>
-          <li>🥫 <b>Food</b> and 🪨 <b>litter</b> run out: keep an eye on your stock at the top</li>
+          <li>🛒 In the <b>shop</b> you buy tins of fish, cat litter, toys and a cat bed</li>
+          <li>🥫 <b>Fish</b> and 🪨 <b>litter</b> run out: keep an eye on your stock at the top</li>
         </ul>
         <h3>🏠 Indoors</h3>
         <ul>
@@ -996,7 +996,7 @@
 <script>
 (() => {
 'use strict';
-const VERSION = "3.14.0";
+const VERSION = "3.14.1";
 // ---------- language: Dutch (default) or English ----------
 // The website links with ?taal=nl or ?taal=en; the choice is kept in localStorage 'milou-taal' (shared with the website).
 const LANG = (() => {
@@ -1047,7 +1047,7 @@ const TOYS = {
   wand:  { el: 'toyWand',  icon: '🪶', spot: { x: 304, y: 626 }, pts: 50, fx: { x: 320, y: 560 } },
 };
 const SHOP = [
-  { id: 'food',   icon: '🥫', name: L('Zak voer', 'Bag of food'),         desc: L('Eén keer het etensbakje vullen', 'Fills the food bowl once'),      price: 25 },
+  { id: 'food',   icon: '🥫', name: L('Blikje vis', 'Tin of fish'),        desc: L('Eén keer het etensbakje vullen', 'Fills the food bowl once'),      price: 25 },
   { id: 'grit',   icon: '🪨', name: L('Kattenbakgrit', 'Cat litter'),    desc: L('Eén keer de kattenbak verschonen', 'Cleans the litter box once'),    price: 25 },
   { id: 'yarn',   icon: '🧶', name: L('Bolletje wol', 'Ball of yarn'),     desc: L('Milou gaat spelen: +30 per keer', 'Milou will play: +30 each time'),     price: 80,  once: true },
   { id: 'mouse',  icon: '🐁', name: L('Speelmuisje', 'Toy mouse'),      desc: L('Nog leuker: +40 per keer', 'Even more fun: +40 each time'),            price: 160, once: true },
@@ -1509,8 +1509,8 @@ function showShopArrow() {
   const out = SHOP.filter(it => G.stock[it.id] === 0), el = $('shopArrow');
   el.hidden = !(running && !shopOpen && out.length && (G.scene === 'house' || G.scene === 'garden'));
   if (el.hidden) return;
-  const names = { food: L('Voer', 'Food'), grit: L('Grit', 'Litter') };
-  const what = out.length > 1 ? L('Voer en grit zijn op!', 'Out of food and litter!') : L(names[out[0].id] + ' is op!', 'Out of ' + names[out[0].id].toLowerCase() + '!');
+  const names = { food: L('Vis', 'Fish'), grit: L('Grit', 'Litter') };
+  const what = out.length > 1 ? L('Vis en grit zijn op!', 'Out of fish and litter!') : L(names[out[0].id] + ' is op!', 'Out of ' + names[out[0].id].toLowerCase() + '!');
   const short = Math.min(...out.map(it => it.price)) - G.coins;
   const txt = what + (short > 0 ? L(` Nog ${short} 🪙 nodig`, ` ${short} 🪙 to go`) : L(' Koop bij 🛒', ' Buy at 🛒'));
   if ($('shopArrowTxt').textContent !== txt) $('shopArrowTxt').textContent = txt;
@@ -2456,7 +2456,7 @@ function tapAt(id) {
   audio();
   if (id === 'food') {
     if (G.food >= 3) { floatText(78, 670, L('al vol', 'already full'), '#6d5a4a'); return; }
-    if (G.stock.food <= 0) { floatText(78, 660, L('geen voer! 🛒', 'no food! 🛒'), '#c0392b'); sBad(); return; }
+    if (G.stock.food <= 0) { floatText(78, 660, L('geen vis! 🛒', 'no fish! 🛒'), '#c0392b'); sBad(); return; }
     G.stock.food--; G.food = 3; sFill(); renderStatic(); updateHud();
     if (cat.req === 'food') { const b = clearRequest(); addScore(PTS.request + b, 78, 660); addMood(5); startEat('food'); }
     else floatText(78, 670, L('🐟 gevuld', '🐟 filled'), '#6d5a4a');

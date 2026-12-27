@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.14.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.14.1** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -17,7 +17,7 @@ Met elke punt verdien je ook een munt 🪙. Munten uitgeven kost geen punten. Je
 
 | Te koop | Prijs | Wat het doet |
 |---|---|---|
-| 🥫 Zak voer | 25 | Eén keer het etensbakje vullen (je begint met 3) |
+| 🥫 Blikje vis | 25 | Eén keer het etensbakje vullen (je begint met 3) |
 | 🪨 Kattenbakgrit | 25 | Eén keer de kattenbak verschonen (je begint met 2) |
 | 🧶 Bolletje wol | 80 | Milou wil voortaan spelen: +30 per keer |
 | 🐁 Speelmuisje | 160 | +40 per keer |
@@ -100,6 +100,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.14.1** — De zak voer in de winkel heet nu blikje vis, net als het visje in de ballon van Milou.
 - **3.14.0** — Spelen in de speeltuin levert punten op, met een maximum van 25 per spel.
 - **3.13.1** — De spotjes in het plafond blijven toch uit; alleen de lamp gaat 's avonds aan.
 - **3.13.0** — De hele tuin heeft dezelfde rode klinkers. Tik zelf op een speeltje en Milou komt spelen; daarna rust ze minstens 30 seconden. De spotjes in het plafond gaan 's avonds aan, samen met de lamp. Naar de speeltuin loopt ze aan de onderkant de tuin uit, en zo komt ze ook terug. Is het voer of grit op, dan wijst een rode knipperende pijl naar de winkel.
