@@ -51,6 +51,8 @@
     <div id="list"></div>
     <h2>Geblokkeerde namen</h2>
     <div id="blocked"></div>
+    <h2>Back-up</h2>
+    <div class="row top"><span class="who" id="backup"></span><button id="export" type="button">Download back-up</button></div>
   </main>
 </div>
 
@@ -113,6 +115,7 @@
   function show(j) {
     $('lock').hidden = true; $('page').hidden = false;
     $('env').textContent = j.env === 'test' ? '(testlijst)' : '';
+    $('backup').textContent = 'De server bewaart elke dag een kopie' + (j.backup ? ' (laatste: ' + j.backup.split('-').reverse().join('-') + ').' : '; de eerste komt zodra er een score is.');
     $('list').replaceChildren(...(j.list.length ? j.list.map(row) : [el('p', 'Er staat nog niemand op de ranglijst.', 'empty')]));
     $('blocked').replaceChildren(...(j.blocked.length ? j.blocked.map(name => {
       const box = el('div', '', 'row top');
@@ -125,6 +128,15 @@
     e.preventDefault();
     const j = await call({ action: 'login', password: $('pw').value });
     if (j.ok) { message(''); $('pw').value = ''; show(j); } else { $('err').textContent = j.error; $('pw').select(); }
+  });
+  $('export').addEventListener('click', async () => {
+    const j = await call({ action: 'export' });
+    if (j.login) return lock('Je bent uitgelogd. Log opnieuw in.');
+    if (!j.ok) return message('Dat lukte niet: ' + j.error, true);
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' }));
+    a.href = url; a.download = 'milou-scores-' + j.env + '-' + j.made.slice(0, 10) + '.json';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+    message('De back-up is gedownload.');
   });
   $('logout').addEventListener('click', async () => { await call({ action: 'logout' }); lock(); });
   call({ action: 'status' }).then(j => j.ok ? show(j) : lock(j.login ? '' : j.error));

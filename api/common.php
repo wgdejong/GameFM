@@ -4,6 +4,8 @@
 declare(strict_types=1);
 
 const MAX_NAME = 16;
+const KEEP_BACKUPS = 30;      // days with visitors
+header_remove('X-Powered-By');
 
 function out(int $code, array $data): void {
   http_response_code($code);
@@ -50,6 +52,31 @@ function openDb(string $dir, string $env): PDO {
   // names the owner doesn't want to see again (set on the admin page)
   $db->exec('CREATE TABLE IF NOT EXISTS blocked (flat TEXT PRIMARY KEY, name TEXT NOT NULL, created TEXT NOT NULL)');
   return $db;
+}
+
+// Once a day a copy of the scores, in milou-scores/backup/. A failed backup never stops the game.
+function backup(PDO $db, string $dir, string $env): void {
+  $map = $dir . '/backup';
+  $file = $map . '/scores-' . $env . '-' . gmdate('Y-m-d') . '.sqlite';
+  if (file_exists($file)) return;
+  try {
+    if ((int)$db->query('SELECT COUNT(*) FROM scores')->fetchColumn() === 0) return;     // never push out good copies with empty ones
+    if (!is_dir($map)) @mkdir($map, 0700, true);
+    $tmp = $map . '/tmp-' . bin2hex(random_bytes(6));
+    $db->exec('VACUUM INTO ' . $db->quote($tmp));
+    rename($tmp, $file);
+    $all = glob($map . '/scores-' . $env . '-*.sqlite') ?: [];
+    sort($all);
+    foreach (array_slice($all, 0, -KEEP_BACKUPS) as $old) @unlink($old);
+  } catch (Throwable $e) {
+    if (isset($tmp)) @unlink($tmp);
+    error_log('Milou backup: ' . $e->getMessage());
+  }
+}
+function lastBackup(string $dir, string $env): ?string {
+  $all = glob($dir . '/backup/scores-' . $env . '-*.sqlite') ?: [];
+  sort($all);
+  return $all ? substr(basename(end($all), '.sqlite'), -10) : null;
 }
 
 function lower(string $s): string { return function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s); }

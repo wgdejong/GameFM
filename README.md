@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.14.1** (staat ook op het startscherm van het spel).
+Huidige versie: **3.14.2** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -88,6 +88,8 @@ Bij elke gepubliceerde **release** op GitHub zet `.github/workflows/deploy.yml` 
 
 Op https://www.miloudekat.nl/game/beheer/ pas je namen aan, haal je ze van de ranglijst en blokkeer je ze. De testlijst heeft een eigen pagina: https://www.miloudekat.nl/test/beheer/.
 
+Elke dag dat er iemand speelt bewaart de server een kopie van de scores in `milou-scores/backup/` (de laatste 30). Met **Download back-up** op de beheerpagina bewaar je er ook zelf een, los van de hosting. Terugzetten: vervang via SFTP `milou-scores/scores-game.sqlite` door een kopie uit die map.
+
 Het wachtwoord kies je zelf met de secret `MILOU_BEHEER_PASSWORD` (minstens 10 tekens). Bij de volgende deploy komt alleen de hash ervan op de server, buiten de map `www`. Zonder die secret blijft de pagina dicht.
 
 ## Ontwikkelen
@@ -100,6 +102,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.14.2** — Veiliger: altijd via https, extra browserbeveiliging, elke dag een back-up van de scores (ook te downloaden op de beheerpagina) en controle van de server bij het uploaden.
 - **3.14.1** — De zak voer in de winkel heet nu blikje vis, net als het visje in de ballon van Milou.
 - **3.14.0** — Spelen in de speeltuin levert punten op, met een maximum van 25 per spel.
 - **3.13.1** — De spotjes in het plafond blijven toch uit; alleen de lamp gaat 's avonds aan.

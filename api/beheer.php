@@ -1,7 +1,7 @@
 <?php
 // Admin of the leaderboard, used by beheer/index.html. Everything except "login" needs a valid session.
 //
-//   POST beheer.php  {"action": "status" | "login" | "logout" | "rename" | "delete" | "unblock", ...}
+//   POST beheer.php  {"action": "status" | "login" | "logout" | "rename" | "delete" | "unblock" | "export", ...}
 //
 // The password is the GitHub secret MILOU_BEHEER_PASSWORD. The deploy only stores its bcrypt hash,
 // in milou-scores/beheer-wachtwoord.txt outside the public www folder. Without that file nobody can log in.
@@ -56,6 +56,14 @@ if ($action === 'login') {
   out(401, ['ok' => false, 'login' => true, 'error' => 'log eerst in']);
 }
 
+backup($db, $dir, $env);
+
+if ($action === 'export') {      // everything needed to rebuild the list, to keep on your own computer
+  out(200, ['ok' => true, 'env' => $env, 'made' => gmdate('Y-m-d H:i:s'),
+            'scores' => $db->query('SELECT name, time, version, created FROM scores ORDER BY id')->fetchAll(PDO::FETCH_ASSOC),
+            'blocked' => $db->query('SELECT name FROM blocked ORDER BY name')->fetchAll(PDO::FETCH_COLUMN)]);
+}
+
 $key = lower(cleanName($in['name'] ?? ''));
 
 function block(PDO $db, string $name): void {
@@ -99,4 +107,4 @@ $rows = $db->query('SELECT s.name, MIN(s.time) AS time, c.n, c.last FROM scores 
     GROUP BY s.name_key ORDER BY s.time ASC')->fetchAll(PDO::FETCH_ASSOC);
 $list = array_map(fn($r) => ['name' => $r['name'], 'time' => round((float)$r['time'], 1), 'games' => (int)$r['n'], 'last' => substr($r['last'], 0, 10)], $rows);
 $blocked = $db->query('SELECT name FROM blocked ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
-out(200, ['ok' => true, 'env' => $env, 'list' => $list, 'blocked' => $blocked]);
+out(200, ['ok' => true, 'env' => $env, 'list' => $list, 'blocked' => $blocked, 'backup' => lastBackup($dir, $env)]);

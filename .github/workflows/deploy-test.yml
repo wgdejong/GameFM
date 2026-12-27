@@ -4,6 +4,7 @@
 #   index.html  het overzicht van de scenes (test/index.html, met wachtwoord)
 #   game.html   het spel zoals het nu op main staat (dus de testversie, niet de live versie)
 #   beheer/index.html  ranglijst beheren (wachtwoord: secret MILOU_BEHEER_PASSWORD)
+#   .htaccess  https verplicht en browserbeveiliging (hosting/htaccess)
 #   api/*.php  de scorelijst; de test heeft een eigen lijst (milou-scores/scores-test.sqlite, naast www)
 #
 # Het live spel in www/game verandert hier niet: dat gebeurt alleen bij een release (deploy.yml).
@@ -19,6 +20,7 @@ on:
       - test/**
       - api/**
       - beheer/**
+      - hosting/**
       - .github/test-api.sh
       - .github/workflows/deploy-test.yml
   workflow_dispatch:
@@ -61,10 +63,22 @@ jobs:
           sed 's|<head>|<head>\n<meta name="robots" content="noindex, nofollow">|' index.html > site/game.html
           grep -o 'const VERSION = "[0-9.]*"' site/game.html | cut -d'"' -f2 > site/version.txt
           mkdir -p site/api site/beheer && cp api/*.php site/api/ && cp beheer/index.html site/beheer/
+          cp hosting/htaccess site/htaccess
           ls -lR site; cat site/version.txt
 
       - name: Installeer lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Alleen verbinden met de echte server van OVH
+        run: |
+          # Openbare sleutels van de OVH-server. Klopt de sleutel niet, dan stopt de upload en gaat het wachtwoord niet weg.
+          # Vernieuwt OVH de sleutels: controleer ze met ssh-keyscan en pas ze hier en in de andere workflow aan.
+          cat > "$HOME/ovh_hosts" <<'EOF'
+          * ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHzGPnvg+XUpaMELjQ4AIj/6pkjvvHYCUxDVpcdaC8T
+          * ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDNRHIUr16MAqfE7FCijkY+M0PJYmgtjuraB2qE4F1f3SVcTuJyB/4YZpkX6CN0vl8rzP5Mo+c2/jT33afewvhqkgZgGR5J1FwU+yJXqR8CKLO0BW++3Av4azcc0a/5E6H/eXu6dJga1Suw9FF0/K7Wa2ENxMjvKKj0OnXgmwxt/N2jHldZslg2srYYQ14roO0Kyy72nJ84mBnocHBxY/xxch7zERQY8su3YH9YclmS3bCWnr8e+rCZSLRGuu29CeqeOLdd0cWq5GimMTWUv7SxJ5Mrrf7bzKM9VgnF5h9hLxKZZxRSP0H7iHUCFo35TtROjMvADjuxOyzgiOX8xuXrUrDCd4Air+D/AG0+xdRUF1P2x2Tt1pgMooPGqETCzLV/RXIKanCDhaFqPp9OnjneIq7GNKh0qiWXK0OxLu30p0DZWluk4kLOVCv8vMmFRv7e3uBCB/w13l7eloTnbY1qZHkOTym30BbN5HHXovl31aLqMB5fUSXdDvEx6g9cPH9ofAx/DY6EJ3i8xa7lSnu27zzWh9RNc1cKBEs4QldzH9ZGn2yHrY3DL1ZDqSG9+4sMoaStKC/cJyWjivyQJoXUMznndkRCdFXTx6WdaqzHVwWpqIqQXNDv3fcIZCf3hWH+3gTOkF3SoCoWGZY1vmihVRRh3ob5dSyPTeP1sdfEoQ==
+          EOF
+          mkdir -p "$HOME/.lftp"
+          echo "set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/ovh_hosts -o GlobalKnownHostsFile=/dev/null\"" > "$HOME/.lftp/rc"
 
       - name: Upload via SFTP
         env:
@@ -74,7 +88,6 @@ jobs:
         run: |
           # Alleen in de map test; lukt het openen van die map niet, dan stoppen we.
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
-          set sftp:auto-confirm yes
           set net:max-retries 2
           set net:timeout 20
           mkdir -p -f "$SFTP_DIR"
@@ -84,6 +97,7 @@ jobs:
           mv game.html.uploading game.html
           put site/index.html -o index.html
           put site/version.txt -o version.txt
+          put site/htaccess -o .htaccess
           mkdir -p -f api
           put site/api/common.php -o api/common.php
           put site/api/scores.php -o api/scores.php
@@ -105,7 +119,6 @@ jobs:
           if [ ${#BEHEER} -lt 10 ]; then echo "::error::MILOU_BEHEER_PASSWORD moet minstens 10 tekens hebben"; exit 1; fi
           php -r 'echo password_hash(getenv("BEHEER"), PASSWORD_BCRYPT);' > beheer-wachtwoord.txt
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
-          set sftp:auto-confirm yes
           set net:max-retries 2
           set net:timeout 20
           mkdir -p -f milou-scores

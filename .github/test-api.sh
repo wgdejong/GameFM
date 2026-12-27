@@ -35,6 +35,13 @@ check "naam mag"            "$(curl -s "$u?check=Fiona")" '"ok":true'
 check "naam mag niet"       "$(curl -s "$u?check=k4nker")" 'andere naam'
 check "alleen leestekens"   "$(curl -s "$u?check=...")" 'kies een naam'
 
+check "dagelijkse back-up"  "$(curl -s "$u?health=1")" "\"backup\":\"$(date -u +%F)\""
+bk=$(ls "$tmp"/data/backup/scores-test-*.sqlite)
+check "back-up is leesbaar" "$(php -r '$d = new PDO("sqlite:" . $argv[1]); echo $d->query("PRAGMA integrity_check")->fetchColumn(), " ", $d->query("SELECT name FROM scores")->fetchColumn();' "$bk")" '^ok Milou$'
+rm "$bk"; for i in $(seq 100 140); do cp "$db" "$tmp/data/backup/scores-test-2020-$i.sqlite"; done; curl -s "$u" >/dev/null
+check "oude back-ups weg"   "$(ls "$tmp"/data/backup | wc -l | tr -d ' ')" '^30$'
+check "nieuwste blijft"     "$(ls "$tmp"/data/backup | tail -1)" "$(date -u +%F)"
+
 # ---- admin page ----
 a=http://127.0.0.1:8765/test/api/beheer.php
 adm() { curl -s -b "$tmp/jar" -c "$tmp/jar" -X POST -H 'X-Milou: beheer' -H 'Content-Type: application/json' -d "$1" "$a"; }
@@ -45,6 +52,8 @@ check "verwijderen zonder login" "$(adm '{"action":"delete","name":"Milou"}')" '
 check "zonder eigen header" "$(curl -s -X POST -d '{"action":"login","password":"goed-wachtwoord-123"}' "$a")" 'niet toegestaan'
 check "fout wachtwoord"     "$(adm '{"action":"login","password":"fout"}')" 'niet het goede'
 check "inloggen"            "$(adm '{"action":"login","password":"goed-wachtwoord-123"}')" '"ok":true.*"name":"Milou","time":245.3,"games":2'
+check "back-up zonder login" "$(curl -s -X POST -H 'X-Milou: beheer' -d '{"action":"export"}' "$a")" 'log eerst in'
+check "back-up downloaden"  "$(adm '{"action":"export"}')" '"scores":\[\{"name":"Milou","time":245.3,'
 check "hernoemen bestaat al" "$(adm '{"action":"rename","name":"Milou","to":"ölaf 2"}')" 'staat al op'
 check "hernoemen met html"  "$(adm '{"action":"rename","name":"Milou","to":"<b>"}')" 'kies een naam'
 check "hernoemen"           "$(adm '{"action":"rename","name":"Milou","to":"Poes","block":true}')" '"name":"Poes","time":245.3,"games":2.*"blocked":\["Milou"\]'

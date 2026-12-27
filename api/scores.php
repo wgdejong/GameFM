@@ -3,7 +3,7 @@
 //
 //   GET  scores.php            → top 10 (best time per name)
 //   GET  scores.php?check=name → may this name be used?
-//   GET  scores.php?health=1   → is everything in place? (php, sqlite, writable data folder)
+//   GET  scores.php?health=1   → is everything in place? (sqlite, writable data folder, last backup)
 //   POST scores.php            → {"name": "...", "time": 245.3, "version": "3.7.0"}  → your rank + top 10
 //
 // The data file is kept outside the public www folder when possible (milou-scores/ next to www),
@@ -27,13 +27,14 @@ $hasSqlite = extension_loaded('pdo_sqlite');
 
 if (isset($_GET['health'])) {
   $xff = array_filter(array_map('trim', explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))));
-  out(200, ['ok' => $hasSqlite && $dir !== null, 'php' => PHP_VERSION, 'sqlite' => $hasSqlite, 'data' => $where, 'env' => $env,
+  out(200, ['ok' => $hasSqlite && $dir !== null, 'sqlite' => $hasSqlite, 'data' => $where, 'env' => $env, 'backup' => $dir === null ? null : lastBackup($dir, $env),
             'proxy' => count($xff), 'realip' => isset($_SERVER['HTTP_X_REAL_IP']), 'clientip' => client() !== ($_SERVER['REMOTE_ADDR'] ?? '')]);
 }
 if (!$hasSqlite || $dir === null) out(503, ['ok' => false, 'error' => 'scorelijst niet beschikbaar']);
 
 try {
   $db = openDb($dir, $env);
+  backup($db, $dir, $env);
 } catch (Throwable $e) {
   out(500, ['ok' => false, 'error' => 'database niet bereikbaar']);
 }

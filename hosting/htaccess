@@ -1,0 +1,21 @@
+# Komt als .htaccess in www/game en www/test (zie .github/workflows). Geldt ook voor de mappen api en beheer.
+
+# geen bestandslijst tonen
+Options -Indexes
+
+# altijd via https, zodat het beheerwachtwoord nooit onversleuteld over het netwerk gaat
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# de browser mag alleen dingen van onze eigen site laden, en andere sites mogen deze pagina's niet insluiten
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
