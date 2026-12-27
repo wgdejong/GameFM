@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Milou beheer</title>
+<style>
+  :root { --ink:#2b2530; --cream:#fff8ee; --accent:#b8503f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; background:#efe3cf; color:var(--ink); min-height:100vh; }
+  header { background:var(--ink); color:var(--cream); padding:14px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:20px; }
+  header button { margin-left:auto; }
+  main { max-width:640px; margin:0 auto; padding:12px 14px 40px; }
+  h2 { font-size:16px; margin:22px 2px 8px; }
+  button { font:inherit; font-weight:600; border:1px solid #cfc6bd; border-radius:10px; padding:9px 14px; background:#fff; color:var(--ink); cursor:pointer; }
+  button.main { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; }
+  input[type=text], input[type=password] { font:inherit; font-size:16px; width:100%; padding:9px 11px; border-radius:10px; border:1px solid #cfc6bd; background:#fff; color:var(--ink); }
+  .row { background:#fff; border-radius:14px; padding:12px; margin-bottom:8px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  .top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .who { flex:1; min-width:130px; }
+  @media (max-width:480px) { #list .who { flex-basis:100%; } }
+  .who b { display:block; overflow-wrap:anywhere; }
+  .who span { font-size:13px; opacity:.75; }
+  .edit { margin-top:10px; display:grid; gap:10px; }
+  .edit label { font-size:14px; display:flex; gap:8px; align-items:center; }
+  .edit div { display:flex; gap:8px; flex-wrap:wrap; }
+  #msg { min-height:1.4em; margin:8px 2px; font-size:15px; }
+  #msg.bad, #err { color:#a93226; }
+  .empty { opacity:.75; margin:4px 2px; }
+  #lock { max-width:340px; margin:12vh auto 0; padding:22px 18px; background:var(--cream); border-radius:20px; display:grid; gap:12px; text-align:center; }
+  #err { min-height:1.3em; margin:0; font-size:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<form id="lock" hidden>
+  <h1>🔒 Milou beheer</h1>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Wachtwoord" aria-label="Wachtwoord">
+  <p id="err" role="alert"></p>
+  <button class="main">Inloggen</button>
+</form>
+
+<div id="page" hidden>
+  <header><h1>🏆 Ranglijst beheren <span id="env"></span></h1><button id="logout">Uitloggen</button></header>
+  <main>
+    <p id="msg" role="status"></p>
+    <h2>Namen op de ranglijst</h2>
+    <div id="list"></div>
+    <h2>Geblokkeerde namen</h2>
+    <div id="blocked"></div>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const btn = (text, onClick, cls) => { const b = el('button', text, cls); b.type = 'button'; b.addEventListener('click', onClick); return b; };
+
+  async function call(data) {
+    try {
+      const r = await fetch('../api/beheer.php', { method: 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'X-Milou': 'beheer' }, body: JSON.stringify(data) });
+      return await r.json();
+    } catch (e) { return { ok: false, error: 'de server is niet bereikbaar' }; }
+  }
+  function lock(text) { $('page').hidden = true; $('lock').hidden = false; $('err').textContent = text || ''; $('pw').value = ''; $('pw').focus(); }
+  function message(text, bad) { $('msg').textContent = text; $('msg').className = bad ? 'bad' : ''; }
+
+  async function act(data, done) {
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(b => b.disabled = true);
+    const j = await call(data);
+    buttons.forEach(b => b.disabled = false);
+    if (j.login) return lock('Je bent uitgelogd. Log opnieuw in.');
+    if (!j.ok) return message('Dat lukte niet: ' + j.error, true);
+    show(j); message(done);
+  }
+
+  function row(s, i) {
+    const box = el('div', '', 'row'), top = el('div', '', 'top'), who = el('div', '', 'who');
+    who.append(el('b', (i + 1) + '. ' + s.name), el('span', time(s.time) + ' · ' + s.games + ' keer gewonnen · laatst op ' + s.last.split('-').reverse().join('-')));
+    let edit = null;
+    const open = kind => {
+      if (edit) { const same = edit.dataset.kind === kind; edit.remove(); edit = null; if (same) return; }
+      edit = el('form', '', 'edit'); edit.dataset.kind = kind;
+      const lab = el('label'), chk = document.createElement('input'), buttons = el('div');
+      chk.type = 'checkbox'; chk.checked = kind === 'delete';
+      lab.append(chk, `"${s.name}" blokkeren, zodat niemand die naam nog kan gebruiken`);
+      let input = null;
+      if (kind === 'rename') { input = document.createElement('input'); input.type = 'text'; input.maxLength = 16; input.value = s.name; input.setAttribute('aria-label', 'Nieuwe naam'); edit.append(input); }
+      const go = el('button', kind === 'rename' ? 'Opslaan' : 'Ja, verwijder deze naam', 'main');
+      buttons.append(go, btn('Annuleren', () => { edit.remove(); edit = null; }));
+      if (kind === 'delete') edit.append(el('span', 'Alle tijden van deze naam verdwijnen. Dit kun je niet terugdraaien.'));
+      edit.append(lab, buttons);
+      edit.addEventListener('submit', e => {
+        e.preventDefault();
+        if (kind === 'rename') act({ action: 'rename', name: s.name, to: input.value, block: chk.checked }, 'De naam is aangepast.');
+        else act({ action: 'delete', name: s.name, block: chk.checked }, `"${s.name}" is van de ranglijst gehaald.`);
+      });
+      box.append(edit); if (input) input.select();
+    };
+    top.append(who, btn('Aanpassen', () => open('rename')), btn('Verwijderen', () => open('delete')));
+    box.append(top);
+    return box;
+  }
+
+  function show(j) {
+    $('lock').hidden = true; $('page').hidden = false;
+    $('env').textContent = j.env === 'test' ? '(testlijst)' : '';
+    $('list').replaceChildren(...(j.list.length ? j.list.map(row) : [el('p', 'Er staat nog niemand op de ranglijst.', 'empty')]));
+    $('blocked').replaceChildren(...(j.blocked.length ? j.blocked.map(name => {
+      const box = el('div', '', 'row top');
+      box.append(el('b', name, 'who'), btn('Weer toestaan', () => act({ action: 'unblock', name }, `"${name}" mag weer gebruikt worden.`)));
+      return box;
+    }) : [el('p', 'Er zijn geen namen geblokkeerd.', 'empty')]));
+  }
+
+  $('lock').addEventListener('submit', async e => {
+    e.preventDefault();
+    const j = await call({ action: 'login', password: $('pw').value });
+    if (j.ok) { message(''); $('pw').value = ''; show(j); } else { $('err').textContent = j.error; $('pw').select(); }
+  });
+  $('logout').addEventListener('click', async () => { await call({ action: 'logout' }); lock(); });
+  call({ action: 'status' }).then(j => j.ok ? show(j) : lock(j.login ? '' : j.error));
+})();
+</script>
+</body>
+</html>

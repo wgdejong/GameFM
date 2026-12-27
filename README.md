@@ -5,7 +5,7 @@ Een webspel voor de mobiele telefoon (iPhone) waarin je zorgt voor **Milou**, ee
 **Spelen:** https://wgdejong.github.io/GameFM/
 Op de iPhone: open de link in Safari en kies *Deel → Zet op beginscherm*.
 
-Huidige versie: **3.11.0** (staat ook op het startscherm van het spel).
+Huidige versie: **3.12.0** (staat ook op het startscherm van het spel).
 
 ## Doel
 
@@ -84,6 +84,12 @@ Bij elke gepubliceerde **release** op GitHub zet `.github/workflows/deploy.yml` 
 - Live zetten: maak een release (bijvoorbeeld `v3.1.0`) op GitHub.
 - Oudere versie terugzetten: *Actions → Deploy naar eigen hosting → Run workflow*, en vul de tag in.
 
+### Ranglijst beheren
+
+Op https://www.miloudekat.nl/game/beheer/ pas je namen aan, haal je ze van de ranglijst en blokkeer je ze. De testlijst heeft een eigen pagina: https://www.miloudekat.nl/test/beheer/.
+
+Het wachtwoord kies je zelf met de secret `MILOU_BEHEER_PASSWORD` (minstens 10 tekens). Bij de volgende deploy komt alleen de hash ervan op de server, buiten de map `www`. Zonder die secret blijft de pagina dicht.
+
 ## Ontwikkelen
 
 Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluiden komen uit de Web Audio API.
@@ -94,6 +100,7 @@ Alles staat in één bestand (`index.html`): de tekeningen zijn SVG en de geluid
 
 ## Versies
 
+- **3.12.0** — Het spel vraagt aan het begin je naam; win je, dan staat je tijd meteen op de ranglijst. Je kunt ook anoniem spelen, dan kom je er niet op. Nieuwe beheerpagina (`/game/beheer/`) om namen op de ranglijst aan te passen, te verwijderen of te blokkeren.
 - **3.11.0** — Op een groot scherm zie je de huizen en tuinen van de buren. Buiten regent het af en toe; rond kerst sneeuwt het en blijft de sneeuw liggen. Je ziet het weer ook door de ramen en in de speeltuin.
 - **3.10.0** — Huiskamer en tuin opnieuw getekend naar het echte huis: openslaande deuren met zijramen, linnen gordijnen, bollamp, keukenblok en visgraatvloer; buiten de bakstenen achtergevel met zonnescherm, balkonmuur, dakkapellen en zonnepanelen, en bestrating in plaats van gras.
 - **3.9.0** — Het spel is er nu ook in het Engels. De taal komt van de website (`?taal=nl` of `?taal=en`) en wordt onthouden in `milou-taal`; standaard Nederlands. Op het startscherm staat een vlaggetje om te wisselen. De testpagina heeft een taalkeuze.

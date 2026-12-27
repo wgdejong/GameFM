@@ -42,7 +42,7 @@
 </div>
 
 <div id="page" hidden>
-  <header><h1>🧪 Milou: scenes testen</h1><small id="ver"></small><span id="lang">Taal: <button data-l="nl">🇳🇱 NL</button><button data-l="en">🇬🇧 EN</button></span></header>
+  <header><h1>🧪 Milou: scenes testen</h1><small id="ver"></small><a href="beheer/" style="color:inherit;font-size:14px" id="admin">🏆 Ranglijst beheren</a><span id="lang">Taal: <button data-l="nl">🇳🇱 NL</button><button data-l="en">🇬🇧 EN</button></span></header>
   <main id="list"></main>
 </div>
 
@@ -84,11 +84,15 @@
       ['droom', '🦋', 'Fijne droom', 'Vliegen en vlinders vangen'],
       ['nachtmerrie', '😱', 'Nachtmerrie', 'Evil cat en enge muis'],
     ]],
-    ['🏁 Einde', [
+    ['🏁 Begin en einde', [
+      ['', '🙋', 'Startscherm', 'Naam of anoniem, gewoon spelen'],
       ['gewonnen', '🎉', 'Gewonnen', 'Eindscherm'],
+      ['gewonnen-anoniem', '🕶️', 'Gewonnen, anoniem', 'Niet op de ranglijst'],
       ['game-over', '😾', 'Game over', 'Eindscherm'],
     ]],
   ];
+
+  if (!/miloudekat/.test(location.hostname)) document.getElementById('admin').href = '../beheer/';
 
   function show() {
     document.getElementById('lock').hidden = true;
@@ -100,7 +104,7 @@
       for (const [id, ico, name, desc] of items) {
         const a = document.createElement('a');
         a.className = 'scene';
-        a.dataset.base = GAME + '?scene=' + id + '&back=' + encodeURIComponent(back);
+        a.dataset.base = GAME + (id ? '?scene=' + id + '&back=' + encodeURIComponent(back) : '?start=1');
         a.innerHTML = '<div class="ico"></div><b></b><span></span>';
         a.children[0].textContent = ico; a.children[1].textContent = name; a.children[2].textContent = desc;
         grid.appendChild(a);

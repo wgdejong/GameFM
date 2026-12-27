@@ -3,7 +3,8 @@
 # In de map www/test komen:
 #   index.html  het overzicht van de scenes (test/index.html, met wachtwoord)
 #   game.html   het spel zoals het nu op main staat (dus de testversie, niet de live versie)
-#   api/scores.php  de scorelijst; de test heeft een eigen lijst (milou-scores/scores-test.sqlite, naast www)
+#   beheer/index.html  ranglijst beheren (wachtwoord: secret MILOU_BEHEER_PASSWORD)
+#   api/*.php  de scorelijst; de test heeft een eigen lijst (milou-scores/scores-test.sqlite, naast www)
 #
 # Het live spel in www/game verandert hier niet: dat gebeurt alleen bij een release (deploy.yml).
 # Gebruikt dezelfde secrets als deploy.yml: MILOU_SFTP_HOST, MILOU_SFTP_USER, MILOU_SFTP_PASSWORD.
@@ -17,6 +18,7 @@ on:
       - index.html
       - test/**
       - api/**
+      - beheer/**
       - .github/test-api.sh
       - .github/workflows/deploy-test.yml
   workflow_dispatch:
@@ -58,7 +60,7 @@ jobs:
           # het spel, maar niet vindbaar in zoekmachines
           sed 's|<head>|<head>\n<meta name="robots" content="noindex, nofollow">|' index.html > site/game.html
           grep -o 'const VERSION = "[0-9.]*"' site/game.html | cut -d'"' -f2 > site/version.txt
-          mkdir -p site/api && cp api/scores.php site/api/
+          mkdir -p site/api site/beheer && cp api/*.php site/api/ && cp beheer/index.html site/beheer/
           ls -lR site; cat site/version.txt
 
       - name: Installeer lftp
@@ -83,8 +85,32 @@ jobs:
           put site/index.html -o index.html
           put site/version.txt -o version.txt
           mkdir -p -f api
+          put site/api/common.php -o api/common.php
           put site/api/scores.php -o api/scores.php
+          put site/api/beheer.php -o api/beheer.php
+          mkdir -p -f beheer
+          put site/beheer/index.html -o beheer/index.html
           ls
+          bye
+          EOF
+
+      - name: Beheerwachtwoord klaarzetten (alleen de hash, buiten www)
+        env:
+          SFTP_HOST: ${{ secrets.MILOU_SFTP_HOST }}
+          SFTP_USER: ${{ secrets.MILOU_SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.MILOU_SFTP_PASSWORD }}
+          BEHEER: ${{ secrets.MILOU_BEHEER_PASSWORD }}
+        run: |
+          if [ -z "$BEHEER" ]; then echo "::warning::Secret MILOU_BEHEER_PASSWORD ontbreekt: de beheerpagina blijft dicht"; exit 0; fi
+          if [ ${#BEHEER} -lt 10 ]; then echo "::error::MILOU_BEHEER_PASSWORD moet minstens 10 tekens hebben"; exit 1; fi
+          php -r 'echo password_hash(getenv("BEHEER"), PASSWORD_BCRYPT);' > beheer-wachtwoord.txt
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 20
+          mkdir -p -f milou-scores
+          cd milou-scores || exit 1
+          put beheer-wachtwoord.txt -o beheer-wachtwoord.txt
           bye
           EOF
 
